@@ -2,7 +2,7 @@
 
 > 苏华suhua 打造的 Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手与常用 AI 网页平台，装在一个 `sleepy-cat.exe` 里。
 
-当前正式版：**1.0.4**
+当前正式版：**1.0.5**
 
 下载地址：<https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest>
 
@@ -378,6 +378,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 ---
 
 ## 八、更新记录
+
+### 1.0.5
+
+- 修复外部项目“信任当前工作区”错误信任默认目录的问题，自动执行审批现在严格绑定当前会话项目
+- 对话开始后禁止修改项目主目录或追加项目根目录；项目下任一已有会话均会锁定工作区
+- 将排队任务与启动中的会话纳入忙碌判断，避免运行或排队期间新建、切换、删除项目或改动根目录
+- 新增项目工作区策略回归测试，覆盖锁定、忙碌保护与精确工作区信任
 
 ### 1.0.4
 
