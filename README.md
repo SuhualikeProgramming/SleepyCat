@@ -2,7 +2,7 @@
 
 > Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手与常用 AI 网页平台，装在一个 `hua_ai.exe` 里。
 
-当前正式版：**1.0.0**
+当前正式版：**1.0.1**
 
 下载地址：<https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest>
 
@@ -360,6 +360,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 ---
 
 ## 八、更新记录
+
+### 1.0.1
+
+- 修复点击任务栏图标无法再次最小化主窗口的问题
+- 修复二级窗口（外观与行为、主题选择）滚轮被主窗口截获的问题
+- Agent 设置、用量计量、AI 人格设置抽屉支持拖拽调宽，修正表单标签与输入框错位
+- 统一数据目录为 exe 同级的 `hua-work`，首次启动自动创建 `.hua-agent`、`.hua-assistant` 等全部子目录
+- 补齐弹层、抽屉、菜单、确认框的进入与退出动效
+- 重做自动更新体验：发版说明、取消、下载、暂停/继续、断点续传、SHA256 校验、自动替换重启并恢复窗口位置
+- 反向代理相关源码与界面清理旧品牌字眼，统一为 HUA/suhua 标识
+- 补齐 AI Agent 网络安全审批：`http_fetch`、`web_search`、浏览器交互在询问模式下需要用户批准，规划模式只允许 GET/HEAD 与只读工具
+- 修复知识库增量索引测试缓存污染问题，自检全部通过
 
 ### 1.0.0
 
