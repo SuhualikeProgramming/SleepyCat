@@ -2,7 +2,7 @@
 
 > 苏华suhua 打造的 Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手与常用 AI 网页平台，装在一个 `sleepy-cat.exe` 里。
 
-当前正式版：**1.0.6**
+当前正式版：**1.0.7**
 
 下载地址：<https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest>
 
@@ -380,6 +380,26 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 
 ## 八、更新记录
 
+
+
+### 1.0.7
+
+- 修复人格元数据转义解析与显式人格选择被外部 harness 覆盖的问题，完善人格替换回归
+- 修复 VPN 离线自检缺少测试订阅时失败的问题，自检使用隔离 YAML fixture 且不访问真实网络
+- 修复任务自检空参数路径异常，并为更新下载增加暂停、Range 续传与 SHA256 校验自检
+- 修复任务栏图标单击收起仍依赖双击时序的问题，改为任务栏区域单击立即收起
+- 增强弹层方向性动效，按打开触发位置方向展开，关闭时原路缩回
+- 清理反向代理内核源码与文档中的旧品牌字样，保留必要的第三方许可证声明
+- 完成官网 HUA 主体页面部署与 HTTPS 校验
+### 1.0.7
+
+- 修复人格元数据转义解析与显式人格选择被外部 harness 覆盖的问题，完善人格替换回归
+- 修复 VPN 离线自检缺少测试订阅时失败的问题，自检使用隔离 YAML fixture 且不访问真实网络
+- 修复任务自检空参数路径异常，并为更新下载增加暂停、Range 续传与 SHA256 校验自检
+- 修复任务栏图标单击收起仍依赖双击时序的问题，改为任务栏区域单击立即收起
+- 增强弹层方向性动效，按打开触发位置方向展开，关闭时原路缩回
+- 清理反向代理内核源码与文档中的旧品牌字样，保留必要的第三方许可证声明
+- 完成官网 HUA 主体页面部署与 HTTPS 校验
 ### 1.0.6
 
 - 修复强制结束主程序后看门狗一同被结束、系统代理可能残留为失效 `127.0.0.1` 端口的问题
@@ -444,3 +464,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 - 集成 VPN 代理、AI Agent、AI 反向代理、AI 助手与多平台网页入口
 - 全部按钮圆角化，弹窗跟随主题并固定屏幕居中
 - 重写 Agent 设置、用量计量、AI 人格设置右侧抽屉
+
