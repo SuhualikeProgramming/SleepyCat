@@ -2,7 +2,7 @@
 
 > 苏华suhua 打造的 Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手与常用 AI 网页平台，装在一个 `sleepy-cat.exe` 里。
 
-当前正式版：**1.0.3**
+当前正式版：**1.0.4**
 
 下载地址：<https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest>
 
@@ -55,7 +55,7 @@
 
 1. 打开 [Releases](https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest)，下载 `sleepy-cat.exe`。
 2. 放到一个单独文件夹，例如 `D:\HUA\sleepy-cat.exe`。程序不需要安装器。
-3. 双击运行。首次启动会自动解包内置组件，并在 exe 同级生成 `AIWorkbenchData`。
+3. 双击运行。首次启动会自动解包内置组件，并在 exe 同级生成 `hua-work` 便携数据目录。
 4. 首次进入默认打开 **VPN 代理** 页面；在订阅框粘贴自己的订阅地址，点 **保存并更新**。
 5. 节点列表出现后，选择节点并连接。
 
@@ -138,8 +138,10 @@
 
 #### 会话与工作区
 
-- 首次进入可选择或新建工作区与项目。
-- 会话创建后固定归属当前工作区与项目，不再重复显示选择器。
+- 首次进入默认使用 exe 同级的 `hua-work\.hua-agent` 作为工作区。
+- 左侧项目区域可新建项目，并选择任意已有文件夹或新建空文件夹；一个项目可添加多个根目录。
+- 会话创建后固定归属当前工作区与项目，不再重复显示选择器；对话运行期间不能切换或更换项目。
+- Agent 设置中不再重复提供“项目工作区”字段，避免与会话绑定关系冲突。
 - 左侧会话栏支持新建、重命名、删除、搜索。
 - 输入框支持粘贴图片与附件，不限次数。
 - 模型切换位于发送按钮左侧。
@@ -275,18 +277,28 @@
 - 更新
 - 关于
 
-默认数据目录是 exe 同级的 `AIWorkbenchData`。可在设置中更换目录并迁移现有数据。
+默认数据目录是 exe 同级的 `hua-work`。首次启动会自动创建完整目录树；可在设置中更换数据存储位置并迁移现有数据。
 
 ```
-AIWorkbenchData\
+hua-work\
   settings.ini          界面与行为设置
   vpn\                  VPN 订阅、节点与配置
-  agent\                AI Agent 会话、技能、知识库、人格
-  assistant\            AI 助手配置、任务、技能与审计
+  browser\              内嵌网页数据
   agent-proxy\          AI 反向代理供应商与路由
-  Browser\              内嵌网页数据
   core\                 mihomo 内核与规则
   runtime\              WebView2 组件
+  .hua-agent\           AI Agent 默认工作区与本地数据
+    projects\           项目配置
+    sessions\           会话记录
+    skills\             Skills
+    knowledge\          知识库
+    personas\           AI 人格
+    instructions\       分层指令
+    commands\           自定义命令
+    automation\         自动化
+    memory.md           持久记忆
+    mcp.json            MCP 配置
+  .hua-assistant\       AI 助手配置、任务、技能与审计
 ```
 
 复制 `sleepy-cat.exe` 到其他电脑不会带走订阅、密钥或会话。
@@ -366,6 +378,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 ---
 
 ## 八、更新记录
+
+### 1.0.4
+
+- 修复托盘右键退出偶尔无法退出应用及进程的问题；确认框动画不再丢失确认结果，退出时统一停止 VPN、AI 反向代理、AI Agent、AI 助手、子 Agent、PTY、MCP 与后台任务
+- 修复 AI Agent 新建项目无法选择文件夹的问题；默认工作区仍为 `hua-work\.hua-agent`，新建项目可选择任意已有文件夹或空文件夹，并支持多个项目根目录
+- 移除 Agent 设置中重复的“项目工作区”字段；项目与会话工作区严格绑定，运行期间禁止切换项目
+- 修复“设置 → 版本信息”滚轮带动主窗口的问题；滚轮只在版本信息窗口内生效，不干扰主界面及其他二级窗口
+- 清理旧版 AI 反向代理退出路径，确保托盘退出时服务、静态引用与后台资源完整释放
+- 修正官网公开下载链接与 README 数据目录说明
 
 ### 1.0.3
 
