@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="瞌睡猫 sleepy-cat.exe — 苏华suhua 打造的 Windows 一体化 AI 桌面工作台，集成 VPN 代理、AI Agent、AI 反向代理与电脑助手。">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>瞌睡猫 sleepy-cat.exe · 苏华suhua</title>
+  <link rel="icon" href="assets/app.png">
+  <style>
+    :root {
+      --cream: #f7f2e8;
+      --paper: #fffdf8;
+      --ink: #172026;
+      --muted: #667078;
+      --line: rgba(23, 32, 38, .11);
+      --night: #111a20;
+      --night-2: #1b2930;
+      --mint: #76d7c4;
+      --mint-deep: #287f74;
+      --orange: #f2a15f;
+      --pink: #f0a3a8;
+      --shadow: 0 28px 80px rgba(45, 53, 56, .13);
+      --radius: 32px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; opacity: .25; z-index: 50;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    .blob {
+      position: fixed; border-radius: 50%; filter: blur(14px); pointer-events: none; z-index: -1;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+    .blob.one { width: 420px; height: 420px; left: -150px; top: -130px; background: rgba(118,215,196,.22); }
+    .blob.two { width: 360px; height: 360px; right: -100px; top: 24%; background: rgba(242,161,95,.17); animation-delay: -5s; }
+    @keyframes float { to { transform: translate3d(25px, 32px, 0) rotate(8deg); } }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    nav {
+      height: 78px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 30; background: rgba(247,242,232,.78);
+      backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid transparent;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    nav.scrolled { border-color: var(--line); box-shadow: 0 10px 32px rgba(34,43,45,.06); }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; box-shadow: 0 8px 20px rgba(35,48,50,.12); }
+    .brand strong { display: block; font-size: 16px; letter-spacing: -.2px; }
+    .brand span { display: block; margin-top: 2px; font-size: 10px; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; }
+    .links { display: flex; align-items: center; gap: 24px; font-size: 13px; }
+    .links a { text-decoration: none; color: var(--muted); transition: color .2s; }
+    .links a:hover { color: var(--ink); }
+    .top-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; text-decoration: none; border-radius: 999px; cursor: pointer;
+      transition: transform .24s var(--ease), box-shadow .24s var(--ease), background .24s;
+    }
+    .top-cta { padding: 11px 18px; color: white; background: var(--night); font-size: 13px; font-weight: 700; }
+    .top-cta:hover, .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(23,32,38,.2); }
+    .hero { padding: 72px 0 54px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 58px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,253,248,.72); font-size: 11px; font-weight: 700; letter-spacing: .8px; color: var(--mint-deep); }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(118,215,196,.18); }
+    h1 { margin: 22px 0 18px; font-size: clamp(48px, 6.4vw, 86px); line-height: .98; letter-spacing: -4.5px; font-weight: 800; }
+    h1 span { display: block; color: var(--mint-deep); }
+    .hero-copy { max-width: 600px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { padding: 14px 22px; font-size: 14px; font-weight: 700; }
+    .btn.primary { background: var(--night); color: white; box-shadow: 0 16px 38px rgba(17,26,32,.22); }
+    .btn.ghost { background: rgba(255,253,248,.76); color: var(--ink); border: 1px solid var(--line); }
+    .btn svg { width: 17px; height: 17px; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; color: var(--muted); font-size: 11px; }
+    .hero-note span { display: flex; align-items: center; gap: 6px; }
+    .hero-note b { color: var(--mint-deep); font-size: 13px; }
+    .stage { position: relative; min-height: 530px; display: flex; align-items: center; justify-content: center; }
+    .halo { position: absolute; width: 430px; height: 430px; border-radius: 50%; background: radial-gradient(circle, rgba(118,215,196,.38), rgba(242,161,95,.08) 56%, transparent 72%); filter: blur(2px); }
+    .cat-wrap { position: relative; width: min(430px, 88vw); aspect-ratio: 1; border-radius: 50%; background: rgba(255,253,248,.7); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow); display: grid; place-items: center; animation: breathe 5.5s ease-in-out infinite; }
+    .cat-wrap:after { content: ""; position: absolute; inset: 28px; border-radius: 50%; border: 1px dashed rgba(40,127,116,.24); animation: spin 28s linear infinite; }
+    .cat-wrap img { width: 72%; height: 72%; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(30,45,48,.18)); animation: catFloat 4.4s ease-in-out infinite; }
+    .zzz { position: absolute; right: 10%; top: 8%; display: flex; flex-direction: column; align-items: center; color: var(--mint-deep); font-weight: 800; }
+    .zzz span { animation: zzz 2.8s ease-in-out infinite; }
+    .zzz span:nth-child(2) { font-size: 21px; animation-delay: .35s; }
+    .zzz span:nth-child(3) { font-size: 28px; animation-delay: .7s; }
+    @keyframes breathe { 50% { transform: scale(1.015); } }
+    @keyframes catFloat { 50% { transform: translateY(-7px) rotate(-1deg); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes zzz { 0%, 100% { opacity: .2; transform: translateY(6px) rotate(-8deg); } 45% { opacity: 1; transform: translateY(-3px) rotate(5deg); } }
+    .orbit-chip { position: absolute; padding: 11px 15px; display: flex; align-items: center; gap: 8px; border-radius: 14px; background: rgba(255,253,248,.88); border: 1px solid rgba(255,255,255,.86); box-shadow: 0 14px 36px rgba(32,45,47,.12); backdrop-filter: blur(12px); font-size: 12px; font-weight: 700; animation: chipFloat 5s ease-in-out infinite; }
+    .orbit-chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); }
+    .orbit-chip.a { left: 0; top: 17%; animation-delay: -1s; }
+    .orbit-chip.b { right: 0; top: 32%; animation-delay: -2.5s; }
+    .orbit-chip.c { left: 3%; bottom: 13%; animation-delay: -3.5s; }
+    @keyframes chipFloat { 50% { transform: translateY(-8px); } }
+    .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 12px auto 78px; }
+    .trust div { padding: 18px 20px; border-top: 1px solid var(--line); }
+    .trust strong { display: block; font-size: 22px; letter-spacing: -.6px; }
+    .trust span { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); }
+    section { padding: 72px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    .kicker { margin: 0 0 10px; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--mint-deep); }
+    h2 { margin: 0; font-size: clamp(32px, 4vw, 52px); letter-spacing: -2.3px; line-height: 1.06; }
+    .section-head p { max-width: 480px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .feature {
+      position: relative; min-height: 310px; padding: 30px; overflow: hidden; border-radius: var(--radius);
+      background: var(--paper); border: 1px solid rgba(23,32,38,.08); box-shadow: 0 15px 48px rgba(44,51,52,.07);
+      transition: transform .32s var(--ease), box-shadow .32s var(--ease);
+    }
+    .feature:hover { transform: translateY(-6px); box-shadow: 0 24px 65px rgba(44,51,52,.13); }
+    .feature.dark { color: #edf7f4; background: var(--night); border-color: transparent; }
+    .feature.mint { background: linear-gradient(145deg, #dff4ed, #f7f3e9); }
+    .feature.warm { background: linear-gradient(145deg, #f8e8d8, #fffaf1); }
+    .f-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: rgba(40,127,116,.12); color: var(--mint-deep); }
+    .dark .f-icon { background: rgba(118,215,196,.14); color: var(--mint); }
+    .f-icon svg { width: 24px; height: 24px; }
+    .feature h3 { margin: 25px 0 9px; font-size: 22px; letter-spacing: -.5px; }
+    .feature p { margin: 0; max-width: 440px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .dark p { color: #9db2b4; }
+    .feature ul { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
+    .feature li { padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,.55); border: 1px solid rgba(23,32,38,.07); font-size: 10px; color: var(--muted); }
+    .dark li { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); color: #b8cac9; }
+    .f-art { position: absolute; right: -25px; bottom: -45px; width: 190px; opacity: .16; transform: rotate(-8deg); pointer-events: none; }
+    .dark .f-art { opacity: .3; }
+    .experience { border-radius: 38px; padding: 58px; color: #eef8f5; background: var(--night); overflow: hidden; position: relative; }
+    .experience:before { content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -230px; border-radius: 50%; background: radial-gradient(circle, rgba(118,215,196,.24), transparent 67%); }
+    .experience .kicker { color: var(--mint); }
+    .experience h2 { max-width: 760px; }
+    .exp-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 42px; align-items: center; margin-top: 42px; position: relative; }
+    .exp-list { display: grid; gap: 12px; }
+    .exp-item { display: grid; grid-template-columns: 42px 1fr; gap: 14px; padding: 17px; border-radius: 18px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.07); }
+    .exp-num { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: var(--night); background: var(--mint); font-weight: 800; }
+    .exp-item strong { display: block; margin-bottom: 5px; font-size: 14px; }
+    .exp-item span { color: #98afb0; font-size: 12px; line-height: 1.65; }
+    .app-card { padding: 22px; border-radius: 26px; background: #f5f1e7; color: var(--ink); transform: rotate(2.2deg); box-shadow: 0 32px 80px rgba(0,0,0,.3); }
+    .app-card-bar { display: flex; align-items: center; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid rgba(23,32,38,.08); }
+    .app-card-bar i { width: 7px; height: 7px; border-radius: 50%; background: #c8c2b6; }
+    .app-card-bar span { margin-left: auto; font-size: 9px; color: #8d877d; }
+    .app-card-body { display: grid; grid-template-columns: 80px 1fr; gap: 14px; padding-top: 16px; }
+    .app-nav { display: grid; gap: 8px; align-content: start; }
+    .app-nav i { height: 32px; border-radius: 10px; background: rgba(23,32,38,.055); }
+    .app-nav i:first-child { background: var(--night); }
+    .app-main { padding: 18px; border-radius: 18px; background: white; box-shadow: 0 10px 30px rgba(40,47,47,.08); }
+    .app-main img { width: 96px; float: right; margin: -8px -4px 4px 8px; }
+    .app-main h4 { margin: 0 0 9px; font-size: 16px; }
+    .app-main p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .app-status { margin-top: 16px; padding: 11px 12px; border-radius: 11px; background: #e7f4ef; color: #287f74; font-size: 10px; font-weight: 700; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step { padding: 26px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,253,248,.65); }
+    .step b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--night); color: white; font-size: 12px; }
+    .step h3 { margin: 22px 0 8px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .download { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: 42px; border-radius: 32px; background: linear-gradient(135deg, #dff3ed, #f8ebdc); border: 1px solid rgba(40,127,116,.13); }
+    .download h2 { font-size: clamp(30px, 3.6vw, 46px); }
+    .download p { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .download .btn { background: var(--night); color: white; white-space: nowrap; }
+    footer { padding: 34px 0 46px; color: var(--muted); font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .footer-row a { text-decoration: none; }
+    .footer-row a:hover { color: var(--ink); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 44px; }
+      .stage { min-height: 440px; }
+      .trust { grid-template-columns: repeat(2, 1fr); }
+      .exp-grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .links a:not(.top-cta) { display: none; }
+      .download { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1180px); }
+      nav { height: 68px; }
+      .links > a:not(.top-cta) { display: none; }
+      .top-cta { display: none; }
+      .brand span { display: none; }
+      .hero { gap: 28px; }
+      h1 { font-size: 50px; letter-spacing: -3px; }
+      .stage { min-height: 380px; }
+      .cat-wrap { width: 310px; }
+      .orbit-chip { font-size: 9px; padding: 7px 8px; }
+      .orbit-chip.a { left: 2%; top: 12%; }
+      .orbit-chip.b { right: 2%; top: 24%; display: none; }
+      .orbit-chip.c { left: 2%; bottom: 9%; }
+      .experience { padding: 32px 20px; border-radius: 28px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .feature { padding: 24px; }
+      .download { padding: 28px 22px; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div><div class="blob one"></div><div class="blob two"></div>
+  <div class="wrap">
+    <nav id="nav">
+      <a class="brand" href="#top" aria-label="瞌睡猫首页">
+        <img src="assets/app.png" alt="瞌睡猫图标">
+        <div><strong>瞌睡猫</strong><span>by 苏华suhua</span></div>
+      </a>
+      <div class="links">
+        <a href="#features">核心能力</a><a href="#experience">桌面体验</a><a href="#download">下载</a>
+        <a class="top-cta" href="https://github.com/SuhualikeProgramming/hua-agent-releases/releases" target="_blank" rel="noopener">前往 GitHub <span>↗</span></a>
+      </div>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><i></i> Windows 10 / 11 · 单文件桌面工作台</div>
+          <h1>让网络与 AI，<span>安静地替你工作。</span></h1>
+          <p class="hero-copy">瞌睡猫 sleepy-cat.exe 由苏华suhua打造，把 VPN 代理、AI Agent、AI 反向代理与电脑助手收进一个窗口。配置留在本机，能力装进一个文件。</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/SuhualikeProgramming/hua-agent-releases/releases" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 sleepy-cat.exe
+            </a>
+            <a class="btn ghost" href="https://github.com/SuhualikeProgramming/hua-agent-releases" target="_blank" rel="noopener">查看详细说明 <span>↗</span></a>
+          </div>
+          <div class="hero-note"><span><b>✓</b> 数据仅存本机</span><span><b>✓</b> 单实例与托盘驻留</span><span><b>✓</b> 签名更新校验</span></div>
+        </div>
+        <div class="stage" aria-label="瞌睡猫主视觉">
+          <div class="halo"></div>
+          <div class="cat-wrap"><img src="assets/app.png" alt="趴着睡觉的猫咪"><div class="zzz"><span>z</span><span>z</span><span>Z</span></div></div>
+          <div class="orbit-chip a"><i></i>VPN 已就绪</div>
+          <div class="orbit-chip b"><i></i>AI Agent 深度推理</div>
+          <div class="orbit-chip c"><i></i>反向代理运行中</div>
+        </div>
+      </section>
+
+      <div class="trust reveal">
+        <div><strong>4 合 1</strong><span>VPN · Agent · 网关 · 助手</span></div>
+        <div><strong>1 个 exe</strong><span>核心、规则与界面全部内置</span></div>
+        <div><strong>12 路</strong><span>节点可用性并发检测</span></div>
+        <div><strong>0 上传</strong><span>订阅、密钥与会话留在本机</span></div>
+      </div>
+
+      <section id="features">
+        <div class="section-head reveal">
+          <div><p class="kicker">One quiet workspace</p><h2>该有的能力，都在一张桌面里。</h2></div>
+          <p>不是把多个工具硬塞在一起，而是让网络、模型和电脑操作共享同一套状态、主题与工作流。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature dark reveal">
+            <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>VPN 代理</h3>
+            <p>浏览器、系统与全局三种模式按需切换。订阅更新后自动并发检测真实可用性，已连接节点置顶，不反复刷新列表。</p>
+            <ul><li>mihomo 内核</li><li>12 路并发探测</li><li>连接状态联动</li><li>异常退出自恢复</li></ul>
+            <img class="f-art" src="assets/app.png" alt="">
+          </article>
+          <article class="feature mint reveal">
+            <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14v11H8l-3 3V6Z"/><path d="M8 10h8M8 13h5"/></svg></div>
+            <h3>AI Agent</h3>
+            <p>流式对话、工具调用、项目工作区、Skills、知识库、持久记忆、MCP、分层指令与自动化。推理强度会真实写入请求参数。</p>
+            <ul><li>多模型协议</li><li>子 Agent 进程</li><li>用量计量</li><li>人格设置</li></ul>
+            <img class="f-art" src="assets/agent.png" alt="">
+          </article>
+          <article class="feature warm reveal">
+            <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 11 7.4-4M8.3 13l7.4 4"/></svg></div>
+            <h3>AI 反向代理</h3>
+            <p>统一管理模型供应商、密钥、别名、路由与故障切换，为 Codex、OpenCode 等外部 Agent 生成本机接入配置。</p>
+            <ul><li>OpenAI 兼容</li><li>优先级路由</li><li>请求追踪</li><li>仅回环监听</li></ul>
+            <img class="f-art" src="assets/reverse.png" alt="">
+          </article>
+          <article class="feature reveal">
+            <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M9 10h6M9 14h4"/></svg></div>
+            <h3>AI 助手</h3>
+            <p>一个与聊天 Agent 独立的电脑员工：规划任务、操作窗口、读写文件、运行命令、观察屏幕，并支持常驻与定时执行。</p>
+            <ul><li>权限范围可选</li><li>操作审计</li><li>崩溃恢复</li><li>技能沉淀</li></ul>
+            <img class="f-art" src="assets/assistant.png" alt="">
+          </article>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="experience reveal">
+          <p class="kicker">Calm, fast, personal</p>
+          <h2>像一只睡在桌角的猫，安静，却一直在状态。</h2>
+          <div class="exp-grid">
+            <div class="exp-list">
+              <div class="exp-item"><div class="exp-num">01</div><div><strong>主题与动效同步整套界面</strong><span>侧边栏、标题栏、卡片、抽屉与内嵌网页一起切换；入场、回弹和关闭都有连续动效。</span></div></div>
+              <div class="exp-item"><div class="exp-num">02</div><div><strong>版本信息与绿色更新提醒</strong><span>设置齿轮出现绿色提示，点击进入版本信息即可查看说明、下载、暂停或继续。</span></div></div>
+              <div class="exp-item"><div class="exp-num">03</div><div><strong>真正属于本机的数据</strong><span>订阅、API Key、会话、人格和知识库不会随 exe 复制走，换台电脑需要重新填写。</span></div></div>
+            </div>
+            <div class="app-card">
+              <div class="app-card-bar"><i></i><i></i><i></i><span>sleepy-cat.exe</span></div>
+              <div class="app-card-body">
+                <div class="app-nav"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="app-main">
+                  <img src="assets/app.png" alt="">
+                  <h4>AI Agent</h4>
+                  <p>推理强度、工作区、Skills 与 MCP 都集中在当前会话里，不打断思路。</p>
+                  <div class="app-status">● 已连接 · 深度推理 · 120 FPS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head reveal">
+          <div><p class="kicker">Start in a minute</p><h2>下载、运行、开始。</h2></div>
+          <p>无需安装器。首次运行会在 exe 同级准备便携目录，所有个人配置保存在这里。</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><b>1</b><h3>下载正式版</h3><p>前往 GitHub Releases 下载最新的 sleepy-cat.exe，放入一个独立文件夹。</p></article>
+          <article class="step reveal"><b>2</b><h3>填写自己的配置</h3><p>打开 VPN 代理填写订阅地址；打开 AI Agent 填写 Base URL、API Key 与模型。</p></article>
+          <article class="step reveal"><b>3</b><h3>按需授权与使用</h3><p>浏览器模式不触碰系统代理；需要全局模式或桌面操作时，再按提示授予管理员权限。</p></article>
+        </div>
+      </section>
+
+      <section id="download">
+        <div class="download reveal">
+          <div><p class="kicker">Ready when you are</p><h2>把瞌睡猫带回去。</h2><p>正式包、版本说明与历史版本均在发布仓库。建议下载后核对 update.json 中的 SHA256。</p></div>
+          <a class="btn primary" href="https://github.com/SuhualikeProgramming/hua-agent-releases/releases" target="_blank" rel="noopener">前往 Releases 下载 <span>↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-row">
+        <div>© 2026 瞌睡猫 · 作者：苏华suhua</div>
+        <div><a href="https://github.com/SuhualikeProgramming/hua-agent-releases" target="_blank" rel="noopener">发布仓库</a> · <a href="https://github.com/SuhualikeProgramming/hua-agent-releases/releases" target="_blank" rel="noopener">下载最新版本</a></div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    const cat = document.querySelector('.cat-wrap');
+    addEventListener('pointermove', e => {
+      const x = (e.clientX / innerWidth - .5) * 8, y = (e.clientY / innerHeight - .5) * 8;
+      cat.style.translate = `${x}px ${y}px`;
+    }, { passive: true });
+  </script>
+</body>
+</html>
