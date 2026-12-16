@@ -1,20 +1,24 @@
-# HUA Agent/VPN
+# 瞌睡猫 sleepy-cat
 
-> Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手与常用 AI 网页平台，装在一个 `hua_ai.exe` 里。
+> 苏华suhua 打造的 Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手与常用 AI 网页平台，装在一个 `sleepy-cat.exe` 里。
 
-当前正式版：**1.0.2**
+当前正式版：**1.0.3**
 
 下载地址：<https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest>
+
+官网页面：`website/index.html`（纯静态，可直接部署）
+
+作者：**苏华suhua**
 
 ---
 
 ## 一、介绍与亮点
 
-HUA Agent/VPN 面向需要“一个窗口处理全部 AI 工作”的用户：不用在浏览器、代理客户端、命令行 Agent 之间来回切换，也不用单独安装运行库。
+瞌睡猫 sleepy-cat 面向需要“一个窗口处理全部 AI 工作”的用户：不用在浏览器、代理客户端、命令行 Agent 之间来回切换，也不用单独安装运行库。
 
 ### 核心亮点
 
-- **单文件交付**：正式产物只有一个 `hua_ai.exe`。VPN 内核、规则库、图标、猫咪动画、网页资源、Agent 界面全部内置，复制到任意 Windows 10/11 x64 电脑即可运行。
+- **单文件交付**：正式产物只有一个 `sleepy-cat.exe`。VPN 内核、规则库、图标、猫咪动画、网页资源、Agent 界面全部内置，复制到任意 Windows 10/11 x64 电脑即可运行。
 - **四种工作模式集中管理**：VPN 代理、AI Agent、AI 反向代理、AI 助手各自独立，互不覆盖配置。
 - **浏览器级代理与全局代理可选**：浏览器模式只代理应用内网页；系统代理影响遵循系统代理的程序；全局模式通过虚拟网卡接管全部流量。
 - **节点真实可用性检测**：不是只看延迟数字，而是启动隔离探测内核真实发起请求，筛掉“显示在线但连不上”的节点。
@@ -49,13 +53,13 @@ HUA Agent/VPN 面向需要“一个窗口处理全部 AI 工作”的用户：�
 
 ### 安装步骤
 
-1. 打开 [Releases](https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest)，下载 `hua_ai.exe`。
-2. 放到一个单独文件夹，例如 `D:\HUA\hua_ai.exe`。程序不需要安装器。
+1. 打开 [Releases](https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest)，下载 `sleepy-cat.exe`。
+2. 放到一个单独文件夹，例如 `D:\HUA\sleepy-cat.exe`。程序不需要安装器。
 3. 双击运行。首次启动会自动解包内置组件，并在 exe 同级生成 `AIWorkbenchData`。
 4. 首次进入默认打开 **VPN 代理** 页面；在订阅框粘贴自己的订阅地址，点 **保存并更新**。
 5. 节点列表出现后，选择节点并连接。
 
-> `hua_ai.exe` 不包含任何人的订阅、账号或 API Key。复制给他人后，对方需要填写自己的配置，数据只保存在对方电脑。
+> `sleepy-cat.exe` 不包含任何人的订阅、账号或 API Key。复制给他人后，对方需要填写自己的配置，数据只保存在对方电脑。
 
 ### 校验下载
 
@@ -285,7 +289,7 @@ AIWorkbenchData\
   runtime\              WebView2 组件
 ```
 
-复制 `hua_ai.exe` 到其他电脑不会带走订阅、密钥或会话。
+复制 `sleepy-cat.exe` 到其他电脑不会带走订阅、密钥或会话。
 
 ---
 
@@ -345,7 +349,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build-core.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1
 ```
 
-产物为 `build\hua_ai.exe`。
+产物默认为 `build\hua_ai.exe`，发布时重命名为 `sleepy-cat.exe`。
 
 UI 回归构建：
 
@@ -362,6 +366,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 ---
 
 ## 八、更新记录
+
+### 1.0.3
+
+- 软件正式名称统一为“瞌睡猫 sleepy-cat.exe”，作者统一为“苏华suhua”，新增瞌睡猫主题静态官网
+- 设置中新增“版本信息”窗口，展示当前版本、程序简介与作者，支持检查更新、下载、暂停/继续下载
+- 启动时自动检查新版本；发现更新后设置齿轮显示绿色感叹号，悬停提示前往“设置 → 版本信息”
+- 修复 GitHub Release 302 重定向导致更新清单与安装包下载失败的问题，保留 RSA 签名与 SHA256 双重校验
+- AI Agent 新增 Codex 风格推理强度选择，支持自动、低、中、高、超高、极致，并真实映射到 OpenAI、Anthropic、Gemini 请求参数
+- 推理强度支持会话级覆盖与恢复跟随全局，自动保存到当前会话
+- 增强窗口入场/退场、抽屉、菜单、确认框与弹层的位移动效和缓动曲线，修复动画被提前截断的问题
+- 修复自动更新状态在窗口句柄创建前回调导致的跨线程风险，并清理 Agent 页面中已废弃的旧更新链路
+- 新增三套可交互 UI 评审稿：iOS Liquid Glass、Aurora Command、Editorial Paper；入口见 `designs/ui-concepts/index.html`
 
 ### 1.0.2
 
