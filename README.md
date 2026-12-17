@@ -1,18 +1,20 @@
+# 瞌睡猫 v1.0.10
+
+- Agent 配置保存按钮持续高亮，缺失 Base URL、API Key、模型时逐项提示并聚焦定位。
+- AI 反向代理同步 0.1.6649 插件市场、供应商预设与插件安装兼容；新增“瞌睡猫”一键接入并展示可复制 Base URL/API Key。
+- VPN 未选择可用节点时禁止连接，并提示“请选择可用节点再进行连接”。
+- “重置电脑代理路由”扩展为全局代理清理，覆盖系统代理、WinHTTP、环境、策略、连接配置、WSL、自启动项与可识别代理进程。
+- 仓库更名为 SleepyCat 与 sleepy-cat-resource；修复任务栏最小化恢复。
+
+---
+
 # 瞌睡猫
-
-## v1.0.9（2026-12-17）
-
-- 重置电脑代理路由覆盖瞌睡猫自有 VPN、节点探测、守护进程、反向代理与浏览器代理线程，恢复原网络并保留其他软件代理。
-- VPN 日志区纯只读展示，不可点击。
-- Agent 模型数量与列表一致，完整展示全部模型。
-- 三个 Agent 配置抽屉滚轮局部滚动修复。
-
 
 > 苏华suhua 打造的 Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手与常用 AI 网页平台，装在一个 `sleepy-cat.exe` 里。
 
-当前正式版：**1.0.8**
+当前正式版：**1.0.10**
 
-下载地址：<https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest>
+下载地址：<https://github.com/SuhualikeProgramming/sleepy-cat-resource/releases/latest>
 
 官网页面：`website/index.html`（纯静态，可直接部署）
 
@@ -61,7 +63,7 @@
 
 ### 安装步骤
 
-1. 打开 [Releases](https://github.com/SuhualikeProgramming/hua-agent-releases/releases/latest)，下载 `sleepy-cat.exe`。
+1. 打开 [Releases](https://github.com/SuhualikeProgramming/sleepy-cat-resource/releases/latest)，下载 `sleepy-cat.exe`。
 2. 放到一个单独文件夹，例如 `D:\HUA\sleepy-cat.exe`。程序不需要安装器。
 3. 双击运行。首次启动会自动解包内置组件，并在 exe 同级生成 `hua-work` 便携数据目录。
 4. 首次进入默认打开 **VPN 代理** 页面；在订阅框粘贴自己的订阅地址，点 **保存并更新**。
@@ -388,7 +390,24 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 
 ## 八、更新记录
 
+### 1.0.10
 
+- Agent 配置抽屉保存按钮持续高亮，不再置灰；保存时逐项提示并定位缺失的 Base URL、API Key 或模型名称
+- AI 反向代理同步上游插件市场、供应商预设与插件安装兼容，支持搜索、安装、更新和卸载插件
+- AI 反向代理新增“瞌睡猫”一键接入，自动配置内置 AI Agent 的 Base URL、API Key 与模型，并在已接入详情首行展示可复制凭据
+- VPN 代理未选择可用节点时禁止连接，并明确提示“请选择可用节点再进行连接”
+- “重置电脑代理路由”扩展为全局代理清理：系统代理、WinHTTP、进程环境、策略、连接配置、WSL、自启动项与可识别代理进程；隔离自检不修改真实系统网络
+- GitHub 仓库更名为 `SleepyCat` 与 `sleepy-cat-resource`，同步更新下载、更新清单与文档地址
+- 修复最小化后点击 Windows 任务栏图标无法恢复主窗口的问题
+
+### 1.0.9
+
+- “重置电脑代理路由”现在会取消进行中的订阅请求、停止节点探测、恢复瞌睡猫自有系统代理、停止 VPN 内核、HUA 反向代理与 AI 反向代理、释放浏览器代理环境，并清理瞌睡猫精确路径下的残留内核、守护进程、反向代理与代理浏览器进程
+- 重置流程增加自有进程路径保护与无关软件代理保留策略；其他软件或外部 Xray 的代理与进程不会被覆盖或误杀
+- VPN 日志区改为纯自绘只读展示控件，不可获得焦点、选择文字或触发点击，同时保留自动显示最新日志与主题同步
+- Agent 模型列表按 ID 去重、裁剪空白、大小写不敏感并稳定排序；模型数量标签与实际模型列表一致，设置中完整展开全部模型
+- Agent 设置、用量计量、AI 人格设置三个抽屉改为内部局部滚轮滚动，不再带动主窗口；抽屉标题、标签栏和边缘区域也可滚轮操作
+- 补充模型去重排序、日志不可交互、订阅取消、路由重置安全矩阵、探测停止生命周期与真实 WebView2 滚轮/模型数量回归
 
 ### 1.0.8
 
