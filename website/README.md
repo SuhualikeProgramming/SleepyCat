@@ -2,7 +2,7 @@
 
 作者：苏华suhua
 
-本目录是 `sleepy-cat.exe` 的纯静态官网，无构建依赖，直接打开 `index.html` 即可预览。
+本目录是瞌睡猫（发布文件 `sleepy-cat.exe`）的纯静态官网，无构建依赖，直接打开 `index.html` 即可预览。
 
 ## 页面入口
 
