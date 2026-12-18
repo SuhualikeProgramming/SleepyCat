@@ -19,11 +19,11 @@
 - VPN 代理：订阅解析、并发节点探测、节点置顶、系统/浏览器代理范围、异常退出恢复与“重置电脑代理路由”兜底。
 - 安全默认：危险操作需要确认；自动更新校验 RSA 签名与 SHA256；反向代理与日志对凭据脱敏。
 
-## 二、下载安装
+## 二、下载安装\n\n官网直接下载：[https://suhua.love/downloads/sleepy-cat.zip](https://suhua.love/downloads/sleepy-cat.zip)（压缩包内为正式版 `sleepy-cat.exe`）。
 
 1. 打开 [Releases](https://github.com/SuhualikeProgramming/SleepyCat/releases/latest)。
 2. 下载 `sleepy-cat.exe` 到任意可写目录并运行；Windows 10/11 x64 均可使用。
-3. 首次启动会创建同级 `hua-work` 数据目录；缺失 WebView2、Bun 等可选组件时会显示环境检测页，可选择安装目录、后台下载、跳过或一周内不再提醒。
+3. 首次启动会创建同级 `hua-work` 数据目录，默认主题为“猫狗大战”、默认打开 VPN 代理、默认渲染帧率为 120 帧、目录默认收起；缺失 WebView2、Bun 等可选组件时会显示环境检测页，可选择安装目录、后台下载、跳过或一周内不再提醒。
 4. 需要管理员权限的 VPN TUN、证书绑定或系统级操作，会由 Windows 提示或由功能明确说明。
 
 ## 三、使用详细说明
