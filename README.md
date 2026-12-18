@@ -6,7 +6,9 @@
 
 下载地址：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
 
-官网页面：`website/index.html`（纯静态，可直接部署）
+官方网站：<https://suhua.love>
+
+官网源码：`website/index.html`（纯静态，可直接部署）
 
 作者：**苏华suhua**
 
@@ -51,6 +53,12 @@
 | 网页组件 | Microsoft Edge WebView2 Runtime（Windows 10/11 通常已安装；缺失时自动检测并提示安装） |
 | 插件运行时 | Bun 1.4.2（AI 反向代理运行第三方插件需要；缺失时可选择目录后后台自动安装） |
 | 磁盘 | 建议预留 1 GB 以上，用于解包内核、规则和网页缓存 |
+
+### 下载与官网
+
+- 官方网站：<https://suhua.love>
+- GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
+- 源码仓库：<https://github.com/SuhualikeProgramming/sleepy-cat-resource>
 
 ### 安装步骤
 
