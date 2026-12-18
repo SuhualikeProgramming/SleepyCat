@@ -60,6 +60,12 @@
 - GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
 - 源码仓库：<https://github.com/SuhualikeProgramming/sleepy-cat-resource>
 
+### 下载与官网
+
+- 官方网站：<https://suhua.love>
+- GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
+- 源码仓库：<https://github.com/SuhualikeProgramming/sleepy-cat-resource>
+
 ### 安装步骤
 
 1. 打开 [Releases](https://github.com/SuhualikeProgramming/SleepyCat/releases/latest)，下载 `sleepy-cat.exe`。
