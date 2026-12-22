@@ -2,7 +2,7 @@
 
 > 苏华suhua 打造的 Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手、项目助手、远程控制与常用 AI 网页平台，装在一个 `瞌睡猫.exe` 里。
 
-当前正式版：**1.0.26**
+当前正式版：**1.0.27**
 
 官网直接下载：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
 
@@ -457,6 +457,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 ---
 
 ## 八、更新记录
+
+### 1.0.27
+
+- **修复 AI Agent 无法进入**：修正 WebView2 初始化期间被隐藏导致的加载暂停问题，并在页面显示、环境就绪与重新进入时补齐幂等重试；本地页面完成导航后正常关闭加载层。
+- **修复 AI Agent 菜单图标花屏**：修正预乘 Alpha 位图缩放锐化后 RGB 超过 Alpha 导致屏幕合成颜色回绕的问题，图标恢复原有猫咪与 `HUA AI Agent` 文案，无青/蓝/紫噪点。
+- **加固外部 Harness 运行稳定性**：移除进程退出事件与对象释放之间的竞态，改为直接等待进程退出并完整回收异步输出，避免外部 Codex / OpenCode / DeepSeek Harness 任务在退出瞬间触发未处理异常。
+- **验证**：测试版通过 Agent 全量自检、导航计时、5 种页面转场、主题截图、真实 `--agent-page` 进入与真机截图检查；正式版通过真实界面进入 AI Agent 与图标截图回归。
 
 ### 1.0.26
 
