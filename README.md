@@ -73,7 +73,7 @@ GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/la
 
 ### 安装步骤
 
-1. 打开官网点击 **下载瞌睡猫.exe**，直接下载 `瞌睡猫.exe`；也可以前往 [Releases](https://github.com/SuhualikeProgramming/SleepyCat/releases/latest) 下载正式版（GitHub 平台可能显示为 `default.exe`，下载后重命名为 `瞌睡猫.exe` 即可）。
+1. 打开官网点击 **下载瞌睡猫.exe**，直接下载 `瞌睡猫.exe`；也可以前往 [Releases](https://github.com/SuhualikeProgramming/SleepyCat/releases/latest) 下载正式版（GitHub 平台会将中文资产名规范为 `sleepy-cat.exe`，下载后重命名为 `瞌睡猫.exe` 即可）。
 2. 把 `瞌睡猫.exe` 放到一个单独文件夹，例如 `D:\HUA\瞌睡猫.exe`。程序不需要安装器。
 3. 双击运行。首次启动会显示“首次运行，环境检测中，请稍后~”，自动检测 Windows 10/11 x64、WebView2 与 Bun，并在 exe 同级生成 `hua-work` 便携数据目录。检测阶段提供取消入口，可随时继续使用主体功能。首次进入默认打开 **VPN 代理**，使用“猫狗大战”主题，所有目录保持收起，渲染帧率为 120 帧。
 4. 在 VPN 代理页面的订阅框粘贴自己的订阅地址，点 **保存并更新**。
