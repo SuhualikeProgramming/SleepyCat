@@ -1,352 +1,1793 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-scene="day" data-effects="sun">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="瞌睡猫 — 苏华suhua 打造的 Windows 一体化 AI 桌面工作台，集成 VPN 代理、AI Agent、AI 反向代理与电脑助手。">
-  <meta name="theme-color" content="#f7f2e8">
-  <title>瞌睡猫 · 苏华suhua</title>
+  <meta name="description" content="HUA · 瞌睡猫 — 苏华suhua 打造的 Windows 一体化 AI 桌面工作台，集成 VPN 代理、AI Agent、AI 反向代理、AI 助手、项目助手与端到端加密远程控制。">
+  <meta name="theme-color" content="#f4efe4" id="themeColor">
+  <meta name="color-scheme" content="light dark">
+  <title>瞌睡猫 · HUA AI Agent/VPN · 苏华suhua</title>
   <link rel="icon" href="assets/app.png">
   <style>
     :root {
-      --cream: #f7f2e8;
-      --paper: #fffdf8;
-      --ink: #172026;
-      --muted: #667078;
-      --line: rgba(23, 32, 38, .11);
-      --night: #111a20;
-      --night-2: #1b2930;
-      --mint: #76d7c4;
-      --mint-deep: #287f74;
-      --orange: #f2a15f;
-      --pink: #f0a3a8;
-      --shadow: 0 28px 80px rgba(45, 53, 56, .13);
-      --radius: 32px;
-      --ease: cubic-bezier(.2, .8, .2, 1);
+      --cream: #f4efe4; --paper: #fffdf8; --ink: #172126; --muted: #647076;
+      --line: rgba(23,33,38,.12); --line-strong: rgba(23,33,38,.22); --night: #101a20;
+      --mint: #7bd8c4; --mint-deep: #1d796e; --orange: #ee9d62;
+      --surface: rgba(255,253,248,.74); --surface-strong: rgba(255,253,248,.94);
+      --shadow: 0 30px 90px rgba(45,53,56,.12); --shadow-soft: 0 14px 40px rgba(45,53,56,.08);
+      --ease: cubic-bezier(.22,1,.36,1); --ease-spring: cubic-bezier(.34,1.56,.64,1);
+      --scene-speed: 1s;
+    }
+    html[data-scene="noon"] {
+      --cream: #f7f0df; --paper: #fffdf6; --ink: #182326; --muted: #657073;
+      --line: rgba(24,35,38,.11); --line-strong: rgba(24,35,38,.21);
+      --surface: rgba(255,252,240,.78); --surface-strong: rgba(255,252,240,.95);
+    }
+    html[data-scene="overcast"], html[data-scene="rain"], html[data-scene="thunder"],
+    html[data-scene="thunderstorm"], html[data-scene="fog"], html[data-scene="wind"],
+    html[data-scene="snow"], html[data-scene="sleet"] {
+      --cream: #e6ebea; --paper: #f8fbfa; --ink: #172329; --muted: #5f7077;
+      --line: rgba(23,35,41,.12); --line-strong: rgba(23,35,41,.22);
+      --surface: rgba(248,251,250,.76); --surface-strong: rgba(248,251,250,.95);
+    }
+    html[data-scene="rain"], html[data-scene="thunderstorm"], html[data-scene="sleet"] {
+      --cream: #dfe8ed; --paper: #f5f9fb; --mint: #72c6c2; --mint-deep: #256f73;
+    }
+    html[data-scene="thunder"] {
+      --cream: #dde5ea; --paper: #f4f8fa; --mint: #7cc3c8; --mint-deep: #2e6878;
+    }
+    html[data-scene="thunderstorm"] {
+      --cream: #d8e2e9; --paper: #f2f7fa; --mint: #6cbcc4; --mint-deep: #275f70;
+    }
+    html[data-scene="fog"] {
+      --cream: #e9edec; --paper: #fafcfb; --mint: #91c9bf; --mint-deep: #46746f;
+    }
+    html[data-scene="heat"] {
+      --cream: #f8ead0; --paper: #fffaf0; --mint: #e9b75e; --mint-deep: #a4621f;
+      --orange: #ee8e4f; --line: rgba(58,39,17,.12); --line-strong: rgba(58,39,17,.23);
+    }
+    html[data-scene="snow"] {
+      --cream: #eef3f5; --paper: #ffffff; --mint: #86c7d8; --mint-deep: #356f86;
+    }
+    html[data-scene="wind"] {
+      --cream: #e7eee8; --paper: #f8fbf7; --mint: #83c7a9; --mint-deep: #2e7560;
+    }
+    html[data-night="true"] {
+      --cream: #0b141a; --paper: #122129; --ink: #eef7f4; --muted: #a4b8ba;
+      --line: rgba(219,242,238,.12); --line-strong: rgba(219,242,238,.24); --night: #071015;
+      --mint: #86e5d1; --mint-deep: #91ead9; --surface: rgba(15,29,36,.72);
+      --surface-strong: rgba(15,29,36,.93); --shadow: 0 34px 100px rgba(0,0,0,.36);
+      --shadow-soft: 0 16px 46px rgba(0,0,0,.24);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--cream); }
     body {
-      margin: 0; color: var(--ink); background: var(--cream);
-      font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      margin: 0; min-width: 320px; color: var(--ink); background: var(--cream);
+      font-family: "Avenir Next","Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+      transition: color var(--scene-speed) var(--ease), background-color var(--scene-speed) var(--ease);
     }
-    a { color: inherit; }
-    button { font: inherit; }
+    body::selection { background: var(--mint); color: #0b1d1a; }
+    a { color: inherit; } button { font: inherit; } img { max-width: 100%; }
+    .skip-link {
+      position: fixed; top: 12px; left: 12px; z-index: 200; padding: 10px 16px; border-radius: 999px;
+      color: #071411; background: var(--mint); transform: translateY(-160%); transition: transform .25s var(--ease);
+    }
+    .skip-link:focus { transform: none; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+    #atmosphere { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+    .scene-wash {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      --fx-haze: linear-gradient(transparent,transparent);
+      --fx-dust: linear-gradient(transparent,transparent);
+      --fx-heat: linear-gradient(transparent,transparent);
+      --fx-ice: linear-gradient(transparent,transparent);
+      --fx-visibility-low: linear-gradient(transparent,transparent);
+      --fx-humid: linear-gradient(transparent,transparent);
+      background: radial-gradient(circle at 14% 8%,rgba(123,216,196,.22),transparent 32%),
+        radial-gradient(circle at 86% 22%,rgba(238,157,98,.16),transparent 34%),
+        linear-gradient(180deg,transparent 0,transparent 62%,rgba(255,255,255,.18) 100%);
+      transition: opacity var(--scene-speed) var(--ease),filter var(--scene-speed) var(--ease);
+    }
+    .scene-wash::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: var(--fx-haze),var(--fx-dust),var(--fx-heat),var(--fx-ice),var(--fx-visibility-low),var(--fx-humid);
+      transition: opacity var(--scene-speed) var(--ease);
+    }
+    html[data-night="true"] .scene-wash {
+      background: radial-gradient(circle at 78% 12%,rgba(146,193,219,.24),transparent 24%),
+        radial-gradient(circle at 14% 28%,rgba(123,216,196,.14),transparent 34%),
+        linear-gradient(180deg,rgba(4,11,16,.08),rgba(4,10,14,.42));
+    }
+    html[data-scene="noon"] .scene-wash {
+      background: radial-gradient(circle at 74% 4%,rgba(255,213,137,.34),transparent 30%),
+        radial-gradient(circle at 12% 18%,rgba(123,216,196,.18),transparent 32%),
+        linear-gradient(180deg,rgba(255,248,226,.22),transparent 68%);
+    }
+    html[data-scene="overcast"] .scene-wash {
+      background: radial-gradient(circle at 50% 0%,rgba(151,171,180,.34),transparent 42%),
+        linear-gradient(180deg,rgba(116,138,149,.14),transparent 66%);
+    }
+    html[data-scene="rain"] .scene-wash {
+      background: radial-gradient(circle at 70% 4%,rgba(104,153,181,.28),transparent 34%),
+        linear-gradient(180deg,rgba(74,115,139,.2),transparent 70%);
+    }
+    html[data-scene="thunder"] .scene-wash {
+      background: radial-gradient(circle at 66% 3%,rgba(72,104,128,.38),transparent 42%),
+        linear-gradient(180deg,rgba(48,74,95,.26),transparent 74%);
+    }
+    html[data-scene="thunderstorm"] .scene-wash {
+      background: radial-gradient(circle at 58% 0%,rgba(54,82,107,.46),transparent 46%),
+        linear-gradient(180deg,rgba(35,59,80,.34),transparent 76%);
+    }
+    html[data-scene="fog"] .scene-wash {
+      background: radial-gradient(circle at 42% 20%,rgba(255,255,255,.7),transparent 46%),
+        linear-gradient(180deg,rgba(176,193,195,.34),rgba(230,237,236,.14) 58%,transparent 84%);
+    }
+    html[data-scene="heat"] .scene-wash {
+      background: radial-gradient(circle at 78% 2%,rgba(255,180,83,.48),transparent 38%),
+        radial-gradient(circle at 12% 18%,rgba(255,235,190,.4),transparent 36%),
+        linear-gradient(180deg,rgba(255,213,138,.28),transparent 72%);
+    }
+    html[data-scene="wind"] .scene-wash {
+      background: radial-gradient(circle at 84% 12%,rgba(123,216,196,.22),transparent 32%),
+        linear-gradient(115deg,rgba(255,255,255,.18),transparent 46%);
+    }
+    html[data-scene="snow"] .scene-wash {
+      background: radial-gradient(circle at 50% 8%,rgba(255,255,255,.7),transparent 42%),
+        linear-gradient(180deg,rgba(185,212,228,.26),transparent 72%);
+    }
+    html[data-scene="sleet"] .scene-wash {
+      background: radial-gradient(circle at 68% 6%,rgba(164,194,213,.34),transparent 36%),
+        linear-gradient(180deg,rgba(111,147,171,.22),transparent 72%);
+    }
+    html[data-night="true"][data-scene="overcast"] .scene-wash,
+    html[data-night="true"][data-scene="rain"] .scene-wash,
+    html[data-night="true"][data-scene="thunder"] .scene-wash,
+    html[data-night="true"][data-scene="thunderstorm"] .scene-wash,
+    html[data-night="true"][data-scene="fog"] .scene-wash,
+    html[data-night="true"][data-scene="heat"] .scene-wash,
+    html[data-night="true"][data-scene="wind"] .scene-wash,
+    html[data-night="true"][data-scene="snow"] .scene-wash,
+    html[data-night="true"][data-scene="sleet"] .scene-wash {
+      background: radial-gradient(circle at 74% 10%,rgba(126,174,202,.2),transparent 28%),
+        linear-gradient(180deg,rgba(4,12,18,.18),rgba(4,10,15,.58));
+    }
+    html[data-effects~="haze"] .scene-wash {
+      --fx-haze: linear-gradient(180deg,rgba(172,158,132,.22),rgba(202,186,154,.1) 52%,transparent 88%);
+    }
+    html[data-effects~="dust"] .scene-wash {
+      --fx-dust: radial-gradient(ellipse at 78% 68%,rgba(194,145,80,.3),transparent 47%),
+        linear-gradient(180deg,transparent 34%,rgba(184,134,70,.22));
+    }
+    html[data-effects~="heat"] .scene-wash {
+      --fx-heat: radial-gradient(circle at 82% 3%,rgba(255,172,66,.36),transparent 35%),
+        linear-gradient(180deg,rgba(255,207,124,.16),transparent 70%);
+    }
+    html[data-effects~="ice"] .scene-wash {
+      --fx-ice: linear-gradient(132deg,rgba(201,236,249,.3),transparent 43%,rgba(157,209,234,.22) 78%,transparent);
+    }
+    html[data-effects~="visibility-low"] .scene-wash {
+      --fx-visibility-low: linear-gradient(180deg,rgba(244,247,246,.38),rgba(218,226,226,.3) 52%,rgba(235,240,240,.24));
+      filter: saturate(.82);
+    }
+    html[data-effects~="humid"] .scene-wash {
+      --fx-humid: radial-gradient(circle at 22% 72%,rgba(89,190,184,.19),transparent 43%),
+        linear-gradient(180deg,rgba(111,202,196,.14),transparent 66%);
+    }
     .noise {
-      position: fixed; inset: 0; pointer-events: none; opacity: .25; z-index: 50;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
-      mix-blend-mode: multiply;
+      position: fixed; inset: 0; z-index: 90; opacity: .28; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
     }
-    .blob {
-      position: fixed; border-radius: 50%; filter: blur(14px); pointer-events: none; z-index: -1;
-      animation: float 12s ease-in-out infinite alternate;
+    .scroll-progress {
+      position: fixed; inset: 0 auto auto 0; z-index: 120; width: 100%; height: 2px;
+      background: linear-gradient(90deg,var(--mint),var(--orange)); transform: scaleX(0);
+      transform-origin: left; will-change: transform;
     }
-    .blob.one { width: 420px; height: 420px; left: -150px; top: -130px; background: rgba(118,215,196,.22); }
-    .blob.two { width: 360px; height: 360px; right: -100px; top: 24%; background: rgba(242,161,95,.17); animation-delay: -5s; }
-    @keyframes float { to { transform: translate3d(25px, 32px, 0) rotate(8deg); } }
-    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .wrap { position: relative; z-index: 2; width: min(1200px,calc(100% - 48px)); margin: 0 auto; }
     nav {
-      height: 78px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 30; background: rgba(247,242,232,.78);
-      backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid transparent;
-      transition: border-color .3s, box-shadow .3s;
+      position: sticky; top: 0; z-index: 80; height: 80px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px; background: transparent; border-bottom: 0;
+      transition: border-color .3s,box-shadow .3s,background .8s var(--ease);
     }
-    nav.scrolled { border-color: var(--line); box-shadow: 0 10px 32px rgba(34,43,45,.06); }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand img { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; box-shadow: 0 8px 20px rgba(35,48,50,.12); }
-    .brand strong { display: block; font-size: 16px; letter-spacing: -.2px; }
-    .brand span { display: block; margin-top: 2px; font-size: 10px; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; }
-    .links { display: flex; align-items: center; gap: 24px; font-size: 13px; }
-    .links a { text-decoration: none; color: var(--muted); transition: color .2s; }
-    .links a:hover { color: var(--ink); }
-    .top-cta, .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 0; text-decoration: none; border-radius: 999px; cursor: pointer;
-      transition: transform .24s var(--ease), box-shadow .24s var(--ease), background .24s;
+    nav::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--cream) 78%,transparent) 18%,color-mix(in srgb,var(--cream) 92%,transparent) 50%,color-mix(in srgb,var(--cream) 78%,transparent) 82%,transparent 100%);
+      backdrop-filter: blur(22px) saturate(1.25);
+      -webkit-mask-image: linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+      mask-image: linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
+      border-bottom: 1px solid color-mix(in srgb,var(--line) 58%,transparent);
+      transition: background .8s var(--ease),border-color .3s,opacity .3s;
     }
-    .top-cta { padding: 11px 18px; color: white; background: var(--night); font-size: 13px; font-weight: 700; }
-    .top-cta:hover, .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(23,32,38,.2); }
-    .hero { padding: 72px 0 54px; display: grid; grid-template-columns: 1.08fr .92fr; gap: 58px; align-items: center; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,253,248,.72); font-size: 11px; font-weight: 700; letter-spacing: .8px; color: var(--mint-deep); }
-    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(118,215,196,.18); }
-    h1 { margin: 22px 0 18px; font-size: clamp(48px, 6.4vw, 86px); line-height: .98; letter-spacing: -4.5px; font-weight: 800; }
-    h1 span { display: block; color: var(--mint-deep); }
-    .hero-copy { max-width: 600px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .btn { padding: 14px 22px; font-size: 14px; font-weight: 700; }
-    .btn.primary { background: var(--night); color: white; box-shadow: 0 16px 38px rgba(17,26,32,.22); }
-    .btn.ghost { background: rgba(255,253,248,.76); color: var(--ink); border: 1px solid var(--line); }
+    nav > * { position: relative; z-index: 1; }
+    nav.scrolled::before { border-bottom-color: var(--line); box-shadow: 0 12px 40px rgba(12,24,28,.05); }
+    html[data-night="true"] nav::before {
+      background: linear-gradient(90deg,transparent 0%,rgba(11,20,26,.72) 18%,rgba(11,20,26,.9) 50%,rgba(11,20,26,.72) 82%,transparent 100%);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: max-content; }
+    .brand-home, .brand-name { color: inherit; text-decoration: none; }
+    .brand-home { display: flex; }
+    .brand-name { display: block; }
+    .brand img {
+      width: 48px; height: 48px; border-radius: 15px; object-fit: cover;
+      box-shadow: 0 9px 24px rgba(35,48,50,.14); transition: transform .45s var(--ease-spring);
+    }
+    .brand:hover img { transform: rotate(-5deg) scale(1.05); }
+    .brand strong { display: block; font-size: 17px; letter-spacing: -.35px; }
+    .brand-copy > span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .12em; }
+    .brand-copy { min-width: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 11px; }
+    .brand-clock {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--ink); background: var(--surface); backdrop-filter: blur(12px);
+      font-size: 10px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; transition: border-color .3s,background .8s var(--ease);
+    }
+    .brand-clock::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px color-mix(in srgb,var(--mint) 18%,transparent); }
+    .brand-clock > span { margin-top: 0; color: inherit; font-size: inherit; letter-spacing: inherit; }
+    .brand-clock > .brand-date { color: var(--muted); font-weight: 600; }
+    .weather-pill {
+      display: inline-flex; align-items: center; gap: 7px; height: 31px; padding: 0 10px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--muted); background: var(--surface); cursor: pointer; white-space: nowrap;
+      font-size: 10px; font-weight: 700; backdrop-filter: blur(12px); transition: color .25s,background .25s,border-color .25s,transform .3s var(--ease-spring);
+    }
+    .weather-pill:hover { color: var(--ink); border-color: var(--line-strong); transform: translateY(-1px); }
+    .weather-pill[data-status="ready"] { color: var(--ink); }
+    .weather-pill[data-status="denied"], .weather-pill[data-status="unavailable"], .weather-pill[data-status="timeout"] { color: var(--muted); }
+    .weather-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+    .weather-pill > span { margin-top: 0; color: inherit; font-size: inherit; letter-spacing: inherit; }
+    .weather-pill[data-status="loading"] i, .weather-pill[data-status="locating"] i { animation: pulse 1.6s ease-out infinite; }
+    .weather-pill[data-status="denied"] i, .weather-pill[data-status="unavailable"] i, .weather-pill[data-status="timeout"] i, .weather-pill[data-status="unsupported"] i { background: var(--orange); }
+    .weather-modal { position: fixed; inset: 0; z-index: 140; display: grid; place-items: center; padding: 20px; }
+    .weather-modal[hidden] { display: none; }
+    .weather-backdrop { position: absolute; inset: 0; background: rgba(7,15,20,.46); backdrop-filter: blur(10px); animation: weatherBackdrop .35s var(--ease) both; }
+    .weather-dialog {
+      position: relative; width: min(940px,100%); max-height: min(88vh,860px); overflow: auto; overscroll-behavior: contain;
+      padding: clamp(22px,3vw,34px); border: 1px solid var(--line-strong); border-radius: 30px;
+      color: var(--ink); background: color-mix(in srgb,var(--paper) 94%,transparent);
+      box-shadow: var(--shadow); backdrop-filter: blur(28px) saturate(1.16); scrollbar-width: none;
+      animation: weatherIn .44s var(--ease) both;
+    }
+    .weather-dialog::-webkit-scrollbar { display: none; }
+    .weather-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .weather-dialog-head h2 { margin: 4px 0 6px; font-size: clamp(27px,4vw,42px); letter-spacing: -.055em; }
+    .weather-dialog-address { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .weather-close {
+      flex: 0 0 auto; width: 38px; height: 38px; display: grid; place-items: center; padding: 0;
+      border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--surface);
+      cursor: pointer; font-size: 21px; line-height: 1; transition: transform .28s var(--ease-spring),background .25s;
+    }
+    .weather-close:hover { transform: rotate(90deg) scale(1.04); background: var(--surface-strong); }
+    .weather-current {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin-top: 24px;
+      padding: 20px 22px; border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(135deg,color-mix(in srgb,var(--mint) 22%,var(--paper)),color-mix(in srgb,var(--orange) 13%,var(--paper)));
+    }
+    .weather-current-icon { font-size: 44px; line-height: 1; filter: drop-shadow(0 8px 14px rgba(20,45,48,.14)); }
+    .weather-current-main strong { display: block; font-size: 24px; letter-spacing: -.035em; }
+    .weather-current-main span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .weather-current-meta { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; color: var(--muted); font-size: 11px; text-align: right; }
+    .weather-phenomena { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 0 3px; }
+    .weather-phenomena-label { flex: 0 0 auto; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; }
+    .weather-phenomena-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .weather-phenomenon {
+      padding: 5px 10px; border: 1px solid color-mix(in srgb,var(--mint-deep) 18%,var(--line)); border-radius: 999px;
+      color: var(--ink); background: color-mix(in srgb,var(--mint) 12%,var(--surface-strong)); font-size: 10px; font-weight: 700;
+    }
+    .weather-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); gap: 8px; margin-top: 12px; }
+    .weather-metric {
+      min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-radius: 15px;
+      background: color-mix(in srgb,var(--surface) 82%,transparent);
+    }
+    .weather-metric span { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+    .weather-metric strong { display: block; margin-top: 3px; overflow: hidden; color: var(--ink); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+    .weather-metric strong small { margin-left: 2px; color: var(--muted); font-size: 9px; font-weight: 650; }
+    .weather-section { margin-top: 24px; }
+    .weather-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .weather-section-head h3 { margin: 0; font-size: 15px; letter-spacing: -.025em; }
+    .weather-section-head span { color: var(--muted); font-size: 11px; }
+    .weather-hourly { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 8px; }
+    .weather-hour {
+      min-width: 0; padding: 12px 7px; border: 1px solid var(--line); border-radius: 16px;
+      background: var(--surface); text-align: center; transition: transform .28s var(--ease-spring),border-color .25s,background .25s;
+    }
+    .weather-hour:hover { transform: translateY(-3px); border-color: var(--line-strong); background: var(--surface-strong); }
+    .weather-hour strong { display: block; font-size: 10px; letter-spacing: .02em; }
+    .weather-hour .w-icon { display: block; margin: 6px 0; font-size: 20px; line-height: 1.2; }
+    .weather-hour .w-temp { display: block; font-size: 13px; font-weight: 800; }
+    .weather-hour .w-sub { display: block; margin-top: 4px; overflow: hidden; color: var(--muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+    .weather-daily { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .weather-day { padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .weather-day-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .weather-day-top strong { font-size: 13px; }
+    .weather-day-top span { color: var(--muted); font-size: 10px; }
+    .weather-day-mid { display: flex; align-items: center; gap: 10px; margin: 12px 0 8px; }
+    .weather-day-mid .w-icon { font-size: 28px; }
+    .weather-day-mid b { font-size: 26px; letter-spacing: -.04em; }
+    .weather-day-mid span { color: var(--muted); font-size: 11px; }
+    .weather-day-foot { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 10px; }
+    .weather-dialog-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .weather-refresh {
+      padding: 8px 15px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--paper);
+      background: var(--ink); cursor: pointer; font-size: 11px; font-weight: 700; transition: transform .28s var(--ease-spring),opacity .25s;
+    }
+    .weather-refresh:hover { transform: translateY(-2px); }
+    .weather-empty { padding: 26px 16px; border: 1px dashed var(--line-strong); border-radius: 20px; color: var(--muted); text-align: center; font-size: 12px; }
+    @keyframes weatherBackdrop { from { opacity: 0; } }
+    @keyframes weatherIn { from { opacity: 0; transform: translateY(18px) scale(.975); } to { opacity: 1; transform: none; } }
+    @keyframes weatherTipIn {
+      from { opacity: 0; transform: translateY(-9px) scale(.975); }
+      to { opacity: 1; transform: none; }
+    }
+    .pointer-glow {
+      position: fixed; z-index: 70; left: 0; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px;
+      border-radius: 50%; pointer-events: none; opacity: 0; contain: strict;
+      background: radial-gradient(circle,rgba(123,216,196,.16),rgba(238,157,98,.06) 38%,transparent 70%);
+      filter: blur(7px); mix-blend-mode: multiply; transition: opacity .3s;
+      will-change: transform;
+    }
+    html[data-night="true"] .pointer-glow { background: radial-gradient(circle,rgba(134,229,209,.18),rgba(146,193,219,.1) 40%,transparent 72%); mix-blend-mode: screen; }
+    html[data-scene="noon"] .pointer-glow { background: radial-gradient(circle,rgba(255,205,126,.2),rgba(123,216,196,.07) 42%,transparent 72%); }
+    html[data-scene="rain"] .pointer-glow, html[data-scene="sleet"] .pointer-glow { background: radial-gradient(circle,rgba(108,180,218,.2),rgba(192,229,242,.08) 42%,transparent 72%); }
+    html[data-scene="snow"] .pointer-glow { background: radial-gradient(circle,rgba(224,247,255,.25),rgba(133,199,220,.08) 42%,transparent 72%); }
+    html[data-scene="wind"] .pointer-glow { background: radial-gradient(circle,rgba(120,210,170,.19),rgba(234,244,235,.07) 42%,transparent 72%); }
+    html[data-scene="overcast"] .pointer-glow { background: radial-gradient(circle,rgba(141,163,178,.18),rgba(211,223,229,.08) 42%,transparent 72%); }
+    html[data-scene="thunder"] .pointer-glow { background: radial-gradient(circle,rgba(103,136,164,.22),rgba(224,235,242,.08) 42%,transparent 72%); }
+    html[data-scene="thunderstorm"] .pointer-glow { background: radial-gradient(circle,rgba(86,125,160,.24),rgba(207,225,237,.08) 42%,transparent 72%); }
+    html[data-scene="fog"] .pointer-glow { background: radial-gradient(circle,rgba(193,211,211,.24),rgba(244,248,247,.12) 42%,transparent 72%); }
+    html[data-scene="heat"] .pointer-glow { background: radial-gradient(circle,rgba(255,181,89,.26),rgba(255,231,174,.1) 42%,transparent 72%); }
+    html[data-effects~="haze"] .pointer-glow { background: radial-gradient(circle,rgba(174,158,131,.25),rgba(219,204,173,.1) 42%,transparent 72%); }
+    html[data-effects~="dust"] .pointer-glow { background: radial-gradient(circle,rgba(198,149,84,.28),rgba(236,206,157,.1) 42%,transparent 72%); }
+    html[data-effects~="heat"] .pointer-glow { background: radial-gradient(circle,rgba(255,181,89,.28),rgba(255,231,174,.11) 42%,transparent 72%); }
+    html[data-effects~="ice"] .pointer-glow { background: radial-gradient(circle,rgba(171,224,244,.28),rgba(226,246,252,.11) 42%,transparent 72%); }
+    html[data-effects~="visibility-low"] .pointer-glow { background: radial-gradient(circle,rgba(229,236,236,.3),rgba(250,252,252,.12) 42%,transparent 72%); }
+    html[data-effects~="humid"] .pointer-glow { background: radial-gradient(circle,rgba(94,192,185,.25),rgba(188,236,232,.1) 42%,transparent 72%); }
+    .pointer-glow.on { opacity: 1; }
+    .pointer-dot {
+      position: fixed; z-index: 71; left: 0; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+      background: var(--mint-deep); box-shadow: 0 0 0 4px color-mix(in srgb,var(--mint) 18%,transparent); pointer-events: none; opacity: 0;
+      transition: opacity .2s; will-change: transform;
+    }
+    html[data-night="true"] .pointer-dot { background: var(--mint); }
+    .pointer-dot.on { opacity: .9; }
+    #pointerAtmosphere { position: fixed; inset: 0; z-index: 69; width: 100%; height: 100%; pointer-events: none; }
+    .links { display: flex; align-items: center; gap: 25px; font-size: 13px; }
+    .links > a:not(.top-cta) { position: relative; text-decoration: none; color: var(--muted); transition: color .25s; }
+    .links > a:not(.top-cta)::after {
+      content: ""; position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: currentColor;
+      transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease);
+    }
+    .links > a:not(.top-cta):hover { color: var(--ink); }
+    .links > a:not(.top-cta):hover::after { transform: scaleX(1); transform-origin: left; }
+    .top-cta,.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0;
+      border-radius: 999px; text-decoration: none; cursor: pointer;
+      transition: transform .35s var(--ease-spring),box-shadow .35s var(--ease),background-color .35s,color .35s,border-color .35s;
+    }
+    .top-cta { padding: 11px 18px; color: var(--paper); background: var(--night); font-size: 13px; font-weight: 700; }
+    html[data-night="true"] .top-cta { color: #10201e; background: var(--mint); }
+    .top-cta:hover,.btn:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(23,32,38,.2); }
+    .hero {
+      position: relative; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(360px,.92fr);
+      gap: clamp(38px,6vw,78px); align-items: center; min-height: calc(100svh - 80px); padding: 66px 0 76px;
+    }
+    .hero-copy-wrap { position: relative; z-index: 2; }
+    .weather-tip {
+      position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+      gap: 13px; width: min(610px,100%); margin: 0 0 18px; padding: 13px 13px 13px 15px;
+      overflow: hidden; isolation: isolate; border: 1px solid color-mix(in srgb,var(--mint-deep) 24%,var(--line));
+      border-radius: 20px; color: var(--ink);
+      background: linear-gradient(125deg,color-mix(in srgb,var(--mint) 24%,var(--paper) 92%),
+        color-mix(in srgb,var(--orange) 14%,var(--paper) 96%));
+      box-shadow: 0 16px 42px color-mix(in srgb,var(--night) 12%,transparent);
+      backdrop-filter: blur(18px) saturate(1.12); animation: weatherTipIn .62s var(--ease-spring) both;
+    }
+    .weather-tip[hidden] { display: none; }
+    .weather-tip::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; z-index: -1;
+      background: linear-gradient(180deg,var(--mint-deep),var(--orange));
+    }
+    .weather-tip::after {
+      content: ""; position: absolute; z-index: -1; width: 150px; height: 150px; top: -92px; right: 16%;
+      border-radius: 50%; background: radial-gradient(circle,color-mix(in srgb,var(--mint) 30%,transparent),transparent 68%);
+      pointer-events: none;
+    }
+    .weather-tip-icon {
+      width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid color-mix(in srgb,var(--mint-deep) 18%,transparent);
+      border-radius: 14px; background: color-mix(in srgb,var(--paper) 72%,transparent); font-size: 22px;
+      box-shadow: 0 8px 20px color-mix(in srgb,var(--night) 10%,transparent);
+    }
+    .weather-tip-copy { min-width: 0; }
+    .weather-tip-main strong { display: block; margin-bottom: 2px; color: var(--mint-deep); font-size: 11px; letter-spacing: .08em; }
+    .weather-tip-main > span { display: block; color: var(--ink); font-size: 12px; font-weight: 650; line-height: 1.62; }
+    .weather-tip-secondary {
+      display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px;
+      border-top: 1px dashed color-mix(in srgb,var(--mint-deep) 22%,transparent); color: var(--muted);
+      font-size: 10px; line-height: 1.55;
+    }
+    .weather-tip-secondary[hidden] { display: none; }
+    .weather-tip-secondary b { flex: 0 0 auto; color: var(--mint-deep); font-size: 10px; }
+    .weather-tip-close {
+      align-self: start; width: 29px; height: 29px; display: grid; place-items: center; padding: 0;
+      border: 0; border-radius: 50%; color: var(--muted); background: color-mix(in srgb,var(--paper) 54%,transparent);
+      cursor: pointer; font-size: 17px; line-height: 1; transition: color .22s,background .22s,transform .28s var(--ease-spring);
+    }
+    .weather-tip-close:hover { color: var(--ink); background: var(--paper); transform: rotate(90deg) scale(1.04); }
+    html[data-night="true"] .weather-tip {
+      border-color: rgba(163,225,216,.2);
+      background: linear-gradient(125deg,rgba(24,48,54,.88),rgba(21,34,43,.9));
+      box-shadow: 0 18px 48px rgba(0,0,0,.3);
+    }
+    html[data-night="true"] .weather-tip-icon { background: rgba(238,250,247,.08); border-color: rgba(163,225,216,.16); }
+    html[data-night="true"] .weather-tip-close { background: rgba(255,255,255,.06); }
+    html[data-night="true"] .weather-tip-close:hover { background: rgba(255,255,255,.12); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--mint-deep); background: var(--surface); font-size: 11px;
+      font-weight: 750; letter-spacing: .08em; backdrop-filter: blur(12px);
+    }
+    .eyebrow i {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
+      box-shadow: 0 0 0 5px color-mix(in srgb,var(--mint) 20%,transparent); animation: pulse 2.6s ease-out infinite;
+    }
+    h1 {
+      margin: 24px 0 20px; font-family: "Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif;
+      font-size: clamp(48px,6.3vw,84px); font-weight: 700; line-height: 1.02; letter-spacing: -.065em;
+    }
+    h1 span { display: block; color: var(--mint-deep); font-style: italic; font-weight: 500; }
+    .hero-copy { max-width: 610px; margin: 0; color: var(--muted); font-size: clamp(15px,1.45vw,18px); line-height: 1.9; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { min-height: 48px; padding: 14px 23px; font-size: 14px; font-weight: 750; }
+    .btn.primary { color: #f7fbfa; background: var(--night); box-shadow: 0 16px 38px rgba(17,26,32,.22); }
+    html[data-night="true"] .btn.primary { color: #0c1c19; background: var(--mint); }
+    .btn.ghost { color: var(--ink); background: var(--surface); border: 1px solid var(--line); backdrop-filter: blur(14px); }
     .btn svg { width: 17px; height: 17px; }
-    .hero-note { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; color: var(--muted); font-size: 11px; }
-    .hero-note span { display: flex; align-items: center; gap: 6px; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; color: var(--muted); font-size: 11px; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 6px; }
     .hero-note b { color: var(--mint-deep); font-size: 13px; }
-    .stage { position: relative; min-height: 530px; display: flex; align-items: center; justify-content: center; }
-    .halo { position: absolute; width: 430px; height: 430px; border-radius: 50%; background: radial-gradient(circle, rgba(118,215,196,.38), rgba(242,161,95,.08) 56%, transparent 72%); filter: blur(2px); }
-    .cat-wrap { position: relative; width: min(430px, 88vw); aspect-ratio: 1; border-radius: 50%; background: rgba(255,253,248,.7); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow); display: grid; place-items: center; animation: breathe 5.5s ease-in-out infinite; }
-    .cat-wrap:after { content: ""; position: absolute; inset: 28px; border-radius: 50%; border: 1px dashed rgba(40,127,116,.24); animation: spin 28s linear infinite; }
-    .cat-wrap img { width: 72%; height: 72%; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(30,45,48,.18)); animation: catFloat 4.4s ease-in-out infinite; }
-    .zzz { position: absolute; right: 10%; top: 8%; display: flex; flex-direction: column; align-items: center; color: var(--mint-deep); font-weight: 800; }
-    .zzz span { animation: zzz 2.8s ease-in-out infinite; }
-    .zzz span:nth-child(2) { font-size: 21px; animation-delay: .35s; }
-    .zzz span:nth-child(3) { font-size: 28px; animation-delay: .7s; }
-    @keyframes breathe { 50% { transform: scale(1.015); } }
+    .stage { position: relative; min-height: 580px; display: grid; place-items: center; isolation: isolate; perspective: 1200px; }
+    .halo {
+      position: absolute; width: min(480px,86vw); aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 50% 46%,rgba(123,216,196,.42),rgba(238,157,98,.12) 48%,transparent 71%);
+      filter: blur(5px); transform: translateZ(-30px); animation: haloBreathe 7s ease-in-out infinite;
+    }
+    html[data-night="true"] .halo { background: radial-gradient(circle at 50% 46%,rgba(138,183,210,.36),rgba(123,216,196,.11) 45%,transparent 70%); }
+    .orbit {
+      position: absolute; width: min(500px,90vw); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%;
+      transform: rotateX(68deg) rotateZ(-8deg);
+      box-shadow: 0 0 0 28px color-mix(in srgb,var(--paper) 18%,transparent); animation: orbitTurn 26s linear infinite;
+    }
+    .orbit::before,.orbit::after { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 20px var(--orange); }
+    .orbit::before { top: 11%; left: 19%; }
+    .orbit::after { right: 13%; bottom: 19%; background: var(--mint); box-shadow: 0 0 20px var(--mint); }
+    .cat-wrap {
+      position: relative; z-index: 2; width: min(438px,84vw); aspect-ratio: 1; display: grid; place-items: center;
+      border: 1px solid color-mix(in srgb,white 68%,var(--line)); border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%,var(--surface-strong),color-mix(in srgb,var(--paper) 66%,transparent) 68%,transparent 72%);
+      box-shadow: var(--shadow); backdrop-filter: blur(14px);
+      transition: background var(--scene-speed) var(--ease),border-color var(--scene-speed),box-shadow var(--scene-speed);
+      will-change: transform; animation: breathe 5.8s ease-in-out infinite;
+    }
+    .cat-wrap::before { content: ""; position: absolute; inset: 29px; border: 1px dashed color-mix(in srgb,var(--mint-deep) 28%,transparent); border-radius: 50%; animation: spin 38s linear infinite; }
+    .cat-wrap::after { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle,rgba(255,255,255,.38),transparent 66%); opacity: .55; }
+    .cat-wrap img { position: relative; z-index: 1; width: 73%; height: 73%; object-fit: contain; filter: drop-shadow(0 26px 30px rgba(30,45,48,.17)); animation: catFloat 4.8s ease-in-out infinite; }
+    html[data-night="true"] .cat-wrap img { filter: drop-shadow(0 26px 36px rgba(0,0,0,.34)) saturate(.9) brightness(.92); }
+    .zzz { position: absolute; z-index: 3; top: 8%; right: 9%; display: flex; flex-direction: column; align-items: center; color: var(--mint-deep); font-weight: 800; text-shadow: 0 3px 18px var(--paper); }
+    .zzz span { animation: zzz 3.1s ease-in-out infinite; }
+    .zzz span:nth-child(2) { font-size: 21px; animation-delay: .38s; }
+    .zzz span:nth-child(3) { font-size: 29px; animation-delay: .76s; }
+    .orbit-chip {
+      position: absolute; z-index: 4; display: flex; align-items: center; gap: 8px; padding: 11px 15px;
+      border: 1px solid color-mix(in srgb,white 72%,var(--line)); border-radius: 15px; color: var(--ink);
+      background: var(--surface-strong); box-shadow: var(--shadow-soft); backdrop-filter: blur(16px);
+      font-size: 12px; font-weight: 750; animation: chipFloat 5.5s ease-in-out infinite;
+    }
+    .orbit-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px color-mix(in srgb,var(--mint) 18%,transparent); }
+    .orbit-chip { white-space: nowrap; max-width: calc(50% - 8px); flex-wrap: nowrap; line-height: 1; }
+    .orbit-chip.a { top: 4%; left: 1%; animation-delay: -1s; }
+    .orbit-chip.b { top: 14%; right: 0; animation-delay: -2.2s; }
+    .orbit-chip.c { top: 38%; left: 0; animation-delay: -3.4s; }
+    .orbit-chip.d { top: 48%; right: 0; animation-delay: -4.3s; }
+    .orbit-chip.e { bottom: 12%; left: 7%; animation-delay: -5.2s; }
+    .orbit-chip.f { bottom: 15%; right: 2%; animation-delay: -6.1s; }
+    @media (prefers-reduced-motion: reduce) { .orbit-chip { animation: none; } }
+    .scene-dock {
+      position: absolute; right: 8px; bottom: 4px; z-index: 6; display: flex; align-items: center; gap: 6px;
+      padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-strong);
+      box-shadow: var(--shadow-soft); backdrop-filter: blur(18px);
+    }
+    .scene-dock button { min-width: 34px; height: 32px; padding: 0 11px; border: 0; border-radius: 999px; color: var(--muted); background: transparent; cursor: pointer; font-size: 10px; font-weight: 750; transition: color .25s,background .25s,transform .25s var(--ease-spring); }
+    .scene-dock button:hover { color: var(--ink); transform: translateY(-1px); }
+    .scene-dock button[aria-pressed="true"] { color: var(--paper); background: var(--night); }
+    html[data-night="true"] .scene-dock button[aria-pressed="true"] { color: #10201e; background: var(--mint); }
+    .scene-progress { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--muted); background: transparent; cursor: pointer; }
+    .scene-progress svg { width: 18px; height: 18px; transform: rotate(-90deg); }
+    .scene-progress circle { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: .35; }
+    .scene-progress circle:last-child { opacity: 1; stroke-dasharray: 44; stroke-dashoffset: 0; transition: stroke-dashoffset .1s linear; }
+    .scene-caption { position: absolute; top: 3px; right: 8px; z-index: 5; color: var(--muted); font-size: 10px; letter-spacing: .1em; opacity: .75; }
+    .trust { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 0 auto 78px; }
+    .trust div { padding: 20px 22px; border-top: 1px solid var(--line); transition: border-color .3s,transform .35s var(--ease); }
+    .trust div:hover { border-color: var(--mint-deep); transform: translateY(-3px); }
+    .trust strong { display: block; font-size: 23px; letter-spacing: -.7px; }
+    .trust span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    section { padding: 78px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 36px; }
+    .kicker { margin: 0 0 11px; color: var(--mint-deep); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 0; font-family: "Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC",serif; font-size: clamp(35px,4.4vw,58px); font-weight: 650; line-height: 1.05; letter-spacing: -.045em; }
+    .section-head > p { max-width: 470px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .feature-grid > .feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .feature {
+      --mx: 50%; --my: 50%; position: relative; min-height: 330px; padding: 31px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 38px;
+      background: radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.48),transparent 35%),var(--paper);
+      box-shadow: 0 16px 52px rgba(44,51,52,.07); transform-style: preserve-3d;
+      transition: transform .45s var(--ease),box-shadow .45s var(--ease),border-color .35s,background var(--scene-speed);
+    }
+    .feature::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg,rgba(255,255,255,.22),transparent 45%); pointer-events: none; }
+    .feature:hover { border-color: var(--line-strong); box-shadow: 0 28px 76px rgba(44,51,52,.13); }
+    .feature.dark { color: #eff8f5; background: radial-gradient(circle at var(--mx) var(--my),rgba(123,216,196,.12),transparent 38%),#101b21; border-color: transparent; }
+    .feature.mint { background: radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.7),transparent 38%),linear-gradient(145deg,color-mix(in srgb,var(--mint) 22%,var(--paper)),var(--paper)); }
+    .feature.warm { background: radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.7),transparent 38%),linear-gradient(145deg,color-mix(in srgb,var(--orange) 19%,var(--paper)),var(--paper)); }
+    html[data-night="true"] .feature.dark { background-color: #0b151a; }
+    .f-icon { width: 50px; height: 50px; display: grid; place-items: center; border: 1px solid color-mix(in srgb,var(--mint-deep) 20%,transparent); border-radius: 16px; color: var(--mint-deep); background: color-mix(in srgb,var(--mint) 15%,transparent); transform: translateZ(28px); }
+    .dark .f-icon { color: var(--mint); border-color: rgba(123,216,196,.16); background: rgba(123,216,196,.11); }
+    .f-icon svg { width: 24px; height: 24px; }
+    .feature h3 { margin: 26px 0 10px; font-size: 23px; letter-spacing: -.45px; transform: translateZ(24px); }
+    .feature p { max-width: 450px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.82; transform: translateZ(18px); }
+    .dark p { color: #a7babb; }
+    .feature ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 20px 0 0; padding: 0; list-style: none; transform: translateZ(14px); }
+    .feature li { padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: color-mix(in srgb,var(--paper) 62%,transparent); font-size: 10px; }
+    .dark li { color: #bfd0cf; border-color: rgba(255,255,255,.08); background: rgba(255,255,255,.05); }
+    .f-art { position: absolute; right: -22px; bottom: -42px; width: 196px; height: 196px; object-fit: contain; opacity: .14; transform: rotate(-8deg) translateZ(0); pointer-events: none; transition: opacity .45s,transform .55s var(--ease); }
+    .feature:hover .f-art { opacity: .22; transform: rotate(-4deg) translateY(-8px); }
+    .dark .f-art { opacity: .24; } .dark:hover .f-art { opacity: .34; }
+    .f-art.menu-art { right: -12px; bottom: 2px; width: 226px; height: 226px; opacity: .34; }
+    .feature:hover .f-art.menu-art { opacity: .46; }
+    .dark .f-art.menu-art { opacity: .44; } .dark:hover .f-art.menu-art { opacity: .58; }
+    .feature { cursor: pointer; }
+    .feature:focus-visible { outline: 3px solid color-mix(in srgb,var(--mint-deep) 72%,white); outline-offset: 4px; }
+    .feature .f-more { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; padding: 8px 12px; border: 1px solid color-mix(in srgb,var(--line-strong) 70%,transparent); border-radius: 999px; color: var(--ink); background: color-mix(in srgb,var(--surface-strong) 82%,transparent); font-size: 10px; font-weight: 750; transform: translateZ(12px); transition: transform .3s var(--ease-spring),background .25s,border-color .25s; }
+    .feature:hover .f-more, .feature:focus-visible .f-more { transform: translateZ(16px) translateY(-2px); background: var(--surface-strong); border-color: var(--line-strong); }
+    .feature .f-more span { transition: transform .28s var(--ease); }
+    .feature:hover .f-more span, .feature:focus-visible .f-more span { transform: translateX(3px); }
+    .feature-modal { position: fixed; inset: 0; z-index: 145; display: grid; place-items: center; padding: 20px; }
+    .feature-modal[hidden] { display: none; }
+    .feature-backdrop { position: absolute; inset: 0; background: rgba(7,15,20,.48); backdrop-filter: blur(12px); animation: weatherBackdrop .3s var(--ease) both; }
+    .feature-dialog { position: relative; width: min(920px,100%); max-height: min(90vh,900px); overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding: clamp(24px,3.2vw,38px); border: 1px solid var(--line-strong); border-radius: 32px; color: var(--ink); background: color-mix(in srgb,var(--paper) 95%,transparent); box-shadow: var(--shadow); backdrop-filter: blur(28px) saturate(1.18); animation: featureIn .46s var(--ease) both; }
+    .feature-dialog::-webkit-scrollbar { display: none; }
+    .feature-dialog.dark { color: #eff8f5; background: color-mix(in srgb,#101b21 95%,transparent); }
+    .feature-dialog.dark .feature-dialog-kicker, .feature-dialog.dark .feature-dialog-sub { color: #a9c0be; }
+    .feature-dialog.dark .feature-detail-card, .feature-dialog.dark .feature-detail-tag { border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.055); }
+    .feature-dialog.dark .feature-detail-card p, .feature-dialog.dark .feature-detail-card li { color: #b7c9c8; }
+    .feature-dialog.dark .feature-close { color: #eff8f5; border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.08); }
+    .feature-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .feature-dialog-kicker { margin: 0 0 8px; color: var(--mint-deep); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .feature-dialog h2 { margin: 0 0 10px; font-size: clamp(30px,4.2vw,48px); }
+    .feature-dialog-sub { max-width: 640px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .feature-close { flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--surface); cursor: pointer; font-size: 22px; line-height: 1; transition: transform .28s var(--ease-spring),background .25s; }
+    .feature-close:hover { transform: rotate(90deg) scale(1.04); background: var(--surface-strong); }
+    .feature-dialog-hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin-top: 24px; padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(135deg,color-mix(in srgb,var(--mint) 20%,var(--paper)),color-mix(in srgb,var(--orange) 12%,var(--paper))); }
+    .feature-dialog.dark .feature-dialog-hero { border-color: rgba(255,255,255,.1); background: linear-gradient(135deg,rgba(123,216,196,.13),rgba(238,157,98,.08)); }
+    .feature-dialog-hero strong { display: block; font-size: 18px; letter-spacing: -.025em; }
+    .feature-dialog-hero p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .feature-dialog.dark .feature-dialog-hero p { color: #a9bfbd; }
+    .feature-dialog-hero img { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 18px 26px rgba(15,30,32,.16)); }
+    .feature-detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+    .feature-detail-card { padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: color-mix(in srgb,var(--surface) 82%,transparent); }
+    .feature-detail-card h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: -.01em; }
+    .feature-detail-card p, .feature-detail-card li { color: var(--muted); font-size: 12px; line-height: 1.78; }
+    .feature-detail-card p { margin: 0; }
+    .feature-detail-card ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .feature-detail-card li { position: relative; padding-left: 16px; }
+    .feature-detail-card li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint-deep); }
+    .feature-dialog.dark .feature-detail-card li::before { background: var(--mint); }
+    .feature-detail-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .feature-detail-tag { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: 10px; font-weight: 700; }
+    @keyframes featureIn { from { opacity: 0; transform: translateY(18px) scale(.975); } to { opacity: 1; transform: none; } }
+    .experience { position: relative; overflow: hidden; padding: clamp(32px,5.5vw,64px); border-radius: 42px; color: #eef8f5; background: radial-gradient(circle at 84% 8%,rgba(123,216,196,.2),transparent 34%),radial-gradient(circle at 12% 90%,rgba(238,157,98,.1),transparent 32%),#101b21; box-shadow: 0 36px 100px rgba(13,25,30,.25); }
+    .experience::after { content: ""; position: absolute; width: 520px; height: 520px; top: -280px; right: -160px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; box-shadow: 0 0 0 50px rgba(255,255,255,.015),0 0 0 100px rgba(255,255,255,.012); animation: slowDrift 18s ease-in-out infinite alternate; pointer-events: none; }
+    .experience .kicker { color: var(--mint); } .experience h2 { max-width: 800px; }
+    .exp-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 46px; align-items: center; margin-top: 44px; }
+    .exp-list { display: grid; gap: 12px; }
+    .exp-item { display: grid; grid-template-columns: 43px 1fr; gap: 14px; padding: 18px; border: 1px solid rgba(255,255,255,.075); border-radius: 19px; background: rgba(255,255,255,.045); transition: transform .35s var(--ease),background .35s,border-color .35s; }
+    .exp-item:hover { border-color: rgba(123,216,196,.28); background: rgba(255,255,255,.075); transform: translateX(5px); }
+    .exp-num { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px; color: #10201e; background: var(--mint); font-weight: 800; }
+    .exp-item strong { display: block; margin-bottom: 5px; font-size: 14px; } .exp-item span { color: #9db1b2; font-size: 12px; line-height: 1.68; }
+    .app-card { position: relative; padding: 22px; border: 1px solid rgba(255,255,255,.52); border-radius: 27px; color: #172126; background: #f4efe4; box-shadow: 0 34px 86px rgba(0,0,0,.34); transform: rotate(2deg); transition: transform .55s var(--ease); }
+    .app-card:hover { transform: rotate(0) translateY(-7px); }
+    .app-card-bar { display: flex; align-items: center; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid rgba(23,33,38,.09); }
+    .app-card-bar i { width: 7px; height: 7px; border-radius: 50%; background: #c7c1b5; } .app-card-bar span { margin-left: auto; color: #8d877d; font-size: 9px; }
+    .app-card-body { display: grid; grid-template-columns: 80px 1fr; gap: 14px; padding-top: 16px; }
+    .app-nav { display: grid; gap: 8px; align-content: start; } .app-nav i { height: 32px; border-radius: 10px; background: rgba(23,33,38,.06); } .app-nav i:first-child { background: #172126; }
+    .app-main { min-height: 224px; padding: 18px; border-radius: 18px; background: white; box-shadow: 0 10px 30px rgba(40,47,47,.08); }
+    .app-main img { width: 96px; float: right; margin: -8px -4px 4px 8px; } .app-main h4 { margin: 0 0 9px; font-size: 16px; } .app-main p { margin: 0; color: #647076; font-size: 10px; line-height: 1.7; }
+    .app-status { margin-top: 16px; padding: 11px 12px; border-radius: 11px; color: #1d796e; background: #e4f4ef; font-size: 10px; font-weight: 750; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .step { position: relative; overflow: hidden; padding: 28px; border: 1px solid var(--line); border-radius: 25px; background: var(--surface); transition: transform .4s var(--ease),border-color .3s,box-shadow .4s; }
+    .step:hover { border-color: var(--line-strong); box-shadow: var(--shadow-soft); transform: translateY(-5px); }
+    .step::after { content: ""; position: absolute; right: -32px; bottom: -36px; width: 110px; height: 110px; border: 1px solid var(--line); border-radius: 50%; transition: transform .55s var(--ease); }
+    .step:hover::after { transform: scale(1.18) translate(-8px,-8px); }
+    .step b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--paper); background: var(--night); font-size: 12px; }
+    html[data-night="true"] .step b { color: #10201e; background: var(--mint); }
+    .step h3 { margin: 22px 0 8px; font-size: 18px; } .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .download { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; overflow: hidden; padding: clamp(30px,5vw,48px); border: 1px solid color-mix(in srgb,var(--mint-deep) 18%,transparent); border-radius: 36px; background: radial-gradient(circle at 88% 12%,color-mix(in srgb,var(--orange) 22%,transparent),transparent 28%),linear-gradient(135deg,color-mix(in srgb,var(--mint) 24%,var(--paper)),color-mix(in srgb,var(--orange) 16%,var(--paper))); transition: background var(--scene-speed) var(--ease); }
+    .download::before { content: ""; position: absolute; width: 240px; height: 240px; top: -120px; right: -90px; border: 1px solid var(--line); border-radius: 50%; animation: slowDrift 12s ease-in-out infinite alternate; }
+    .download h2 { position: relative; font-size: clamp(32px,4vw,50px); } .download p { position: relative; margin: 13px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .download .btn { position: relative; color: #f7fbfa; background: var(--night); white-space: nowrap; }
+    html[data-night="true"] .download .btn { color: #0c1c19; background: var(--mint); }
+    footer { padding: 38px 0 48px; color: var(--muted); font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .footer-row a { text-decoration: none; transition: color .25s; } .footer-row a:hover { color: var(--ink); }
+    .beian-row { margin-top: 14px; text-align: center; }
+    .beian-row a { color: var(--muted); text-decoration: none; transition: color .25s; } .beian-row a:hover { color: var(--ink); }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease),transform .8s var(--ease); transition-delay: var(--delay,0ms); }
+    .reveal.in { opacity: 1; transform: none; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb,var(--mint) 48%,transparent); } 70%,100% { box-shadow: 0 0 0 9px transparent; } }
+    @keyframes breathe { 50% { transform: scale(1.016); } }
     @keyframes catFloat { 50% { transform: translateY(-7px) rotate(-1deg); } }
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes zzz { 0%, 100% { opacity: .2; transform: translateY(6px) rotate(-8deg); } 45% { opacity: 1; transform: translateY(-3px) rotate(5deg); } }
-    .orbit-chip { position: absolute; padding: 11px 15px; display: flex; align-items: center; gap: 8px; border-radius: 14px; background: rgba(255,253,248,.88); border: 1px solid rgba(255,255,255,.86); box-shadow: 0 14px 36px rgba(32,45,47,.12); backdrop-filter: blur(12px); font-size: 12px; font-weight: 700; animation: chipFloat 5s ease-in-out infinite; }
-    .orbit-chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); }
-    .orbit-chip.a { left: 0; top: 17%; animation-delay: -1s; }
-    .orbit-chip.b { right: 0; top: 32%; animation-delay: -2.5s; }
-    .orbit-chip.c { left: 3%; bottom: 13%; animation-delay: -3.5s; }
+    @keyframes orbitTurn { 50% { transform: rotateX(68deg) rotateZ(172deg); } }
+    @keyframes haloBreathe { 50% { transform: translateZ(-30px) scale(1.08); opacity: .84; } }
+    @keyframes slowDrift { to { transform: translate3d(-24px,18px,0) rotate(8deg); } }
+    @keyframes zzz { 0%,100% { opacity: .2; transform: translateY(7px) rotate(-8deg); } 45% { opacity: 1; transform: translateY(-4px) rotate(5deg); } }
     @keyframes chipFloat { 50% { transform: translateY(-8px); } }
-    .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 12px auto 78px; }
-    .trust div { padding: 18px 20px; border-top: 1px solid var(--line); }
-    .trust strong { display: block; font-size: 22px; letter-spacing: -.6px; }
-    .trust span { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); }
-    section { padding: 72px 0; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
-    .kicker { margin: 0 0 10px; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--mint-deep); }
-    h2 { margin: 0; font-size: clamp(32px, 4vw, 52px); letter-spacing: -2.3px; line-height: 1.06; }
-    .section-head p { max-width: 480px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
-    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .feature {
-      position: relative; min-height: 310px; padding: 30px; overflow: hidden; border-radius: var(--radius);
-      background: var(--paper); border: 1px solid rgba(23,32,38,.08); box-shadow: 0 15px 48px rgba(44,51,52,.07);
-      transition: transform .32s var(--ease), box-shadow .32s var(--ease);
+    @media (max-width: 940px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 52px; } .stage { min-height: 520px; }
+      .trust { grid-template-columns: repeat(2,1fr); } .exp-grid { grid-template-columns: 1fr; } .feature-grid { grid-template-columns: 1fr; }
+      .links > a:not(.top-cta) { display: none; } .download { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; }
+      .scene-dock { right: 50%; transform: translateX(50%); bottom: -8px; }
+      .brand-date { display: none; }
+      .weather-hourly { grid-template-columns: repeat(6,minmax(0,1fr)); }
     }
-    .feature:hover { transform: translateY(-6px); box-shadow: 0 24px 65px rgba(44,51,52,.13); }
-    .feature.dark { color: #edf7f4; background: var(--night); border-color: transparent; }
-    .feature.mint { background: linear-gradient(145deg, #dff4ed, #f7f3e9); }
-    .feature.warm { background: linear-gradient(145deg, #f8e8d8, #fffaf1); }
-    .f-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: rgba(40,127,116,.12); color: var(--mint-deep); }
-    .dark .f-icon { background: rgba(118,215,196,.14); color: var(--mint); }
-    .f-icon svg { width: 24px; height: 24px; }
-    .feature h3 { margin: 25px 0 9px; font-size: 22px; letter-spacing: -.5px; }
-    .feature p { margin: 0; max-width: 440px; color: var(--muted); font-size: 13px; line-height: 1.75; }
-    .dark p { color: #9db2b4; }
-    .feature ul { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
-    .feature li { padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,.55); border: 1px solid rgba(23,32,38,.07); font-size: 10px; color: var(--muted); }
-    .dark li { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); color: #b8cac9; }
-    .f-art { position: absolute; right: -25px; bottom: -45px; width: 190px; opacity: .16; transform: rotate(-8deg); pointer-events: none; }
-    .dark .f-art { opacity: .3; }
-    .experience { border-radius: 38px; padding: 58px; color: #eef8f5; background: var(--night); overflow: hidden; position: relative; }
-    .experience:before { content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -230px; border-radius: 50%; background: radial-gradient(circle, rgba(118,215,196,.24), transparent 67%); }
-    .experience .kicker { color: var(--mint); }
-    .experience h2 { max-width: 760px; }
-    .exp-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 42px; align-items: center; margin-top: 42px; position: relative; }
-    .exp-list { display: grid; gap: 12px; }
-    .exp-item { display: grid; grid-template-columns: 42px 1fr; gap: 14px; padding: 17px; border-radius: 18px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.07); }
-    .exp-num { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: var(--night); background: var(--mint); font-weight: 800; }
-    .exp-item strong { display: block; margin-bottom: 5px; font-size: 14px; }
-    .exp-item span { color: #98afb0; font-size: 12px; line-height: 1.65; }
-    .app-card { padding: 22px; border-radius: 26px; background: #f5f1e7; color: var(--ink); transform: rotate(2.2deg); box-shadow: 0 32px 80px rgba(0,0,0,.3); }
-    .app-card-bar { display: flex; align-items: center; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid rgba(23,32,38,.08); }
-    .app-card-bar i { width: 7px; height: 7px; border-radius: 50%; background: #c8c2b6; }
-    .app-card-bar span { margin-left: auto; font-size: 9px; color: #8d877d; }
-    .app-card-body { display: grid; grid-template-columns: 80px 1fr; gap: 14px; padding-top: 16px; }
-    .app-nav { display: grid; gap: 8px; align-content: start; }
-    .app-nav i { height: 32px; border-radius: 10px; background: rgba(23,32,38,.055); }
-    .app-nav i:first-child { background: var(--night); }
-    .app-main { padding: 18px; border-radius: 18px; background: white; box-shadow: 0 10px 30px rgba(40,47,47,.08); }
-    .app-main img { width: 96px; float: right; margin: -8px -4px 4px 8px; }
-    .app-main h4 { margin: 0 0 9px; font-size: 16px; }
-    .app-main p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
-    .app-status { margin-top: 16px; padding: 11px 12px; border-radius: 11px; background: #e7f4ef; color: #287f74; font-size: 10px; font-weight: 700; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .step { padding: 26px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,253,248,.65); }
-    .step b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--night); color: white; font-size: 12px; }
-    .step h3 { margin: 22px 0 8px; font-size: 17px; }
-    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .download { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: 42px; border-radius: 32px; background: linear-gradient(135deg, #dff3ed, #f8ebdc); border: 1px solid rgba(40,127,116,.13); }
-    .download h2 { font-size: clamp(30px, 3.6vw, 46px); }
-    .download p { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .download .btn { background: var(--night); color: white; white-space: nowrap; }
-    footer { padding: 34px 0 46px; color: var(--muted); font-size: 11px; }
-    .footer-row { display: flex; justify-content: space-between; gap: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
-    .footer-row a { text-decoration: none; }
-    .footer-row a:hover { color: var(--ink); }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding-top: 44px; }
-      .stage { min-height: 440px; }
-      .trust { grid-template-columns: repeat(2, 1fr); }
-      .exp-grid { grid-template-columns: 1fr; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .links a:not(.top-cta) { display: none; }
-      .download { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr; }
+    @media (max-width: 580px) {
+      .wrap { width: min(100% - 28px,1200px); } nav { height: 70px; } .top-cta { display: none; } .brand-copy > span { display: none; }
+      .hero { gap: 28px; padding-top: 42px; overflow: clip; } h1 { font-size: clamp(42px,13vw,58px); letter-spacing: -.055em; }
+      .stage { min-height: 380px; } .cat-wrap { width: min(330px,86vw); } .orbit-chip { padding: 8px 10px; font-size: 9px; }
+      .orbit-chip { height: 30px; padding: 0 9px; line-height: 1; } .orbit-chip.a { top: 3%; left: 0; } .orbit-chip.b { top: 3%; right: 0; } .orbit-chip.c { top: 24%; left: 0; }
+      .orbit-chip.d { top: 32%; right: 0; } .orbit-chip.e { top: 40%; left: 0; } .orbit-chip.f { top: 48%; right: 0; }
+      .scene-caption { display: none; } .trust { gap: 5px; margin-bottom: 42px; } .trust div { padding: 16px 8px; } .trust strong { font-size: 19px; }
+      .brand-title-row { gap: 6px; } .brand-clock { padding: 4px 7px; font-size: 9px; } .weather-pill { max-width: 124px; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; font-size: 9px; }
+      section { padding: 56px 0; } .section-head { align-items: start; flex-direction: column; gap: 14px; }
+      .feature { min-height: 315px; padding: 25px; border-radius: 30px; } .f-art { width: 164px; height: 164px; right: -18px; bottom: -34px; } .f-art.menu-art { width: 172px; height: 172px; right: -14px; bottom: 2px; } .experience { padding: 32px 21px; border-radius: 30px; }
+      .app-card { transform: none; } .download { padding: 29px 22px; border-radius: 29px; } .footer-row { flex-direction: column; }
+      .weather-modal { padding: 12px; } .weather-dialog { padding: 20px; border-radius: 24px; } .weather-current { grid-template-columns: auto 1fr; padding: 17px; }
+      .weather-current-meta { grid-column: 1 / -1; align-items: flex-start; flex-direction: row; flex-wrap: wrap; text-align: left; }
+      .weather-phenomena { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .weather-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .weather-hourly { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; } .weather-daily { grid-template-columns: 1fr; }
+      .weather-dialog-foot { align-items: flex-start; flex-direction: column; }
+      .feature-dialog { padding: 21px; border-radius: 26px; } .feature-dialog-hero { grid-template-columns: 1fr; padding: 18px; } .feature-dialog-hero img { width: 124px; height: 124px; justify-self: end; } .feature-detail-grid { grid-template-columns: 1fr; }
+      .weather-tip { gap: 10px; padding: 11px 10px 11px 12px; border-radius: 17px; }
+      .weather-tip-icon { width: 36px; height: 36px; border-radius: 12px; font-size: 19px; }
+      .weather-tip-main > span { font-size: 11px; }
+      .weather-tip-secondary { align-items: flex-start; flex-wrap: wrap; }
     }
-    @media (max-width: 560px) {
-      .wrap { width: min(100% - 28px, 1180px); }
-      nav { height: 68px; }
-      .links > a:not(.top-cta) { display: none; }
-      .top-cta { display: none; }
-      .brand span { display: none; }
-      .hero { gap: 28px; }
-      h1 { font-size: 50px; letter-spacing: -3px; }
-      .stage { min-height: 380px; }
-      .cat-wrap { width: 310px; }
-      .orbit-chip { font-size: 9px; padding: 7px 8px; }
-      .orbit-chip.a { left: 2%; top: 12%; }
-      .orbit-chip.b { right: 2%; top: 24%; display: none; }
-      .orbit-chip.c { left: 2%; bottom: 9%; }
-      .experience { padding: 32px 20px; border-radius: 28px; }
-      .section-head { align-items: start; flex-direction: column; }
-      .feature { padding: 24px; }
-      .download { padding: 28px 22px; }
-      .footer-row { flex-direction: column; }
+    @media (max-width: 350px) {
+      .brand-clock { display: none; } .weather-pill { max-width: 108px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+      *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      .pointer-glow, .pointer-dot, #pointerAtmosphere { display: none !important; }
+      .weather-backdrop, .weather-dialog, .feature-backdrop, .feature-dialog { animation: none; }
+      .weather-tip { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="noise"></div><div class="blob one"></div><div class="blob two"></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+  <div class="scene-wash" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="pointer-glow" id="pointerGlow" aria-hidden="true"></div>
+  <div class="pointer-dot" id="pointerDot" aria-hidden="true"></div>
+  <canvas id="pointerAtmosphere" aria-hidden="true"></canvas>
   <div class="wrap">
-    <nav id="nav">
-      <a class="brand" href="#top" aria-label="瞌睡猫首页">
-        <img src="assets/app.png" alt="瞌睡猫图标">
-        <div><strong>瞌睡猫</strong><span>by 苏华suhua</span></div>
-      </a>
-      <div class="links">
-        <a href="#features">核心能力</a><a href="#experience">桌面体验</a><a href="#download">下载</a>
-        <a class="top-cta" href="https://github.com/SuhualikeProgramming/hua-agent-releases/releases" target="_blank" rel="noopener">前往 GitHub <span>↗</span></a>
+    <nav id="nav" aria-label="主导航">
+      <div class="brand">
+        <a class="brand-home" href="#top" aria-label="瞌睡猫首页"><img src="assets/app.png" alt="瞌睡猫图标" width="48" height="48"></a>
+        <div class="brand-copy">
+          <div class="brand-title-row"><a class="brand-name" href="#top"><strong>HUA 瞌睡猫</strong></a><span class="brand-clock" id="liveClock" aria-live="polite"><span id="clockTime">--:--:--</span><span class="brand-date" id="clockDate"></span></span><button type="button" class="weather-pill" id="weatherPill" data-status="idle" aria-label="自动获取定位并显示本地天气与地址" title="自动获取定位并显示本地天气与地址"><i aria-hidden="true"></i><span id="weatherText">本地天气</span></button></div>
+          <span>苏华suhua · AI Agent / VPN</span>
+        </div>
       </div>
+      <div class="links"><a href="#features">核心能力</a><a href="#experience">桌面体验</a><a href="#download">下载</a><a class="top-cta" href="https://github.com/SuhualikeProgramming/SleepyCat/releases" target="_blank" rel="noopener">前往 GitHub <span aria-hidden="true">↗</span></a></div>
     </nav>
-
-    <main id="top">
-      <section class="hero">
-        <div>
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy-wrap">
+          <div class="weather-tip" id="weatherTip" role="status" aria-live="polite" hidden>
+            <span class="weather-tip-icon" id="weatherTipIcon" aria-hidden="true"></span>
+            <div class="weather-tip-copy">
+              <div class="weather-tip-main"><strong id="weatherTipTitle"></strong><span id="weatherTipText"></span></div>
+              <div class="weather-tip-secondary" id="weatherTipSecondary" hidden>
+                <span id="weatherTipSecondaryIcon" aria-hidden="true"></span><b id="weatherTipSecondaryTitle"></b><span id="weatherTipSecondaryText"></span>
+              </div>
+            </div>
+            <button type="button" class="weather-tip-close" id="weatherTipClose" aria-label="关闭天气提醒">×</button>
+          </div>
           <div class="eyebrow"><i></i> Windows 10 / 11 · 单文件桌面工作台</div>
-          <h1>让网络与 AI，<span>安静地替你工作。</span></h1>
-          <p class="hero-copy">瞌睡猫由苏华suhua打造，把 VPN 代理、AI Agent、AI 反向代理与电脑助手收进一个窗口。配置留在本机，能力装进一个文件。</p>
+          <h1>让网络与 AI，<span>安静地替你工作</span></h1>
+          <p class="hero-copy">瞌睡猫由苏华suhua打造，把 VPN 代理、AI Agent、AI 反向代理、AI 助手、项目助手与远程控制收进一个窗口。配置留在本机，能力装进一个文件。</p>
           <div class="actions">
-            <a class="btn primary" href="https://github.com/SuhualikeProgramming/hua-agent-releases/releases" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载 sleepy-cat.exe
-            </a>
-            <a class="btn ghost" href="https://github.com/SuhualikeProgramming/hua-agent-releases" target="_blank" rel="noopener">查看详细说明 <span>↗</span></a>
+            <a class="btn primary" href="https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载瞌睡猫.exe</a>
+            <a class="btn ghost" href="https://github.com/SuhualikeProgramming/sleepy-cat-resource" target="_blank" rel="noopener">查看源码与说明 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-note"><span><b>✓</b> 数据仅存本机</span><span><b>✓</b> 单实例与托盘驻留</span><span><b>✓</b> 签名更新校验</span></div>
         </div>
         <div class="stage" aria-label="瞌睡猫主视觉">
-          <div class="halo"></div>
-          <div class="cat-wrap"><img src="assets/app.png" alt="趴着睡觉的猫咪"><div class="zzz"><span>z</span><span>z</span><span>Z</span></div></div>
-          <div class="orbit-chip a"><i></i>VPN 已就绪</div>
-          <div class="orbit-chip b"><i></i>AI Agent 深度推理</div>
-          <div class="orbit-chip c"><i></i>反向代理运行中</div>
-        </div>
-      </section>
-
-      <div class="trust reveal">
-        <div><strong>4 合 1</strong><span>VPN · Agent · 网关 · 助手</span></div>
-        <div><strong>1 个 exe</strong><span>核心、规则与界面全部内置</span></div>
-        <div><strong>12 路</strong><span>节点可用性并发检测</span></div>
-        <div><strong>0 上传</strong><span>订阅、密钥与会话留在本机</span></div>
-      </div>
-
-      <section id="features">
-        <div class="section-head reveal">
-          <div><p class="kicker">One quiet workspace</p><h2>该有的能力，都在一张桌面里。</h2></div>
-          <p>不是把多个工具硬塞在一起，而是让网络、模型和电脑操作共享同一套状态、主题与工作流。</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature dark reveal">
-            <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-            <h3>VPN 代理</h3>
-            <p>浏览器、系统与全局三种模式按需切换。订阅更新后自动并发检测真实可用性，已连接节点置顶，不反复刷新列表。</p>
-            <ul><li>mihomo 内核</li><li>12 路并发探测</li><li>连接状态联动</li><li>异常退出自恢复</li></ul>
-            <img class="f-art" src="assets/app.png" alt="">
-          </article>
-          <article class="feature mint reveal">
-            <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14v11H8l-3 3V6Z"/><path d="M8 10h8M8 13h5"/></svg></div>
-            <h3>AI Agent</h3>
-            <p>流式对话、工具调用、项目工作区、Skills、知识库、持久记忆、MCP、分层指令与自动化。推理强度会真实写入请求参数。</p>
-            <ul><li>多模型协议</li><li>子 Agent 进程</li><li>用量计量</li><li>人格设置</li></ul>
-            <img class="f-art" src="assets/agent.png" alt="">
-          </article>
-          <article class="feature warm reveal">
-            <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 11 7.4-4M8.3 13l7.4 4"/></svg></div>
-            <h3>AI 反向代理</h3>
-            <p>统一管理模型供应商、密钥、别名、路由与故障切换，为 Codex、OpenCode 等外部 Agent 生成本机接入配置。</p>
-            <ul><li>OpenAI 兼容</li><li>优先级路由</li><li>请求追踪</li><li>仅回环监听</li></ul>
-            <img class="f-art" src="assets/reverse.png" alt="">
-          </article>
-          <article class="feature reveal">
-            <div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M9 10h6M9 14h4"/></svg></div>
-            <h3>AI 助手</h3>
-            <p>一个与聊天 Agent 独立的电脑员工：规划任务、操作窗口、读写文件、运行命令、观察屏幕，并支持常驻与定时执行。</p>
-            <ul><li>权限范围可选</li><li>操作审计</li><li>崩溃恢复</li><li>技能沉淀</li></ul>
-            <img class="f-art" src="assets/assistant.png" alt="">
-          </article>
-        </div>
-      </section>
-
-      <section id="experience">
-        <div class="experience reveal">
-          <p class="kicker">Calm, fast, personal</p>
-          <h2>像一只睡在桌角的猫，安静，却一直在状态。</h2>
-          <div class="exp-grid">
-            <div class="exp-list">
-              <div class="exp-item"><div class="exp-num">01</div><div><strong>主题与动效同步整套界面</strong><span>侧边栏、标题栏、卡片、抽屉与内嵌网页一起切换；入场、回弹和关闭都有连续动效。</span></div></div>
-              <div class="exp-item"><div class="exp-num">02</div><div><strong>版本信息与绿色更新提醒</strong><span>设置齿轮出现绿色提示，点击进入版本信息即可查看说明、下载、暂停或继续。</span></div></div>
-              <div class="exp-item"><div class="exp-num">03</div><div><strong>真正属于本机的数据</strong><span>订阅、API Key、会话、人格和知识库不会随 exe 复制走，换台电脑需要重新填写。</span></div></div>
-            </div>
-            <div class="app-card">
-              <div class="app-card-bar"><i></i><i></i><i></i><span>sleepy-cat.exe</span></div>
-              <div class="app-card-body">
-                <div class="app-nav"><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="app-main">
-                  <img src="assets/app.png" alt="">
-                  <h4>AI Agent</h4>
-                  <p>推理强度、工作区、Skills 与 MCP 都集中在当前会话里，不打断思路。</p>
-                  <div class="app-status">● 已连接 · 深度推理 · 120 FPS</div>
-                </div>
-              </div>
-            </div>
+          <div class="scene-caption" id="sceneCaption" aria-live="polite">日间 · 奶油晨光</div><div class="halo"></div><div class="orbit"></div>
+          <div class="cat-wrap"><img src="assets/app.png" alt="裹着被子睡觉的猫咪" width="760" height="760"><div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div></div>
+          <div class="orbit-chip a"><i></i>VPN 代理</div><div class="orbit-chip b"><i></i>AI Agent</div><div class="orbit-chip c"><i></i>AI 助手</div><div class="orbit-chip d"><i></i>AI 反向代理</div><div class="orbit-chip e"><i></i>项目助手</div><div class="orbit-chip f"><i></i>远程控制</div>
+          <div class="scene-dock" role="group" aria-label="场景切换">
+            <button type="button" data-set-scene="day" aria-pressed="true">日间</button><button type="button" data-set-scene="noon" aria-pressed="false">午间</button><button type="button" data-set-scene="night" aria-pressed="false">夜深了</button>
+            <button type="button" class="scene-progress" id="sceneToggle" aria-label="开启十秒场景巡演" title="开启十秒场景巡演"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle id="sceneRing" cx="10" cy="10" r="7"/></svg></button>
           </div>
         </div>
       </section>
-
+      <div class="trust reveal" aria-label="产品亮点"><div><strong>6 合 1</strong><span>VPN · Agent · 网关 · 助手 · 项目 · 远程</span></div><div><strong>1 个 exe</strong><span>核心、规则与界面全部内置</span></div><div><strong>12 路</strong><span>节点可用性并发检测</span></div><div><strong>0 上传</strong><span>订阅、密钥与会话留在本机</span></div></div>
+      <section id="features">
+        <div class="section-head reveal"><div><p class="kicker">One quiet workspace</p><h2>该有的能力，都在一张桌面里。</h2></div><p>不是把多个工具硬塞在一起，而是让网络、模型和电脑操作共享同一套状态、主题与工作流。</p></div>
+        <div class="feature-grid">
+          <article class="feature dark reveal tilt" data-feature="vpn" tabindex="0" role="button" aria-label="查看 VPN 代理能力详情"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>VPN 代理</h3><p>浏览器、系统与全局三种模式按需切换。订阅更新后自动并发检测真实可用性，已连接节点置顶，不反复刷新列表。</p><ul><li>mihomo 内核</li><li>12 路并发探测</li><li>连接状态联动</li><li>异常退出自恢复</li></ul><div class="f-more">查看能力详情 <span aria-hidden="true">→</span></div><img class="f-art menu-art" src="assets/vpn-menu.png" alt=""></article>
+          <article class="feature mint reveal tilt" data-feature="agent" tabindex="0" role="button" aria-label="查看 AI Agent 能力详情"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 6h14v11H8l-3 3V6Z"/><path d="M8 10h8M8 13h5"/></svg></div><h3>AI Agent</h3><p>流式对话、工具调用、项目工作区、Skills、知识库、持久记忆、MCP、分层指令与自动化。推理强度会真实写入请求参数。</p><ul><li>多模型协议</li><li>子 Agent 进程</li><li>用量计量</li><li>人格设置</li></ul><div class="f-more">查看能力详情 <span aria-hidden="true">→</span></div><img class="f-art menu-art" src="assets/agent.png" alt=""></article>
+          <article class="feature warm reveal tilt" data-feature="reverse" tabindex="0" role="button" aria-label="查看 AI 反向代理能力详情"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 11 7.4-4M8.3 13l7.4 4"/></svg></div><h3>AI 反向代理</h3><p>统一管理模型供应商、密钥、别名、路由与故障切换，为 Codex、OpenCode 等外部 Agent 生成本机接入配置。</p><ul><li>OpenAI 兼容</li><li>优先级路由</li><li>请求追踪</li><li>仅回环监听</li></ul><div class="f-more">查看能力详情 <span aria-hidden="true">→</span></div><img class="f-art menu-art" src="assets/reverse.png" alt=""></article>
+          <article class="feature reveal tilt" data-feature="assistant" tabindex="0" role="button" aria-label="查看 AI 助手能力详情"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M9 10h6M9 14h4"/></svg></div><h3>AI 助手</h3><p>一个与聊天 Agent 独立的电脑员工：规划任务、操作窗口、读写文件、运行命令、观察屏幕，并支持常驻与定时执行。</p><ul><li>权限范围可选</li><li>操作审计</li><li>崩溃恢复</li><li>技能沉淀</li></ul><div class="f-more">查看能力详情 <span aria-hidden="true">→</span></div><img class="f-art menu-art" src="assets/assistant.png" alt=""></article>
+          <article class="feature mint reveal tilt" data-feature="project" tabindex="0" role="button" aria-label="查看项目助手能力详情"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4z"/><path d="M8 13h8M8 16h5"/></svg></div><h3>项目助手</h3><p>把本地目录、网页和 Git 仓库变成受控项目知识库：按时间戳保存快照，支持差异、回滚、范围切换与独立会话。</p><ul><li>多来源范围</li><li>独立知识快照</li><li>只读 / 操作权限</li><li>模型知识自动沉淀</li></ul><div class="f-more">查看能力详情 <span aria-hidden="true">→</span></div><img class="f-art menu-art" src="assets/project-assistant.png" alt=""></article>
+          <article class="feature dark reveal tilt" data-feature="remote" tabindex="0" role="button" aria-label="查看远程控制能力详情"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m9 10 2 2 4-4"/></svg></div><h3>远程控制</h3><p>两台瞌睡猫之间直接建立加密远程桌面，支持云端中继、多显示器、连续会话、屏幕、键鼠、剪贴板与文件传输；一次性密码之外可启用长期固定密码，远端画面在独立窗口打开，悬浮控制条可贴边收起为猫咪。</p><ul><li>ECDH + AES-GCM</li><li>一次性或长期密码</li><li>独立窗口与悬浮控制条</li><li>多屏与权限开关</li></ul><div class="f-more">查看能力详情 <span aria-hidden="true">→</span></div><img class="f-art menu-art" src="assets/remote-menu.png" alt=""></article>
+        </div>
+      </section>
+      <section id="experience">
+        <div class="experience reveal"><p class="kicker">Calm, fast, personal</p><h2>像一只睡在桌角的猫，安静，却一直在状态。</h2>
+          <div class="exp-grid"><div class="exp-list">
+            <div class="exp-item"><div class="exp-num">01</div><div><strong>主题与动效同步整套界面</strong><span>侧边栏、标题栏、卡片、抽屉与内嵌网页一起切换；入场、回弹和关闭都有连续动效。</span></div></div>
+            <div class="exp-item"><div class="exp-num">02</div><div><strong>版本信息与绿色更新提醒</strong><span>设置齿轮出现绿色提示，点击进入版本信息即可查看说明、下载、暂停或继续。</span></div></div>
+            <div class="exp-item"><div class="exp-num">03</div><div><strong>真正属于本机的数据</strong><span>订阅、API Key、会话、人格和知识库不会随 exe 复制走，换台电脑需要重新填写。</span></div></div>
+          </div><div class="app-card"><div class="app-card-bar"><i></i><i></i><i></i><span>瞌睡猫.exe</span></div><div class="app-card-body"><div class="app-nav"><i></i><i></i><i></i><i></i><i></i></div><div class="app-main"><img src="assets/app.png" alt=""><h4>AI Agent</h4><p>推理强度、工作区、Skills 与 MCP 都集中在当前会话里，不打断思路。</p><div class="app-status">● 已连接 · 深度推理 · 120 FPS</div></div></div></div></div>
+        </div>
+      </section>
       <section>
-        <div class="section-head reveal">
-          <div><p class="kicker">Start in a minute</p><h2>下载、运行、开始。</h2></div>
-          <p>无需安装器。首次运行会在 exe 同级准备便携目录，所有个人配置保存在这里。</p>
-        </div>
-        <div class="steps">
-          <article class="step reveal"><b>1</b><h3>下载正式版</h3><p>前往 GitHub Releases 下载最新的 sleepy-cat.exe，放入一个独立文件夹。</p></article>
-          <article class="step reveal"><b>2</b><h3>填写自己的配置</h3><p>打开 VPN 代理填写订阅地址；打开 AI Agent 填写 Base URL、API Key 与模型。</p></article>
-          <article class="step reveal"><b>3</b><h3>按需授权与使用</h3><p>浏览器模式不触碰系统代理；需要全局模式或桌面操作时，再按提示授予管理员权限。</p></article>
-        </div>
+        <div class="section-head reveal"><div><p class="kicker">Start in a minute</p><h2>下载、运行、开始。</h2></div><p>无需安装器。首次运行会在 exe 同级准备便携目录，所有个人配置保存在这里。</p></div>
+        <div class="steps"><article class="step reveal"><b>1</b><h3>下载正式版</h3><p>点击官网“下载瞌睡猫.exe”直接获取正式版，无需解压，放入一个独立文件夹即可使用。</p></article><article class="step reveal" style="--delay:100ms"><b>2</b><h3>填写自己的配置</h3><p>打开 VPN 代理填写订阅地址；打开 AI Agent 填写 Base URL、API Key 与模型。</p></article><article class="step reveal" style="--delay:200ms"><b>3</b><h3>按需授权与使用</h3><p>浏览器模式不触碰系统代理；需要全局模式或桌面操作时，再按提示授予管理员权限。</p></article></div>
       </section>
-
-      <section id="download">
-        <div class="download reveal">
-          <div><p class="kicker">Ready when you are</p><h2>把瞌睡猫带回去。</h2><p>正式包、版本说明与历史版本均在发布仓库。建议下载后核对 update.json 中的 SHA256。</p></div>
-          <a class="btn primary" href="https://github.com/SuhualikeProgramming/hua-agent-releases/releases" target="_blank" rel="noopener">前往 Releases 下载 <span>↗</span></a>
-        </div>
-      </section>
+      <section id="download"><div class="download reveal"><div><p class="kicker">Ready when you are</p><h2>把瞌睡猫带回去。</h2><p>官网提供正式版单文件下载；历史版本、更新清单与版本说明可在发布仓库查看。下载后建议核对 SHA256。</p></div><a class="btn primary" href="https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>下载瞌睡猫.exe</a></div></section>
     </main>
-
-    <footer>
-      <div class="footer-row">
-        <div>© 2026 瞌睡猫 · 作者：苏华suhua</div>
-        <div><a href="https://github.com/SuhualikeProgramming/hua-agent-releases" target="_blank" rel="noopener">发布仓库</a> · <a href="https://github.com/SuhualikeProgramming/hua-agent-releases/releases" target="_blank" rel="noopener">下载最新版本</a></div>
-      </div>
-    </footer>
+    <footer><div class="footer-row"><div>© 2026 HUA · 瞌睡猫 · 作者：苏华suhua</div><div><a href="https://github.com/SuhualikeProgramming/SleepyCat" target="_blank" rel="noopener">发布仓库</a> · <a href="https://github.com/SuhualikeProgramming/sleepy-cat-resource" target="_blank" rel="noopener">源码仓库</a> · <a href="https://github.com/SuhualikeProgramming/SleepyCat/releases" target="_blank" rel="noopener">下载最新版本</a></div></div><div class="beian-row"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026203710号-1</a></div></footer>
   </div>
+  <div class="feature-modal" id="featureModal" hidden>
+    <div class="feature-backdrop" data-close-feature></div>
+    <section class="feature-dialog" id="featureDialog" role="dialog" aria-modal="true" aria-labelledby="featureModalTitle" aria-describedby="featureModalSub">
+      <div class="feature-dialog-head">
+        <div><p class="feature-dialog-kicker" id="featureModalKicker">Capability detail</p><h2 id="featureModalTitle">能力详情</h2><p class="feature-dialog-sub" id="featureModalSub"></p></div>
+        <button type="button" class="feature-close" id="featureClose" aria-label="关闭能力详情">×</button>
+      </div>
+      <div id="featureModalBody"></div>
+    </section>
+  </div>
+  <div class="weather-modal" id="weatherModal" hidden>
+    <div class="weather-backdrop" data-close-weather></div>
+    <section class="weather-dialog" role="dialog" aria-modal="true" aria-labelledby="weatherModalTitle" aria-describedby="weatherModalAddress">
+      <div class="weather-dialog-head">
+        <div><p class="kicker">Local weather</p><h2 id="weatherModalTitle">本地天气</h2><p class="weather-dialog-address" id="weatherModalAddress">正在获取位置…</p></div>
+        <button type="button" class="weather-close" id="weatherClose" aria-label="关闭天气详情">×</button>
+      </div>
+      <div id="weatherCurrent"></div>
+      <div class="weather-section"><div class="weather-section-head"><h3>未来 24 小时</h3><span id="weatherHourlyMeta">逐小时预报</span></div><div class="weather-hourly" id="weatherHourly"></div></div>
+      <div class="weather-section"><div class="weather-section-head"><h3>未来几天</h3><span>含明天预报</span></div><div class="weather-daily" id="weatherDaily"></div></div>
+      <div class="weather-dialog-foot"><span id="weatherUpdatedAt"></span><button type="button" class="weather-refresh" id="weatherRefresh">刷新定位与天气</button></div>
+    </section>
+  </div>
+  <script src="assets/weather-scene.js"></script>
   <script>
-    const nav = document.getElementById('nav');
-    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
-    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-    const cat = document.querySelector('.cat-wrap');
-    addEventListener('pointermove', e => {
-      const x = (e.clientX / innerWidth - .5) * 8, y = (e.clientY / innerHeight - .5) * 8;
-      cat.style.translate = `${x}px ${y}px`;
+  (() => {
+    const root = document.documentElement, nav = document.getElementById('nav');
+    const progress = document.querySelector('.scroll-progress'), canvas = document.getElementById('atmosphere');
+    const context = canvas.getContext('2d', { alpha: true }), themeColor = document.getElementById('themeColor');
+    const caption = document.getElementById('sceneCaption'), toggle = document.getElementById('sceneToggle');
+    const ring = document.getElementById('sceneRing'), sceneButtons = [...document.querySelectorAll('[data-set-scene]')];
+    const clockTime = document.getElementById('clockTime'), clockDate = document.getElementById('clockDate');
+    const weatherPill = document.getElementById('weatherPill'), weatherText = document.getElementById('weatherText');
+    const weatherModal = document.getElementById('weatherModal'), weatherModalAddress = document.getElementById('weatherModalAddress');
+    const weatherCurrent = document.getElementById('weatherCurrent'), weatherHourly = document.getElementById('weatherHourly');
+    const weatherHourlyMeta = document.getElementById('weatherHourlyMeta'), weatherDaily = document.getElementById('weatherDaily');
+    const weatherUpdatedAt = document.getElementById('weatherUpdatedAt'), weatherRefresh = document.getElementById('weatherRefresh');
+    const weatherClose = document.getElementById('weatherClose');
+    const weatherTip = document.getElementById('weatherTip'), weatherTipIcon = document.getElementById('weatherTipIcon');
+    const weatherTipTitle = document.getElementById('weatherTipTitle'), weatherTipText = document.getElementById('weatherTipText');
+    const weatherTipSecondary = document.getElementById('weatherTipSecondary'), weatherTipSecondaryIcon = document.getElementById('weatherTipSecondaryIcon');
+    const weatherTipSecondaryTitle = document.getElementById('weatherTipSecondaryTitle'), weatherTipSecondaryText = document.getElementById('weatherTipSecondaryText');
+    const weatherTipClose = document.getElementById('weatherTipClose');
+    const pointerGlow = document.getElementById('pointerGlow'), pointerDot = document.getElementById('pointerDot');
+    const pointerCanvas = document.getElementById('pointerAtmosphere');
+    const pointerContext = pointerCanvas.getContext('2d', { alpha: true });
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)'), CYCLE = 10000;
+    const API = window.HUAWeather;
+    let paused = true, current = 'day', cycleStart = performance.now(), particles = [];
+    let tourEnabled = false;
+    let weatherState = null, manualOverride = false;
+    let weatherModalSignature = '';
+    let weatherTipSignature = '', weatherTipDismissed = '';
+    let pointer = { x: innerWidth * .5, y: innerHeight * .4, tx: innerWidth * .5, ty: innerHeight * .4 }, scrollRaf = 0;
+    let pointerActive = false, pointerLastMove = 0, pointerLastSample = 0;
+    let pointerTrail = [], ambientMotes = [], pointerBurst = [];
+    const POINTER_PALETTES = {
+      day: { a: '#58bda8', b: '#ee9d62', glow: 'rgba(99,203,180,', soft: 'rgba(238,157,98,' },
+      noon: { a: '#f1b55f', b: '#65c8b3', glow: 'rgba(244,190,102,', soft: 'rgba(101,200,179,' },
+      night: { a: '#8be8d5', b: '#d5bc83', glow: 'rgba(139,232,213,', soft: 'rgba(213,188,131,' },
+      overcast: { a: '#8fa9b6', b: '#d7e0e5', glow: 'rgba(143,169,182,', soft: 'rgba(215,224,229,' },
+      rain: { a: '#69b7d3', b: '#b4deeb', glow: 'rgba(105,183,211,', soft: 'rgba(180,222,235,' },
+      thunder: { a: '#728da7', b: '#dce9f0', glow: 'rgba(114,141,167,', soft: 'rgba(220,233,240,' },
+      thunderstorm: { a: '#5e83a4', b: '#cfe3ee', glow: 'rgba(94,131,164,', soft: 'rgba(207,227,238,' },
+      fog: { a: '#b8c9c9', b: '#f3f7f6', glow: 'rgba(184,201,201,', soft: 'rgba(243,247,246,' },
+      heat: { a: '#ef9e42', b: '#ffe2a3', glow: 'rgba(239,158,66,', soft: 'rgba(255,226,163,' },
+      wind: { a: '#6fc69f', b: '#d4eadb', glow: 'rgba(111,198,159,', soft: 'rgba(212,234,219,' },
+      snow: { a: '#d7f2fa', b: '#86bfd8', glow: 'rgba(215,242,250,', soft: 'rgba(134,191,216,' },
+      sleet: { a: '#8ec5da', b: '#e3eff3', glow: 'rgba(142,197,218,', soft: 'rgba(227,239,243,' },
+      haze: { a: '#aa9d83', b: '#ded1b7', glow: 'rgba(170,157,131,', soft: 'rgba(222,209,183,' },
+      dust: { a: '#c28f4c', b: '#edc98d', glow: 'rgba(194,143,76,', soft: 'rgba(237,201,141,' },
+      ice: { a: '#91cce4', b: '#e1f5fc', glow: 'rgba(145,204,228,', soft: 'rgba(225,245,252,' },
+      humid: { a: '#56bdb5', b: '#bfece7', glow: 'rgba(86,189,181,', soft: 'rgba(191,236,231,' },
+      'visibility-low': { a: '#c6d1d2', b: '#f5f8f8', glow: 'rgba(198,209,210,', soft: 'rgba(245,248,248,' },
+      'partly-cloudy': { a: '#72c4b7', b: '#ded6bd', glow: 'rgba(114,196,183,', soft: 'rgba(222,214,189,' },
+      sunshower: { a: '#e5b65d', b: '#69b7d3', glow: 'rgba(229,182,93,', soft: 'rgba(105,183,211,' }
+    };
+    Object.assign(POINTER_PALETTES, {
+      clear: POINTER_PALETTES.day,
+      drizzle: POINTER_PALETTES.rain,
+      showers: POINTER_PALETTES.rain,
+      'freezing-rain': POINTER_PALETTES.ice,
+      'snow-showers': POINTER_PALETTES.snow,
+      hail: POINTER_PALETTES.thunderstorm,
+      'hail-wind': POINTER_PALETTES.thunderstorm,
+      mist: POINTER_PALETTES.fog,
+      'haze-wind': POINTER_PALETTES.haze,
+      sandstorm: POINTER_PALETTES.dust,
+      'wind-clear': POINTER_PALETTES.wind,
+      'wind-overcast': POINTER_PALETTES.wind,
+      'rain-wind': POINTER_PALETTES.rain,
+      'snow-wind': POINTER_PALETTES.snow,
+      blizzard: POINTER_PALETTES['visibility-low'],
+      'thunder-wind': POINTER_PALETTES.thunderstorm,
+      'rain-fog': POINTER_PALETTES.fog,
+      'snow-fog': POINTER_PALETTES.fog,
+      'fog-wind': POINTER_PALETTES.fog,
+      muggy: POINTER_PALETTES.humid,
+      'muggy-overcast': POINTER_PALETTES.humid,
+      'heat-thunderstorm': POINTER_PALETTES.thunderstorm,
+      'dry-hot-wind': POINTER_PALETTES.heat,
+      'sun-snow': POINTER_PALETTES.snow
+    });
+
+    const PHENOMENON_LABELS = {
+      sun: '太阳', cloud: '云', 'cloud-light': '薄云', 'cloud-heavy': '厚云',
+      rain: '雨', drizzle: '毛毛雨', showers: '阵雨', snow: '雪', sleet: '雨夹雪',
+      'freezing-rain': '冻雨', hail: '冰雹', thunder: '雷电', lightning: '闪电',
+      fog: '雾', mist: '薄雾', wind: '大风', gale: '强风', heat: '高温日晒',
+      humid: '潮湿', cooling: '降温', haze: '霾', dust: '沙尘', ice: '结冰风险',
+      'visibility-low': '能见度低', night: '夜间'
+    };
+
+    const uniqueValues = values => values.filter((value, index) => value && values.indexOf(value) === index);
+    const parseEffects = value => {
+      const source = value && !Array.isArray(value) && typeof value === 'object' ? value.effects : value;
+      if (Array.isArray(source)) return uniqueValues(source.map(item => String(item || '').trim()).filter(Boolean));
+      if (typeof source === 'string') return uniqueValues(source.trim().split(/\s+/).filter(Boolean));
+      return [];
+    };
+    const normalizeEffectsForTime = (effects, isNight) => {
+      const list = uniqueValues(parseEffects(effects));
+      if (isNight) return uniqueValues(list.filter(effect => effect !== 'sun').concat(['moon', 'stars']));
+      return list.filter(effect => effect !== 'moon' && effect !== 'stars');
+    };
+    const currentPointerPalette = () => {
+      const scene = root.dataset.scene;
+      const kind = weatherState && weatherState.weather ? weatherState.weather.kind : '';
+      const effects = parseEffects(root.dataset.effects);
+      const effectPalette = effects.includes('dust') ? POINTER_PALETTES.dust
+        : effects.includes('haze') ? POINTER_PALETTES.haze
+        : effects.includes('snow') ? POINTER_PALETTES.snow
+        : effects.includes('rain') ? POINTER_PALETTES.rain
+        : effects.includes('lightning') ? POINTER_PALETTES.thunderstorm
+        : effects.includes('heat') ? POINTER_PALETTES.heat
+        : effects.includes('humid') ? POINTER_PALETTES.humid
+        : effects.includes('wind') ? POINTER_PALETTES.wind
+        : effects.includes('fog') || effects.includes('mist') ? POINTER_PALETTES.fog
+        : null;
+      if (effectPalette && kind && kind !== 'partly-cloudy') return effectPalette;
+      if (API.TIME_SCENES[scene]) return POINTER_PALETTES[scene] || POINTER_PALETTES.day;
+      return POINTER_PALETTES[kind] || POINTER_PALETTES[scene] || POINTER_PALETTES.day;
+    };
+
+    const weatherSceneLabel = name => {
+      const meta = API.WEATHER_SCENES[name];
+      return meta ? meta.label : '';
+    };
+
+    const setScene = (name, resetCycle = true, effectsOverride) => {
+      const isTime = Boolean(API.TIME_SCENES[name]);
+      const weatherMeta = API.WEATHER_SCENES[name];
+      const isWeather = Boolean(weatherMeta && weatherMeta.scene);
+      if (!isTime && !isWeather) return;
+      const sceneName = isWeather ? weatherMeta.scene : name;
+      current = sceneName;
+      root.dataset.scene = sceneName;
+      const isNight = isTime ? name === 'night' : Boolean(weatherState && weatherState.isNight);
+      root.dataset.night = String(isNight);
+      let effects;
+      if (effectsOverride !== undefined && effectsOverride !== null) {
+        effects = parseEffects(effectsOverride);
+      } else if (isTime) {
+        const weatherEffects = weatherState && weatherState.weather ? weatherState.weather.effects : null;
+        effects = Array.isArray(weatherEffects) ? weatherEffects : (isNight ? ['moon', 'stars'] : ['sun']);
+      } else {
+        const weatherEffects = weatherState && weatherState.weather ? weatherState.weather.effects : null;
+        effects = Array.isArray(weatherEffects) ? weatherEffects : (weatherMeta.effects || []);
+      }
+      effects = normalizeEffectsForTime(effects, isNight);
+      root.dataset.effects = effects.join(' ');
+      const period = API.TIME_SCENES[weatherState ? weatherState.timeScene : 'day'].period;
+      const meta = isTime
+        ? API.TIME_SCENES[name]
+        : { label: `${weatherSceneLabel(name)} · ${period}`, color: weatherState && weatherState.color ? weatherState.color : (weatherMeta.color || '#f4efe4') };
+      themeColor.setAttribute('content', meta.color);
+      caption.textContent = meta.label;
+      sceneButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setScene === sceneName)));
+      if (resetCycle) cycleStart = performance.now();
+    };
+
+    const setPaused = value => {
+      paused = value; toggle.setAttribute('aria-label', paused ? '开启十秒场景巡演' : '关闭十秒场景巡演');
+      toggle.title = paused ? '开启十秒场景巡演' : '关闭十秒场景巡演'; toggle.dataset.paused = String(paused);
+      if (!paused) cycleStart = performance.now();
+    };
+
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+
+    const renderWeatherModal = state => {
+      const weather = state.weather;
+      const signature = [
+        state.address, state.addressStatus, state.locationStatus, state.weatherStatus,
+        weather ? weather.currentTime : '', weather ? weather.temperature : '',
+        weather ? weather.kind : '', weather ? weather.condition : '',
+        weather && Array.isArray(weather.effects) ? weather.effects.join(',') : '',
+        weather && Array.isArray(weather.phenomenaLabels) ? weather.phenomenaLabels.join(',') : '',
+        weather && weather.airQuality ? JSON.stringify(weather.airQuality) : '',
+        weather && Array.isArray(weather.hourly) ? weather.hourly.length : 0,
+        weather && Array.isArray(weather.daily) ? weather.daily.length : 0
+      ].join('|');
+      if (signature === weatherModalSignature) return;
+      weatherModalSignature = signature;
+      weatherModalAddress.textContent = state.address || (state.addressStatus === 'loading' ? '正在解析当前位置…' : '当前位置');
+      if (!weather || state.weatherStatus !== 'ready') {
+        const message = state.locationStatus === 'locating' ? '正在更新定位…'
+          : state.locationStatus === 'denied' ? '定位未授权，请在浏览器地址栏允许定位后刷新。'
+          : state.weatherStatus === 'loading' ? '正在查询天气…'
+          : '暂时无法获取天气详情，请点击刷新重试。';
+        weatherCurrent.innerHTML = `<div class="weather-empty">${escapeHtml(message)}</div>`;
+        weatherHourly.innerHTML = '<div class="weather-empty" style="grid-column:1/-1">暂无逐小时数据</div>';
+        weatherDaily.innerHTML = '<div class="weather-empty" style="grid-column:1/-1">暂无未来几天数据</div>';
+        weatherHourlyMeta.textContent = '逐小时预报';
+        weatherUpdatedAt.textContent = '等待更新';
+        return;
+      }
+      const currentMeta = [
+        weather.feelsLike !== null && weather.feelsLike !== undefined ? `体感 ${weather.feelsLike}°` : '',
+        weather.humidity !== null && weather.humidity !== undefined ? `湿度 ${weather.humidity}%` : '',
+        weather.windSpeed !== null && weather.windSpeed !== undefined ? `风速 ${weather.windSpeed} m/s` : '',
+        weather.windGust !== null && weather.windGust !== undefined ? `阵风 ${weather.windGust} m/s` : '',
+        weather.cloudCover !== null && weather.cloudCover !== undefined ? `云量 ${weather.cloudCover}%` : '',
+        weather.visibility !== null && weather.visibility !== undefined ? `能见度 ${weather.visibility >= 1000 ? `${(weather.visibility / 1000).toFixed(1)} km` : `${weather.visibility} m`}` : ''
+      ].filter(Boolean).join(' · ');
+      const phenomenonText = Array.isArray(weather.phenomenaLabels) && weather.phenomenaLabels.length
+        ? `现象：${weather.phenomenaLabels.join(' · ')}`
+        : '';
+      const air = weather.airQuality;
+      const airMeta = air ? [
+        air.pm25 !== null && air.pm25 !== undefined ? `PM2.5 ${air.pm25} μg/m³` : '',
+        air.pm10 !== null && air.pm10 !== undefined ? `PM10 ${air.pm10} μg/m³` : '',
+        air.dust !== null && air.dust !== undefined ? `沙尘 ${air.dust} μg/m³` : ''
+      ].filter(Boolean).join(' · ') : '';
+      weatherCurrent.innerHTML = `<div class="weather-current"><div class="weather-current-icon">${escapeHtml(weather.icon)}</div><div class="weather-current-main"><strong>${escapeHtml(weather.label)} ${weather.temperature ?? '--'}°</strong><span>${escapeHtml(state.address || '当前位置')}</span></div><div class="weather-current-meta"><span>${escapeHtml(currentMeta || '本地实时天气')}</span>${weather.precipitation !== null && weather.precipitation !== undefined ? `<span>降水 ${weather.precipitation} mm</span>` : ''}${phenomenonText ? `<span>${escapeHtml(phenomenonText)}</span>` : ''}${airMeta ? `<span>${escapeHtml(airMeta)}</span>` : ''}</div></div>`;
+      const hourly = Array.isArray(weather.hourly) ? weather.hourly : [];
+      weatherHourly.innerHTML = hourly.length
+        ? hourly.map((item, index) => {
+          const timeLabel = index === 0 ? '现在' : escapeHtml(item.time);
+          const sub = item.precipitation !== null && item.precipitation !== undefined
+            ? `降水 ${item.precipitation}%`
+            : item.windSpeed !== null && item.windSpeed !== undefined ? `风 ${item.windSpeed}m/s` : '';
+          return `<div class="weather-hour" title="${escapeHtml(`${item.date} ${item.time} ${item.label}`)}"><strong>${timeLabel}</strong><span class="w-icon">${escapeHtml(item.icon)}</span><span class="w-temp">${item.temperature ?? '--'}°</span><span class="w-sub">${escapeHtml(sub)}</span></div>`;
+        }).join('')
+        : '<div class="weather-empty" style="grid-column:1/-1">暂无逐小时数据，请点击刷新</div>';
+      weatherHourlyMeta.textContent = hourly.length ? `${hourly.length} 小时 · 更新于 ${weather.currentTime ? weather.currentTime.slice(11, 16) : '当前'}` : '逐小时预报';
+      const daily = Array.isArray(weather.daily) ? weather.daily : [];
+      weatherDaily.innerHTML = daily.length
+        ? daily.map(item => `<article class="weather-day"><div class="weather-day-top"><strong>${escapeHtml(item.dayLabel)}</strong><span>${escapeHtml(item.dateLabel)}</span></div><div class="weather-day-mid"><span class="w-icon">${escapeHtml(item.icon)}</span><div><b>${item.temperatureMax ?? '--'}°</b><span> / ${item.temperatureMin ?? '--'}°</span></div><span>${escapeHtml(item.label)}</span></div><div class="weather-day-foot"><span>降水 ${item.precipitation ?? '--'}%</span><span>风速 ${item.windSpeed ?? '--'} m/s</span></div></article>`).join('')
+        : '<div class="weather-empty" style="grid-column:1/-1">暂无未来几天数据，请点击刷新</div>';
+      weatherUpdatedAt.textContent = weather.currentTime ? `天气数据时间 ${weather.currentTime.replace('T', ' ')}` : '刚刚更新';
+    };
+
+    const renderWeatherTip = (state, force = false) => {
+      const weather = state && state.weather;
+      const tips = weather && state.weatherStatus === 'ready' && Array.isArray(weather.tips)
+        ? weather.tips.filter(item => item && item.text)
+        : [];
+      if (!tips.length) {
+        weatherTip.hidden = true;
+        weatherTipSignature = '';
+        return;
+      }
+      const primary = tips[0];
+      const secondary = primary.secondary
+        || tips.find(item => item.key && item.key !== primary.key)
+        || null;
+      const signature = [
+        weather.kind || '', weather.currentTime || '', primary.key || '', primary.title || '', primary.text || '',
+        secondary ? secondary.key || '' : '', secondary ? secondary.text || '' : ''
+      ].join('|');
+      weatherTipSignature = signature;
+      if (!force && weatherTipDismissed === signature) {
+        weatherTip.hidden = true;
+        return;
+      }
+      weatherTipIcon.textContent = primary.icon || weather.icon || '🐱';
+      weatherTipTitle.textContent = primary.title || '天气提醒';
+      weatherTipText.textContent = primary.text;
+      if (secondary && secondary.text) {
+        weatherTipSecondaryIcon.textContent = secondary.icon || '🧣';
+        weatherTipSecondaryTitle.textContent = secondary.title || '温馨提醒';
+        weatherTipSecondaryText.textContent = secondary.text;
+        weatherTipSecondary.hidden = false;
+      } else {
+        weatherTipSecondary.hidden = true;
+      }
+      weatherTip.dataset.kind = primary.key || weather.kind || '';
+      weatherTip.hidden = false;
+    };
+
+    const updateWeatherUI = state => {
+      weatherState = state;
+      clockTime.textContent = state.clock;
+      clockDate.textContent = state.date;
+      weatherPill.dataset.status = state.locationStatus;
+      renderWeatherTip(state);
+      if (state.weatherStatus === 'ready' && state.weather) {
+        const addressSuffix = state.addressShort ? ` · ${state.addressShort}` : '';
+        weatherText.textContent = `${state.weather.icon} ${state.weather.label} ${state.weather.temperature}°${addressSuffix}`;
+        weatherPill.title = `${state.address || '当前位置'} · ${state.weather.label} · 风速 ${state.weather.windSpeed} m/s · 点击刷新定位与天气`;
+        weatherPill.setAttribute('aria-label', `${state.address || '当前位置'}，当前天气${state.weather.label}，${state.weather.temperature}摄氏度，点击刷新`);
+      } else if (state.locationStatus === 'denied') {
+        weatherText.textContent = '定位未授权';
+        weatherPill.title = '定位权限被拒绝，当前按时间显示日间、午间或夜晚主题';
+      } else if (state.locationStatus === 'unsupported') {
+        weatherText.textContent = '按时间显示';
+        weatherPill.title = '当前浏览器不支持定位，按时间显示日间、午间或夜晚主题';
+      } else if (state.locationStatus === 'locating') {
+        weatherText.textContent = '定位中…';
+        weatherPill.title = '正在获取位置并查询天气';
+      } else if (state.locationStatus === 'timeout') {
+        weatherText.textContent = '定位超时';
+        weatherPill.title = '定位超时，点击重试；当前按时间显示主题';
+      } else if (state.locationStatus === 'unavailable') {
+        weatherText.textContent = '天气不可用';
+        weatherPill.title = '暂无法获取本地天气，点击重试；当前按时间显示主题';
+      } else if (state.weatherStatus === 'loading') {
+        weatherText.textContent = '查询天气…';
+      } else if (state.weatherStatus === 'unavailable') {
+        weatherText.textContent = state.addressShort ? `天气不可用 · ${state.addressShort}` : '天气不可用';
+        weatherPill.title = state.address ? `${state.address} · 暂无法获取本地天气，点击重试；当前按时间显示主题` : '暂无法获取本地天气，点击重试；当前按时间显示主题';
+      } else {
+        weatherText.textContent = '本地天气';
+        weatherPill.title = '自动获取定位并显示本地天气与地址';
+      }
+      if (!manualOverride) {
+        const resolved = API.resolveScene(state.timeScene, state.weather ? state.weather.kind : null, Boolean(state.weather), state.weather);
+        setScene(resolved.scene, false, resolved.effects);
+      }
+      if (!weatherModal.hidden) renderWeatherModal(state);
+    };
+
+    const weatherEngine = API.createEngine({
+      onChange: state => updateWeatherUI(state)
+    });
+
+    const openWeatherModal = () => {
+      weatherModal.hidden = false;
+      weatherModalSignature = '';
+      renderWeatherModal(weatherEngine.getState());
+      requestAnimationFrame(() => weatherClose.focus());
+    };
+
+    const closeWeatherModal = () => {
+      if (weatherModal.hidden) return;
+      weatherModal.hidden = true;
+      weatherModalSignature = '';
+      weatherPill.focus({ preventScroll: true });
+    };
+
+    const updateScroll = () => {
+      scrollRaf = 0; const y = scrollY; nav.classList.toggle('scrolled', y > 12);
+      const range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / range))})`;
+    };
+
+    const resize = () => {
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(innerWidth * ratio); canvas.height = Math.floor(innerHeight * ratio);
+      canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      pointerCanvas.width = Math.floor(innerWidth * ratio); pointerCanvas.height = Math.floor(innerHeight * ratio);
+      pointerCanvas.style.width = innerWidth + 'px'; pointerCanvas.style.height = innerHeight + 'px';
+      pointerContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.max(30, Math.min(92, Math.floor(innerWidth / 18)));
+      particles = Array.from({ length: count }, (_, index) => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight, radius: Math.random() * 1.7 + .35,
+        speed: Math.random() * .16 + .035, drift: Math.random() * .22 - .11, phase: Math.random() * Math.PI * 2,
+        alpha: Math.random() * .55 + .16, warm: index % 5 === 0,
+        kind: index % 3 === 0 ? 'snow' : index % 3 === 1 ? 'rain' : 'wind', size: Math.random() * 2.6 + 1
+      }));
+      const motes = Array.from({ length: Math.max(26, Math.min(54, Math.floor(innerWidth / 34))) }, () => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight, born: performance.now() - Math.random() * 2400,
+        life: 2400 + Math.random() * 2200, size: .8 + Math.random() * 2.1, drift: Math.random() * 18 - 9,
+        rise: 8 + Math.random() * 22, phase: Math.random() * Math.PI * 2, warm: Math.random() > .68
+      }));
+      ambientMotes = motes;
+    };
+
+    const paintPointerAtmosphere = now => {
+      pointerContext.clearRect(0, 0, innerWidth, innerHeight);
+      if (reduceMotion.matches) return;
+      const palette = currentPointerPalette();
+      const night = root.dataset.night === 'true';
+
+      ambientMotes.forEach((mote, index) => {
+        const age = now - mote.born;
+        if (age > mote.life) {
+          mote.born = now - Math.random() * 180;
+          mote.x = Math.random() * innerWidth; mote.y = Math.random() * innerHeight;
+          mote.life = 2400 + Math.random() * 2200; mote.drift = Math.random() * 18 - 9;
+          mote.rise = 8 + Math.random() * 22; mote.phase = Math.random() * Math.PI * 2;
+          mote.size = .8 + Math.random() * 2.1; mote.warm = Math.random() > .68;
+        }
+        const progress = Math.max(0, Math.min(1, age / mote.life));
+        const alpha = Math.sin(progress * Math.PI) * (night ? .5 : .34);
+        const x = mote.x + mote.drift * progress + Math.sin(now * .0009 + mote.phase) * 10;
+        const y = mote.y - mote.rise * progress + Math.cos(now * .0011 + mote.phase) * 5;
+        const radius = mote.size * (.65 + progress * .55);
+        pointerContext.beginPath();
+        pointerContext.arc(x, y, radius, 0, Math.PI * 2);
+        pointerContext.fillStyle = mote.warm ? `${palette.soft}${alpha})` : `${palette.glow}${alpha})`;
+        pointerContext.shadowColor = mote.warm ? palette.b : palette.a;
+        pointerContext.shadowBlur = night ? 10 : 5;
+        pointerContext.fill();
+      });
+
+      for (let index = pointerTrail.length - 1; index >= 0; index--) {
+        const sample = pointerTrail[index], age = now - sample.born;
+        if (age > 430) { pointerTrail.splice(index, 1); continue; }
+        const progress = age / 430, alpha = Math.pow(1 - progress, 1.7) * .66;
+        const previous = pointerTrail[index - 1];
+        if (previous && previous.born >= sample.born) {
+          pointerContext.beginPath();
+          pointerContext.moveTo(previous.x, previous.y);
+          pointerContext.lineTo(sample.x, sample.y);
+          pointerContext.lineCap = 'round';
+          pointerContext.lineWidth = Math.max(.5, 7.5 * (1 - progress));
+          pointerContext.strokeStyle = `${index % 3 === 0 ? palette.soft : palette.glow}${alpha})`;
+          pointerContext.shadowColor = index % 3 === 0 ? palette.b : palette.a;
+          pointerContext.shadowBlur = night ? 15 : 8;
+          pointerContext.stroke();
+        }
+        pointerContext.beginPath();
+        pointerContext.arc(sample.x, sample.y, Math.max(.35, 2.6 * (1 - progress)), 0, Math.PI * 2);
+        pointerContext.fillStyle = `${index % 4 === 0 ? palette.soft : palette.glow}${alpha})`;
+        pointerContext.fill();
+      }
+
+      for (let index = pointerBurst.length - 1; index >= 0; index--) {
+        const bit = pointerBurst[index], age = now - bit.born;
+        if (age > bit.life) { pointerBurst.splice(index, 1); continue; }
+        const progress = age / bit.life, alpha = (1 - progress) * bit.alpha;
+        const x = bit.x + bit.vx * progress * bit.life / 16 + Math.sin(progress * 5 + bit.phase) * 6;
+        const y = bit.y + bit.vy * progress * bit.life / 16 + progress * progress * 18;
+        pointerContext.beginPath();
+        pointerContext.arc(x, y, Math.max(.3, bit.size * (1 - progress * .75)), 0, Math.PI * 2);
+        pointerContext.fillStyle = `${bit.warm ? palette.soft : palette.glow}${alpha})`;
+        pointerContext.fill();
+      }
+      pointerContext.shadowBlur = 0;
+    };
+
+    const pseudoRandom = seed => {
+      const value = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+      return value - Math.floor(value);
+    };
+
+    const drawCloudBank = (now, options = {}) => {
+      const dark = Boolean(options.dark);
+      const alpha = options.alpha || .2;
+      const scale = options.scale || 1;
+      const rgb = dark ? '45,64,79' : '148,166,175';
+      context.save();
+      const drawPuff = (x, y, rx, ry, opacity) => {
+        context.save();
+        context.translate(x, y);
+        context.scale(1, ry / rx);
+        const puff = context.createRadialGradient(0, 0, rx * .08, 0, 0, rx);
+        puff.addColorStop(0, `rgba(${rgb},${opacity})`);
+        puff.addColorStop(.48, `rgba(${rgb},${opacity * .68})`);
+        puff.addColorStop(.78, `rgba(${rgb},${opacity * .24})`);
+        puff.addColorStop(1, `rgba(${rgb},0)`);
+        context.fillStyle = puff;
+        context.beginPath();
+        context.arc(0, 0, rx, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      };
+      for (let index = 0; index < 7; index++) {
+        const speed = .006 + (index % 3) * .0024;
+        const radius = (112 + (index % 4) * 32) * scale;
+        const x = ((now * speed + index * 238) % (innerWidth + radius * 4)) - radius * 2;
+        const y = innerHeight * .055 + (index % 3) * innerHeight * .052 + Math.sin(now * .00018 + index * 1.7) * 10;
+        drawPuff(x, y, radius * 1.7, radius * .58, alpha * .8);
+        drawPuff(x + radius * .68, y + radius * .14, radius * 1.08, radius * .46, alpha * .72);
+        drawPuff(x - radius * .74, y + radius * .18, radius * .94, radius * .42, alpha * .68);
+        drawPuff(x + radius * .14, y - radius * .16, radius * .9, radius * .5, alpha * .58);
+      }
+      context.restore();
+    };
+
+    const drawSun = (now, intensity = 1) => {
+      const x = innerWidth * .81;
+      const y = innerHeight * .075;
+      const radius = Math.min(78, Math.max(52, innerWidth * .047));
+      const breathe = 1 + Math.sin(now * .0008) * .035;
+      context.save();
+      context.globalCompositeOperation = 'lighter';
+      const glow = context.createRadialGradient(x, y, 0, x, y, radius * 5.4 * intensity);
+      glow.addColorStop(0, `rgba(255,232,170,${Math.min(.86, .62 * intensity)})`);
+      glow.addColorStop(.18, `rgba(255,205,113,${Math.min(.62, .36 * intensity)})`);
+      glow.addColorStop(.5, `rgba(255,178,83,${Math.min(.3, .13 * intensity)})`);
+      glow.addColorStop(1, 'rgba(255,178,83,0)');
+      context.fillStyle = glow;
+      context.fillRect(x - radius * 5.4, y - radius * 5.4, radius * 10.8, radius * 10.8);
+      context.translate(x, y);
+      context.rotate(now * .000035);
+      for (let index = 0; index < 14; index++) {
+        const angle = (index / 14) * Math.PI * 2;
+        const pulse = .62 + Math.sin(now * .0012 + index * 1.9) * .18;
+        const start = radius * (1.45 + (index % 3) * .14);
+        const end = start + radius * (.7 + (index % 4) * .16) * pulse;
+        const ray = context.createLinearGradient(Math.cos(angle) * start, Math.sin(angle) * start, Math.cos(angle) * end, Math.sin(angle) * end);
+        ray.addColorStop(0, `rgba(255,226,155,${.26 * intensity})`);
+        ray.addColorStop(1, 'rgba(255,226,155,0)');
+        context.strokeStyle = ray;
+        context.lineWidth = Math.max(2, radius * .06);
+        context.lineCap = 'round';
+        context.beginPath();
+        context.moveTo(Math.cos(angle) * start, Math.sin(angle) * start);
+        context.lineTo(Math.cos(angle) * end, Math.sin(angle) * end);
+        context.stroke();
+      }
+      const disc = context.createRadialGradient(-radius * .22, -radius * .28, 2, 0, 0, radius * breathe);
+      disc.addColorStop(0, 'rgba(255,252,224,.98)');
+      disc.addColorStop(.56, 'rgba(255,221,143,.96)');
+      disc.addColorStop(1, 'rgba(247,178,88,.72)');
+      context.fillStyle = disc;
+      context.shadowColor = 'rgba(255,196,101,.82)';
+      context.shadowBlur = 34;
+      context.beginPath(); context.arc(0, 0, radius * breathe, 0, Math.PI * 2); context.fill();
+      context.restore();
+    };
+
+    const drawMoon = now => {
+      const x = innerWidth * .84;
+      const y = innerHeight * .15;
+      const glow = .09 + Math.sin(now * .0005) * .018;
+      context.save();
+      context.globalCompositeOperation = 'lighter';
+      const halo = context.createRadialGradient(x, y, 0, x, y, 250);
+      halo.addColorStop(0, `rgba(214,238,244,${glow + .1})`);
+      halo.addColorStop(.35, `rgba(177,216,228,${glow * .56})`);
+      halo.addColorStop(1, 'rgba(155,200,215,0)');
+      context.fillStyle = halo;
+      context.fillRect(x - 250, y - 250, 500, 500);
+      context.fillStyle = 'rgba(225,241,242,.72)';
+      context.shadowColor = 'rgba(191,227,235,.7)';
+      context.shadowBlur = 22;
+      context.beginPath(); context.arc(x, y, 31, 0, Math.PI * 2); context.fill();
+      context.shadowBlur = 0;
+      context.fillStyle = 'rgba(176,211,221,.24)';
+      context.beginPath(); context.arc(x - 10, y - 7, 6, 0, Math.PI * 2); context.fill();
+      context.beginPath(); context.arc(x + 12, y + 10, 4, 0, Math.PI * 2); context.fill();
+      context.restore();
+    };
+
+    const strikePulse = (phase, start, end) => {
+      if (phase < start || phase > end) return 0;
+      const progress = (phase - start) / (end - start);
+      return Math.sin(progress * Math.PI) * (1 - progress * .34);
+    };
+
+    const drawLightning = (now, strong) => {
+      const cycle = strong ? 4300 : 6100;
+      const phase = (now % cycle) / cycle;
+      const alpha = reduceMotion.matches
+        ? .34
+        : Math.max(strikePulse(phase, .04, .095), strikePulse(phase, .14, .175) * .72);
+      if (alpha <= .01) return;
+      const strike = Math.floor(now / cycle);
+      const x = innerWidth * (.64 + pseudoRandom(strike) * .19);
+      const top = innerHeight * .08;
+      const height = innerHeight * (.3 + pseudoRandom(strike + 2) * .12);
+      const points = [{ x, y: top }];
+      let cursorX = x;
+      for (let index = 1; index <= 8; index++) {
+        cursorX += (pseudoRandom(strike * 17 + index) - .5) * 34;
+        points.push({ x: cursorX, y: top + (height * index) / 8 });
+      }
+      context.save();
+      context.globalCompositeOperation = 'lighter';
+      const flash = context.createRadialGradient(x, top + height * .35, 0, x, top + height * .35, innerWidth * .32);
+      flash.addColorStop(0, `rgba(202,229,255,${alpha * .28})`);
+      flash.addColorStop(.42, `rgba(143,190,232,${alpha * .1})`);
+      flash.addColorStop(1, 'rgba(143,190,232,0)');
+      context.fillStyle = flash;
+      context.fillRect(x - innerWidth * .36, 0, innerWidth * .72, innerHeight * .72);
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      context.shadowColor = `rgba(165,214,255,${alpha})`;
+      context.shadowBlur = 26;
+      context.strokeStyle = `rgba(190,224,255,${alpha * .72})`;
+      context.lineWidth = strong ? 4.8 : 3.8;
+      context.beginPath();
+      points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
+      context.stroke();
+      context.shadowBlur = 13;
+      context.strokeStyle = `rgba(250,253,255,${alpha})`;
+      context.lineWidth = 1.65;
+      context.stroke();
+      const fork = points[4];
+      context.lineWidth = 1.25;
+      context.beginPath();
+      context.moveTo(fork.x, fork.y);
+      context.lineTo(fork.x + 42, fork.y + 24);
+      context.lineTo(fork.x + 27, fork.y + 43);
+      context.lineTo(fork.x + 63, fork.y + 66);
+      context.stroke();
+      context.restore();
+    };
+
+    const drawFog = now => {
+      const dark = root.dataset.night === 'true';
+      context.save();
+      for (let index = 0; index < 8; index++) {
+        const width = innerWidth * (1.05 + (index % 3) * .25);
+        const x = ((now * (.008 + (index % 4) * .0024) + index * 270) % (innerWidth + width * 1.4)) - width * .7;
+        const y = innerHeight * (.36 + index * .078) + Math.sin(now * .00026 + index * 1.3) * 16;
+        const alpha = (dark ? .11 : .16) + (index % 3) * .035;
+        const mist = context.createRadialGradient(x, y, 0, x, y, width * .48);
+        mist.addColorStop(0, dark ? `rgba(177,201,206,${alpha})` : `rgba(255,255,255,${alpha + .12})`);
+        mist.addColorStop(.58, dark ? `rgba(145,174,184,${alpha * .56})` : `rgba(232,239,239,${alpha * .64})`);
+        mist.addColorStop(1, 'rgba(232,239,239,0)');
+        context.fillStyle = mist;
+        context.beginPath(); context.ellipse(x, y, width * .6, 66 + (index % 3) * 18, -.025, 0, Math.PI * 2); context.fill();
+      }
+      context.restore();
+    };
+
+    const drawHeat = now => {
+      const dark = root.dataset.night === 'true';
+      context.save();
+      const warm = context.createLinearGradient(0, innerHeight * .42, 0, innerHeight);
+      warm.addColorStop(0, 'rgba(255,186,87,0)');
+      warm.addColorStop(.62, `rgba(255,177,77,${dark ? .08 : .14})`);
+      warm.addColorStop(1, `rgba(244,132,58,${dark ? .1 : .19})`);
+      context.fillStyle = warm;
+      context.fillRect(0, innerHeight * .4, innerWidth, innerHeight * .6);
+      for (let index = 0; index < 9; index++) {
+        const y = innerHeight * (.55 + index * .045);
+        context.beginPath();
+        for (let x = -20; x <= innerWidth + 20; x += 28) {
+          const wave = Math.sin(x * .017 + now * .0015 + index * 1.3) * (4 + (index % 3) * 2);
+          if (x === -20) context.moveTo(x, y + wave); else context.lineTo(x, y + wave);
+        }
+        context.strokeStyle = dark ? 'rgba(255,211,143,.075)' : 'rgba(255,249,220,.17)';
+        context.lineWidth = 1.4;
+        context.stroke();
+      }
+      context.restore();
+    };
+
+    const drawFogLayers = (now, options = {}) => {
+      const dark = root.dataset.night === 'true';
+      const count = options.mist ? 5 : 8;
+      const strength = options.mist ? .7 : 1;
+      context.save();
+      for (let index = 0; index < count; index++) {
+        const width = innerWidth * (1.05 + (index % 3) * .25);
+        const x = ((now * (.008 + (index % 4) * .0024) + index * 270) % (innerWidth + width * 1.4)) - width * .7;
+        const y = innerHeight * (.36 + index * .078) + Math.sin(now * .00026 + index * 1.3) * 16;
+        const alpha = ((dark ? .11 : .16) + (index % 3) * .035) * strength;
+        const mist = context.createRadialGradient(x, y, 0, x, y, width * .48);
+        mist.addColorStop(0, dark ? `rgba(177,201,206,${alpha})` : `rgba(255,255,255,${alpha + .12})`);
+        mist.addColorStop(.58, dark ? `rgba(145,174,184,${alpha * .56})` : `rgba(232,239,239,${alpha * .64})`);
+        mist.addColorStop(1, 'rgba(232,239,239,0)');
+        context.fillStyle = mist;
+        context.beginPath(); context.ellipse(x, y, width * .6, 66 + (index % 3) * 18, -.025, 0, Math.PI * 2); context.fill();
+      }
+      context.restore();
+    };
+
+    const drawHaze = (now, dusty = false) => {
+      const dark = root.dataset.night === 'true';
+      context.save();
+      const wash = context.createLinearGradient(0, 0, 0, innerHeight);
+      wash.addColorStop(0, dusty ? 'rgba(188,139,74,.17)' : 'rgba(151,143,126,.16)');
+      wash.addColorStop(.55, dusty ? 'rgba(222,185,125,.12)' : 'rgba(201,194,178,.1)');
+      wash.addColorStop(1, dusty ? 'rgba(150,101,50,.08)' : 'rgba(120,117,109,.07)');
+      context.fillStyle = wash;
+      context.fillRect(0, 0, innerWidth, innerHeight);
+      for (let index = 0; index < (dusty ? 28 : 16); index++) {
+        const x = ((now * (.035 + index * .002) + index * 173) % (innerWidth + 180)) - 90;
+        const y = innerHeight * (.16 + ((index * .137) % .78)) + Math.sin(now * .0007 + index) * 18;
+        const radius = dusty ? 3 + (index % 5) * 1.7 : 18 + (index % 4) * 14;
+        const alpha = dusty ? .09 + (index % 4) * .035 : .045 + (index % 3) * .018;
+        context.beginPath();
+        context.arc(x, y, radius, 0, Math.PI * 2);
+        context.fillStyle = dusty
+          ? (dark ? `rgba(226,181,112,${alpha})` : `rgba(139,94,44,${alpha})`)
+          : `rgba(225,219,204,${alpha})`;
+        context.fill();
+      }
+      context.restore();
+    };
+
+    const drawWind = (now, gale) => {
+      const night = root.dataset.night === 'true';
+      const count = gale ? 15 : 9;
+      context.save();
+      context.lineWidth = gale ? 1.35 : 1.1;
+      for (let index = 0; index < count; index++) {
+        const y = (index / count) * innerHeight + Math.sin(visualNowSafe(now) * .0006 + index) * 18;
+        const speed = (gale ? .28 : .16) + index * .012;
+        const x = ((now * speed + index * 190) % (innerWidth + 320)) - 160;
+        const alpha = (gale ? .14 : .09) + (index % 3) * .035;
+        context.strokeStyle = night ? `rgba(171,220,224,${alpha})` : `rgba(70,113,101,${alpha})`;
+        context.beginPath();
+        context.moveTo(x, y);
+        context.bezierCurveTo(x + 55, y - 9, x + 105, y + 8, x + 165, y - 2);
+        context.stroke();
+      }
+      context.restore();
+    };
+
+    const visualNowSafe = value => value;
+
+    const paint = now => {
+      context.clearRect(0, 0, innerWidth, innerHeight);
+      const visualNow = reduceMotion.matches ? 0 : now;
+      pointer.x += (pointer.tx - pointer.x) * .035; pointer.y += (pointer.ty - pointer.y) * .035;
+      const night = root.dataset.night === 'true';
+      const effects = new Set(parseEffects(root.dataset.effects));
+      const has = effect => effects.has(effect);
+      const ambientScene = !has('rain') && !has('snow') && !has('sleet') && !has('hail') && !has('fog') && !has('mist') && !has('dust');
+
+      if (has('moon') || night) drawMoon(visualNow);
+      if (has('sun') && !night) drawSun(visualNow, has('heat') ? 1.34 : has('cloud-light') ? .76 : .62);
+      if (has('cloud-heavy')) {
+        drawCloudBank(visualNow, {
+          dark: night || has('lightning') || has('rain') || has('snow'),
+          alpha: has('lightning') ? .4 : has('rain') || has('snow') ? .31 : .23,
+          scale: has('lightning') ? 1.18 : 1.05
+        });
+      } else if (has('cloud-light')) {
+        drawCloudBank(visualNow, { dark: night, alpha: night ? .16 : .12, scale: .76 });
+      }
+      if (has('heat')) drawHeat(visualNow);
+      if (has('fog')) drawFogLayers(visualNow, { mist: false });
+      if (has('mist')) drawFogLayers(visualNow, { mist: true });
+      if (has('haze') || has('dust')) drawHaze(visualNow, has('dust'));
+      if (has('lightning')) drawLightning(visualNow, has('gale') || has('hail'));
+      if ((has('wind') || has('gale')) && !reduceMotion.matches) drawWind(visualNow, has('gale'));
+
+      const rainAmount = has('rain') ? (has('drizzle') ? 48 : has('showers') ? 72 : 88) : 0;
+      const snowAmount = has('snow') ? (has('sleet') ? 38 : 76) : 0;
+      const hailAmount = has('hail') ? 32 : 0;
+      const weatherCount = Math.min(particles.length, Math.max(rainAmount, snowAmount, hailAmount));
+      for (let index = 0; index < weatherCount; index++) {
+        const particle = particles[index];
+        if (!reduceMotion.matches) {
+          if (has('rain')) {
+            particle.y += 7.5 + particle.speed * 12; particle.x -= 2.1 + particle.speed * 3;
+          } else if (has('snow')) {
+            particle.y += .85 + particle.speed * 1.8; particle.x += Math.sin(visualNow * .001 + particle.phase) * .5 - .35;
+          } else if (has('hail')) {
+            particle.y += 8.5 + particle.speed * 10; particle.x -= 1.2;
+          }
+          if (particle.y > innerHeight + 16) { particle.y = -16; particle.x = Math.random() * innerWidth; }
+          if (particle.x < -24) particle.x = innerWidth + 24;
+          if (particle.x > innerWidth + 24) particle.x = -24;
+        }
+        if (has('rain') && index < rainAmount && index % 4 !== 0) {
+          context.beginPath();
+          context.strokeStyle = night ? 'rgba(184,224,236,.4)' : 'rgba(65,116,145,.3)';
+          context.lineWidth = has('gale') ? 1.35 : 1.1;
+          context.moveTo(particle.x, particle.y);
+          context.lineTo(particle.x - (has('wind') ? 5 : 2.2), particle.y + 13 + particle.size);
+          context.stroke();
+        } else if (has('snow') && index < snowAmount) {
+          context.beginPath();
+          context.fillStyle = night ? 'rgba(229,245,248,.72)' : 'rgba(255,255,255,.9)';
+          context.arc(particle.x, particle.y, 1.3 + particle.size * .45, 0, Math.PI * 2);
+          context.fill();
+        } else if (has('hail') && index < hailAmount) {
+          context.beginPath();
+          context.fillStyle = night ? 'rgba(211,238,249,.8)' : 'rgba(191,223,237,.92)';
+          context.arc(particle.x, particle.y, 1.8 + particle.size * .32, 0, Math.PI * 2);
+          context.fill();
+        }
+      }
+
+      if (ambientScene) {
+        for (const particle of particles) {
+          if (!reduceMotion.matches) {
+            if (has('heat')) {
+              particle.y -= .38 + particle.speed * .9;
+              particle.x += particle.drift * .72 + Math.sin(visualNow * .0008 + particle.phase) * .2;
+              if (particle.y < -14) { particle.y = innerHeight + 14; particle.x = Math.random() * innerWidth; }
+            } else {
+              particle.y -= particle.speed; particle.x += particle.drift + Math.sin((visualNow * .00025) + particle.phase) * .08;
+              if (particle.y < -12) { particle.y = innerHeight + 12; particle.x = Math.random() * innerWidth; }
+            }
+            if (particle.x < -12) particle.x = innerWidth + 12;
+            if (particle.x > innerWidth + 12) particle.x = -12;
+          }
+          const dx = pointer.x - innerWidth * .5, dy = pointer.y - innerHeight * .5, depth = particle.radius / 2;
+          const px = particle.x + dx * .012 * depth, py = particle.y + dy * .012 * depth;
+          if (has('heat')) {
+            const shimmer = .22 + .18 * Math.sin(visualNow * .0013 + particle.phase);
+            const radius = particle.radius * .7;
+            context.beginPath(); context.arc(px, py, radius, 0, Math.PI * 2);
+            context.fillStyle = particle.warm ? `rgba(255,190,96,${shimmer})` : `rgba(255,229,168,${shimmer})`;
+            context.shadowColor = 'rgba(255,172,72,.72)'; context.shadowBlur = 10;
+            context.fill();
+          } else {
+            const twinkle = night ? particle.alpha * (.7 + .3 * Math.sin(visualNow * .0017 + particle.phase)) : particle.alpha * .38;
+            const radius = night ? particle.radius : particle.radius * .68;
+            context.beginPath(); context.arc(px, py, radius, 0, Math.PI * 2);
+            if (night) {
+              context.fillStyle = particle.warm ? `rgba(247,200,145,${twinkle})` : `rgba(188,232,241,${twinkle})`;
+              context.shadowColor = particle.warm ? 'rgba(238,157,98,.7)' : 'rgba(155,200,215,.75)'; context.shadowBlur = 8;
+            } else {
+              context.fillStyle = particle.warm ? `rgba(238,157,98,${twinkle})` : `rgba(123,216,196,${twinkle})`; context.shadowBlur = 0;
+            }
+            context.fill();
+          }
+        }
+        context.shadowBlur = 0;
+      }
+      requestAnimationFrame(paint);
+    };
+
+    const tick = now => {
+      if (tourEnabled && !paused && !reduceMotion.matches) {
+        const elapsed = now - cycleStart, ratio = Math.min(1, elapsed / CYCLE);
+        ring.style.strokeDashoffset = String(44 * ratio);
+        if (elapsed >= CYCLE) {
+          const weatherScene = ['overcast', 'rain', 'thunder', 'thunderstorm', 'fog', 'heat', 'wind', 'snow', 'sleet'].includes(current);
+          const order = weatherScene ? ['day', 'noon', 'night'] : ['day', 'noon', 'night'];
+          const index = order.includes(current) ? order.indexOf(current) : Math.max(0, order.indexOf(weatherEngine.getState().timeScene));
+          setScene(order[(index + 1) % order.length]);
+        }
+      } else {
+        ring.style.strokeDashoffset = tourEnabled ? '44' : '0';
+      }
+      if (pointerActive && !reduceMotion.matches && now - pointerLastMove > 220) {
+        const palette = currentPointerPalette();
+        pointerBurst.push({
+          x: pointer.x + (Math.random() - .5) * 34, y: pointer.y + (Math.random() - .5) * 30,
+          vx: (Math.random() - .5) * .8, vy: -.18 - Math.random() * .5,
+          born: now, life: 700 + Math.random() * 650, size: 1.2 + Math.random() * 2.5,
+          alpha: .28 + Math.random() * .32, phase: Math.random() * Math.PI * 2,
+          warm: Math.random() > .55, color: palette.a
+        });
+      }
+      if (pointerBurst.length > 90) pointerBurst.splice(0, pointerBurst.length - 90);
+      requestAnimationFrame(tick);
+    };
+
+    const startTour = () => {
+      if (reduceMotion.matches) return;
+      tourEnabled = true;
+      manualOverride = false;
+      setPaused(false);
+      const state = weatherEngine.getState();
+      const order = ['day', 'noon', 'night'];
+      setScene(order[Math.max(0, order.indexOf(state.timeScene))], false);
+      cycleStart = performance.now();
+    };
+
+    const stopTour = () => {
+      tourEnabled = false;
+      setPaused(true);
+      const state = weatherEngine.getState();
+      const resolved = API.resolveScene(state.timeScene, state.weather ? state.weather.kind : null, Boolean(state.weather), state.weather);
+      setScene(resolved.scene, false, resolved.effects);
+    };
+
+    const queuePointerSample = event => {
+      const x = event.clientX, y = event.clientY, now = performance.now();
+      const fromX = pointer.tx, fromY = pointer.ty;
+      const distance = Math.hypot(x - fromX, y - fromY);
+      pointer.tx = x; pointer.ty = y; pointerLastMove = now; pointerActive = true;
+      pointerGlow.style.transform = `translate3d(${x}px,${y}px,0)`;
+      pointerDot.style.transform = `translate3d(${x}px,${y}px,0)`;
+      if (reduceMotion.matches) return;
+      const spacing = Math.max(5, Math.min(18, distance / 2.4));
+      const steps = Math.min(8, Math.max(1, Math.ceil(distance / spacing)));
+      for (let step = 0; step < steps; step++) {
+        const ratio = (step + 1) / steps;
+        pointerTrail.push({ x: fromX + (x - fromX) * ratio, y: fromY + (y - fromY) * ratio, born: now - (steps - step) * 3 });
+      }
+      if (pointerTrail.length > 72) pointerTrail.splice(0, pointerTrail.length - 72);
+      pointerLastSample = now;
+    };
+
+    sceneButtons.forEach(button => button.addEventListener('click', () => {
+      manualOverride = true;
+      setScene(button.dataset.setScene);
+      setPaused(true);
+      tourEnabled = false;
+    }));
+    toggle.addEventListener('click', () => {
+      if (reduceMotion.matches) return;
+      if (tourEnabled) stopTour(); else startTour();
+    });
+    weatherPill.addEventListener('click', () => {
+      manualOverride = false;
+      const state = weatherEngine.getState();
+      if (state.weatherStatus === 'ready' && state.weather) {
+        openWeatherModal();
+      } else if (state.locationStatus === 'denied') {
+        weatherText.textContent = '定位未授权';
+        weatherPill.title = '定位权限已被浏览器拒绝；可在浏览器地址栏的网站设置中重新允许定位';
+      } else {
+        weatherEngine.locate(true);
+      }
+    });
+    weatherClose.addEventListener('click', closeWeatherModal);
+    weatherTipClose.addEventListener('click', () => {
+      weatherTipDismissed = weatherTipSignature;
+      weatherTip.hidden = true;
+    });
+    weatherModal.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.matches('[data-close-weather]')) closeWeatherModal();
+    });
+    weatherRefresh.addEventListener('click', () => {
+      weatherModalSignature = '';
+      weatherTipDismissed = '';
+      renderWeatherModal(weatherEngine.getState());
+      renderWeatherTip(weatherEngine.getState(), true);
+      weatherEngine.locate(true);
+    });
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !weatherModal.hidden) closeWeatherModal();
+    });
+    reduceMotion.addEventListener?.('change', event => {
+      if (event.matches) {
+        tourEnabled = false;
+        setPaused(true);
+        const state = weatherEngine.getState();
+        const resolved = API.resolveScene(state.timeScene, state.weather ? state.weather.kind : null, Boolean(state.weather), state.weather);
+        setScene(resolved.scene, false, resolved.effects);
+      }
+      if (event.matches) {
+        pointerGlow.classList.remove('on'); pointerDot.classList.remove('on');
+        pointerActive = false; pointerTrail = []; pointerBurst = [];
+      }
+    });
+    addEventListener('resize', resize, { passive: true });
+    addEventListener('scroll', () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll); }, { passive: true });
+    addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      pointerGlow.classList.add('on'); pointerDot.classList.add('on');
+      queuePointerSample(event);
     }, { passive: true });
+    addEventListener('pointerleave', () => {
+      pointerGlow.classList.remove('on'); pointerDot.classList.remove('on');
+      pointerActive = false;
+    }, { passive: true });
+    addEventListener('blur', () => {
+      pointerGlow.classList.remove('on'); pointerDot.classList.remove('on');
+      pointerActive = false;
+    });
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return; entry.target.classList.add('in'); observer.unobserve(entry.target);
+    }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    document.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        if (reduceMotion.matches || event.pointerType === 'touch') return;
+        const rect = card.getBoundingClientRect(), x = (event.clientX - rect.left) / rect.width, y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mx', `${x * 100}%`); card.style.setProperty('--my', `${y * 100}%`);
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 4.5}deg) rotateY(${(x - 0.5) * 5.5}deg) translateY(-5px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+    const FEATURE_DETAILS = {
+      vpn: { title: 'VPN 代理', kicker: 'Private network', tone: 'dark', art: 'assets/vpn-menu.png', summary: '浏览器、系统与全局三种模式按需切换，兼顾日常浏览、系统级代理与整机流量接管。', hero: '订阅更新后启动隔离探测内核，真实并发检测节点可用性；连接节点自动置顶，连接过程不会反复刷新列表。', points: ['mihomo 内核与规则集中管理，异常退出自动恢复', '12 路并发可用性探测，避免“延迟正常但无法连接”', '浏览器 / 系统 / 全局模式按需选择，代理状态实时联动', '支持节点选择、订阅更新、连接状态提示与代理路由重置'], tags: ['mihomo 内核', '12 路并发探测', '浏览器 / 系统 / 全局', '异常退出自恢复'] },
+      agent: { title: 'AI Agent', kicker: 'Local agent harness', tone: 'mint', art: 'assets/agent.png', summary: '面向开发与日常任务的生产级本地 Agent：能对话、能调用工具、能持续完成复杂任务。', hero: '把模型连接、工作区、Skills、知识库、持久记忆、MCP、分层指令、自动化与人格设置集中到一个会话工作流。', points: ['流式输出与工具调用，推理强度真实写入模型请求', '项目工作区与多根目录，支持新建任意文件夹项目', 'Skills、知识库、持久记忆、MCP、Hook 与自定义命令', '子 Agent 进程、任务中途纠偏、检查点恢复与自动评测', '用量计量、缓存命中、预算控制与模型故障切换'], tags: ['流式对话', '推理强度', 'Skills / MCP', '子 Agent 进程', '持久记忆', '用量计量'] },
+      reverse: { title: 'AI 反向代理', kicker: 'Local model gateway', tone: 'warm', art: 'assets/reverse.png', summary: '把多家模型供应商统一成一个本地 OpenAI 兼容网关，供瞌睡猫与外部 Agent 共用。', hero: '统一管理供应商、密钥、模型别名、路由与故障切换，默认只监听本机回环地址。', points: ['供应商预设、自定义接入、模型拉取与连接测试', '密钥、模型别名、优先级路由与请求追踪', 'Codex、OpenCode 等外部 Agent 的本机接入配置', '故障切换、插件市场与可观测性日志'], tags: ['OpenAI 兼容', '优先级路由', '请求追踪', '仅回环监听'] },
+      assistant: { title: 'AI 助手', kicker: 'Desktop worker', tone: 'paper', art: 'assets/assistant.png', summary: '一个与聊天 Agent 独立的电脑员工，围绕目标自行规划并端到端执行。', hero: '可操作窗口、读写文件、运行命令、观察屏幕；支持常驻、定时任务、审批、审计与崩溃恢复。', points: ['权限范围可选，敏感操作可按策略审批', '屏幕观察、桌面操作、命令执行与文件读写', '任务模板、录制回放、技能沉淀与审计导出', '常驻守护、定时执行、历史记录与中断恢复'], tags: ['端到端执行', '权限范围可选', '操作审计', '常驻与定时'] },
+      project: { title: '项目助手', kicker: 'Scoped project knowledge', tone: 'mint', art: 'assets/project-assistant.png', summary: '为本地目录、网页与 Git 仓库建立独立项目范围，让每次提问都有明确的知识边界。', hero: '每次拉取或选择来源都会创建带时间戳的知识快照；自动模型知识与自定义知识只属于当前范围，切换范围不会串库。', points: ['本地目录、HTTP(S) 与 Git 仓库多来源接入', '自动生成模型知识，支持自定义知识增删改查', '版本差异、快照切换、回滚与历史范围记录', '只读 / 读取与操作权限隔离，会话中提示范围切换', '复用 AI Agent 模型连接，但工作区与会话完全独立'], tags: ['本地目录', 'HTTP(S) / Git', '知识快照', '差异与回滚', '独立范围', '模型自动沉淀'] },
+      remote: { title: '远程控制', kicker: 'Encrypted remote desktop', tone: 'dark', art: 'assets/remote-menu.png', summary: '两台运行瞌睡猫的 Windows 设备之间建立加密远程桌面，不依赖公网 IP。', hero: '支持局域网直连与云端中继，独立远控窗口可缩放，主题同步悬浮控制条可贴边收起为猫咪。', points: ['ECDH 密钥协商与 AES-GCM 端到端加密', '一次性密码或长期固定密码，支持密码轮换与限流', '屏幕、键鼠、剪贴板、文件传输与分项权限开关', '多显示器、连续会话、独立窗口与审计日志'], tags: ['ECDH + AES-GCM', '一次性 / 长期密码', '独立窗口', '悬浮控制条', '多显示器'] }
+    };
+    const featureModal = document.getElementById('featureModal'), featureDialog = document.getElementById('featureDialog');
+    const featureModalTitle = document.getElementById('featureModalTitle'), featureModalKicker = document.getElementById('featureModalKicker');
+    const featureModalSub = document.getElementById('featureModalSub'), featureModalBody = document.getElementById('featureModalBody');
+    const featureClose = document.getElementById('featureClose');
+    let featureReturnFocus = null;
+    const openFeatureModal = (key, trigger) => {
+      const detail = FEATURE_DETAILS[key]; if (!detail) return;
+      featureReturnFocus = trigger || document.activeElement;
+      featureDialog.classList.toggle('dark', detail.tone === 'dark');
+      featureModalKicker.textContent = detail.kicker;
+      featureModalTitle.textContent = detail.title;
+      featureModalSub.textContent = detail.summary;
+      featureModalBody.innerHTML = `<div class="feature-dialog-hero"><div><strong>${escapeHtml(detail.hero)}</strong><p>${escapeHtml(detail.summary)}</p></div><img src="${detail.art}" alt=""></div><div class="feature-detail-grid"><article class="feature-detail-card"><h3>核心能力</h3><ul>${detail.points.map(point => `<li>${escapeHtml(point)}</li>`).join('')}</ul></article><article class="feature-detail-card"><h3>使用特点</h3><p>${escapeHtml(detail.summary)}</p><p style="margin-top:10px">所有功能与主题、权限和本地数据目录联动，配置留在本机。</p></article></div><div class="feature-detail-tags">${detail.tags.map(tag => `<span class="feature-detail-tag">${escapeHtml(tag)}</span>`).join('')}</div>`;
+      featureModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => featureClose.focus());
+    };
+    const featureFocusable = () => [...featureDialog.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent !== null);
+    const closeFeatureModal = () => {
+      if (featureModal.hidden) return;
+      featureModal.hidden = true;
+      document.body.style.overflow = '';
+      if (featureReturnFocus && typeof featureReturnFocus.focus === 'function') featureReturnFocus.focus({ preventScroll: true });
+    };
+    document.querySelectorAll('[data-feature]').forEach(card => {
+      card.addEventListener('click', () => openFeatureModal(card.dataset.feature, card));
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openFeatureModal(card.dataset.feature, card); }
+      });
+    });
+    featureClose.addEventListener('click', closeFeatureModal);
+    featureModal.addEventListener('click', event => {
+      if (event.target instanceof Element && event.target.matches('[data-close-feature]')) closeFeatureModal();
+    });
+    addEventListener('keydown', event => {
+      if (featureModal.hidden) return;
+      if (event.key === 'Escape') { closeFeatureModal(); return; }
+      if (event.key !== 'Tab') return;
+      const items = featureFocusable(); if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+
+    resize(); updateScroll(); setPaused(true);
+    weatherEngine.init();
+    const params = new URLSearchParams(location.search);
+    if (params.get('tour') === '1' && !reduceMotion.matches) {
+      startTour();
+    }
+    requestAnimationFrame(paint); requestAnimationFrame(tick);
+    const pointerLoop = now => { paintPointerAtmosphere(now); requestAnimationFrame(pointerLoop); };
+    requestAnimationFrame(pointerLoop);
+    window.HUASiteDebug = {
+      weather: weatherEngine,
+      setScene,
+      setPaused,
+      get tourEnabled() { return tourEnabled; },
+      get pointerStats() { return { trail: pointerTrail.length, motes: ambientMotes.length, burst: pointerBurst.length, active: pointerActive }; }
+    };
+  })();
   </script>
 </body>
 </html>
