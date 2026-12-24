@@ -22,6 +22,7 @@
   const WEATHER_SCENES = {
     clear: { label: "晴朗", nightLabel: "晴夜", nightIcon: "🌙", icon: "☀", scene: null, effects: ["sun"] },
     "partly-cloudy": { label: "晴间多云", nightLabel: "多云夜", nightIcon: "☁", icon: "🌤", scene: null, effects: ["sun", "cloud-light"] },
+    cloud: { label: "多云", nightLabel: "多云夜", nightIcon: "☁", icon: "☁", scene: null, effects: ["cloud-light"] },
     overcast: { label: "阴天", icon: "☁", scene: "overcast", effects: ["cloud-heavy"] },
     drizzle: { label: "毛毛雨", icon: "🌦", scene: "rain", effects: ["cloud-light", "drizzle"] },
     rain: { label: "下雨", nightLabel: "夜雨", icon: "🌧", scene: "rain", effects: ["cloud-heavy", "rain"] },

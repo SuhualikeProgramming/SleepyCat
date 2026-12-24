@@ -676,6 +676,7 @@
       .weather-tip { animation: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/festival.css?v=20261225c">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -781,7 +782,7 @@
       <div class="weather-dialog-foot"><span id="weatherUpdatedAt"></span><button type="button" class="weather-refresh" id="weatherRefresh">刷新定位与天气</button></div>
     </section>
   </div>
-  <script src="assets/weather-scene.js"></script>
+  <script src="assets/weather-scene.js?v=20261225a"></script>
   <script>
   (() => {
     const root = document.documentElement, nav = document.getElementById('nav');
@@ -1476,7 +1477,7 @@
       const night = root.dataset.night === 'true';
       const effects = new Set(parseEffects(root.dataset.effects));
       const has = effect => effects.has(effect);
-      const ambientScene = !has('rain') && !has('snow') && !has('sleet') && !has('hail') && !has('fog') && !has('mist') && !has('dust');
+      const ambientScene = !has('rain') && !has('drizzle') && !has('snow') && !has('sleet') && !has('hail') && !has('fog') && !has('mist') && !has('dust');
 
       if (has('moon') || night) drawMoon(visualNow);
       if (has('sun') && !night) drawSun(visualNow, has('heat') ? 1.34 : has('cloud-light') ? .76 : .62);
@@ -1496,37 +1497,46 @@
       if (has('lightning')) drawLightning(visualNow, has('gale') || has('hail'));
       if ((has('wind') || has('gale')) && !reduceMotion.matches) drawWind(visualNow, has('gale'));
 
-      const rainAmount = has('rain') ? (has('drizzle') ? 48 : has('showers') ? 72 : 88) : 0;
-      const snowAmount = has('snow') ? (has('sleet') ? 38 : 76) : 0;
-      const hailAmount = has('hail') ? 32 : 0;
+      const rainActive = has('rain') || has('drizzle');
+      const snowActive = has('snow');
+      const hailActive = has('hail');
+      const mixedSnowRain = rainActive && snowActive;
+      const rainAmount = rainActive ? (has('drizzle') ? 48 : has('showers') ? 72 : 84) : 0;
+      const snowAmount = snowActive ? (mixedSnowRain ? 46 : 76) : 0;
+      const hailAmount = hailActive ? 34 : 0;
       const weatherCount = Math.min(particles.length, Math.max(rainAmount, snowAmount, hailAmount));
       for (let index = 0; index < weatherCount; index++) {
         const particle = particles[index];
+        const snowIndex = mixedSnowRain ? index % 2 === 0 : snowActive;
+        const hailIndex = hailActive ? (rainActive ? index % 2 === 0 : true) : false;
         if (!reduceMotion.matches) {
-          if (has('rain')) {
-            particle.y += 7.5 + particle.speed * 12; particle.x -= 2.1 + particle.speed * 3;
-          } else if (has('snow')) {
+          if (snowIndex) {
             particle.y += .85 + particle.speed * 1.8; particle.x += Math.sin(visualNow * .001 + particle.phase) * .5 - .35;
-          } else if (has('hail')) {
+          } else if (hailIndex) {
             particle.y += 8.5 + particle.speed * 10; particle.x -= 1.2;
+          } else if (rainActive) {
+            const rainSpeed = has('drizzle') ? 4.2 : 7.5;
+            particle.y += rainSpeed + particle.speed * 12; particle.x -= 2.1 + particle.speed * 3;
           }
           if (particle.y > innerHeight + 16) { particle.y = -16; particle.x = Math.random() * innerWidth; }
           if (particle.x < -24) particle.x = innerWidth + 24;
           if (particle.x > innerWidth + 24) particle.x = -24;
         }
-        if (has('rain') && index < rainAmount && index % 4 !== 0) {
+        if (rainActive && index < rainAmount && !snowIndex && !hailIndex && (has('drizzle') || index % 4 !== 0)) {
           context.beginPath();
           context.strokeStyle = night ? 'rgba(184,224,236,.4)' : 'rgba(65,116,145,.3)';
           context.lineWidth = has('gale') ? 1.35 : 1.1;
           context.moveTo(particle.x, particle.y);
           context.lineTo(particle.x - (has('wind') ? 5 : 2.2), particle.y + 13 + particle.size);
           context.stroke();
-        } else if (has('snow') && index < snowAmount) {
+        }
+        if (snowActive && index < snowAmount && snowIndex) {
           context.beginPath();
           context.fillStyle = night ? 'rgba(229,245,248,.72)' : 'rgba(255,255,255,.9)';
           context.arc(particle.x, particle.y, 1.3 + particle.size * .45, 0, Math.PI * 2);
           context.fill();
-        } else if (has('hail') && index < hailAmount) {
+        }
+        if (hailActive && index < hailAmount && hailIndex) {
           context.beginPath();
           context.fillStyle = night ? 'rgba(211,238,249,.8)' : 'rgba(191,223,237,.92)';
           context.arc(particle.x, particle.y, 1.8 + particle.size * .32, 0, Math.PI * 2);
@@ -1791,5 +1801,6 @@
   })();
   </script>
   <script src="assets/mascot-engine.js?v=20261224e" defer></script>
+  <script src="assets/festival-engine.js?v=20261225d" defer></script>
 </body>
 </html>
