@@ -466,12 +466,13 @@
       background: radial-gradient(circle at 50% 42%,var(--surface-strong),color-mix(in srgb,var(--paper) 66%,transparent) 68%,transparent 72%);
       box-shadow: var(--shadow); backdrop-filter: blur(14px);
       transition: background var(--scene-speed) var(--ease),border-color var(--scene-speed),box-shadow var(--scene-speed);
-      will-change: transform; animation: breathe 5.8s ease-in-out infinite;
     }
     .cat-wrap::before { content: ""; position: absolute; inset: 29px; border: 1px dashed color-mix(in srgb,var(--mint-deep) 28%,transparent); border-radius: 50%; animation: spin 38s linear infinite; }
     .cat-wrap::after { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle,rgba(255,255,255,.38),transparent 66%); opacity: .55; }
-    .cat-wrap img { position: relative; z-index: 1; width: 73%; height: 73%; object-fit: contain; filter: drop-shadow(0 26px 30px rgba(30,45,48,.17)); animation: catFloat 4.8s ease-in-out infinite; }
-    html[data-night="true"] .cat-wrap img { filter: drop-shadow(0 26px 36px rgba(0,0,0,.34)) saturate(.9) brightness(.92); }
+    .cat-wrap .cat-live { position: relative; z-index: 1; display: block; width: 73%; height: 73%; line-height: 0; }
+    .cat-wrap .cat-live img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .cat-live.mascot-live-ready > img { visibility: hidden; }
+    .cat-live > .mascot-canvas { pointer-events: none; }
     .zzz { position: absolute; z-index: 3; top: 8%; right: 9%; display: flex; flex-direction: column; align-items: center; color: var(--mint-deep); font-weight: 800; text-shadow: 0 3px 18px var(--paper); }
     .zzz span { animation: zzz 3.1s ease-in-out infinite; }
     .zzz span:nth-child(2) { font-size: 21px; animation-delay: .38s; }
@@ -720,7 +721,7 @@
         </div>
         <div class="stage" aria-label="瞌睡猫主视觉">
           <div class="scene-caption" id="sceneCaption" aria-live="polite">日间 · 奶油晨光</div><div class="halo"></div><div class="orbit"></div>
-          <div class="cat-wrap"><img src="assets/app.png" alt="裹着被子睡觉的猫咪" width="760" height="760"><div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div></div>
+          <div class="cat-wrap"><span class="live-mascot cat-live" data-mascot-live="cat"><img src="assets/app.png" alt="裹着被子睡觉的猫咪" width="760" height="760"></span><div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>Z</span></div></div>
           <div class="orbit-chip a"><i></i>VPN 代理</div><div class="orbit-chip b"><i></i>AI Agent</div><div class="orbit-chip c"><i></i>AI 助手</div><div class="orbit-chip d"><i></i>AI 反向代理</div><div class="orbit-chip e"><i></i>项目助手</div><div class="orbit-chip f"><i></i>远程控制</div>
           <div class="scene-dock" role="group" aria-label="场景切换">
             <button type="button" data-set-scene="day" aria-pressed="true">日间</button><button type="button" data-set-scene="noon" aria-pressed="false">午间</button><button type="button" data-set-scene="night" aria-pressed="false">夜深了</button>
@@ -1789,5 +1790,6 @@
     };
   })();
   </script>
+  <script src="assets/mascot-engine.js?v=20261224e" defer></script>
 </body>
 </html>
