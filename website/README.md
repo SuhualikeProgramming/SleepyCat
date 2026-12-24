@@ -12,15 +12,17 @@
 
 Canvas 会按效果标签叠加绘制太阳、星月、薄云、厚云、雨、毛毛雨、阵雨、雪、雨夹雪、冰雹、结冰、闪电、雾、薄雾、风、强风、高温热浪、潮湿、霾、沙尘与低能见度；例如太阳雨同时显示太阳、薄云和雨，暴风雪同时显示厚云、雪、风、强风与低能见度。右侧圆环可主动开启 10 秒场景巡演，并尊重 `prefers-reduced-motion`。
 
-当前产品版本：`1.0.29`。该版本官网“下载瞌睡猫.exe”按钮直接下载服务器上的 `瞌睡猫.exe` 单文件；`瞌睡猫.zip` 保留为备用归档。客户端默认更新源为官网 `https://suhua.love/downloads/update.json`，GitHub Releases 作为备用镜像；本次彻底退出整页截图与分层窗口转场，拆解 WebView2 初始化链路，使用已预热合成表面和原子层级交换消除启动、切页时的卡顿、白板与分块露出。
+当前产品版本：`1.0.30`。瞌睡猫官网现部署于 `https://suhua.love/sleepy-cat/`，主官网位于 `https://suhua.love/`，华栈官网位于 `https://suhua.love/hua-fun/`。官网“下载瞌睡猫.exe”按钮直接下载服务器上的 `瞌睡猫.exe` 单文件；`瞌睡猫.zip` 保留为备用归档。客户端默认更新源保持 `https://suhua.love/downloads/update.json`，GitHub Releases 作为备用镜像。
 
-`1.0.29` 保持首次进入默认“猫狗大战”主题、目录收起、默认 VPN 页面和 120 帧设置不变；本次未修改真实订阅、登录信息或用户本地数据，内部数据目录与配置保持兼容。
+`1.0.30` 将桌面主图标、AI 反向代理、AI 助手、VPN 代理、远程控制、项目助手与 AI Agent 全部换用新版透明图标，并同步源码、exe 与官网资源；版本信息中的官网按钮已改为直接打开 `/sleepy-cat/`。本次未修改真实订阅、登录信息或用户本地数据，内部数据目录与配置保持兼容。
 
-验证范围：`1.0.29` 通过 10 轮冷启动外观抽屉（最大 UI 延迟 20–47ms）、10 轮连续菜单切换（最大 UI 延迟 41ms）、页面转场、整窗抓帧（最大 UI 延迟 38ms，58 帧）、功能模块自检与真实启动抓帧；窗口级抓帧未发现白板、黑底、分块或旧页残留。真实外部供应商、真实 VPN 节点及两台真实 Windows 设备的远程控制联调仍需按实际环境验证。
+验证范围：`1.0.30` 通过桌面与移动端官网路由、图标加载、能力浮窗、零 404、零横向溢出与脚本错误校验；源码与 exe 功能回归见发布说明。真实外部供应商、真实 VPN 节点及两台真实 Windows 设备的远程控制联调仍需按实际环境验证。
 
 ## 页面入口
 
-- 正式官网：<https://suhua.love>
+- 正式官网：<https://suhua.love/sleepy-cat/>
+- 苏华主官网：<https://suhua.love/>
+- 华栈官网：<https://suhua.love/hua-fun/>
 - 官网直接下载：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
 - 产品介绍与下载：`index.html`
 - 发布下载：<https://github.com/SuhualikeProgramming/SleepyCat/releases>
@@ -28,4 +30,4 @@ Canvas 会按效果标签叠加绘制太阳、星月、薄云、厚云、雨、�
 
 ## 部署
 
-将本目录作为静态站点根目录部署到 GitHub Pages、Cloudflare Pages、对象存储或任意 Web 服务器即可，无需后端服务。正式发版时先运行 `package-download.ps1`，把 `D:\rj\ai\hua-agent-vpn\sleepy-cat.exe` 打包到 `dist\downloads\瞌睡猫.zip`，同时上传正式版 `瞌睡猫.exe` 到 `/downloads/`，再上传 `index.html`、`assets/` 与签名清单 `update.json`。
+将本目录部署为 `https://suhua.love/sleepy-cat/` 的静态站点即可，无需后端服务。正式发版时先运行 `package-download.ps1`，把正式版 `瞌睡猫.exe` 打包到 `dist\downloads\瞌睡猫.zip`，同时上传正式版 `瞌睡猫.exe` 到 `/downloads/`，再上传本站 `index.html`、`assets/` 与服务器签名清单 `update.json`。

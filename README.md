@@ -2,13 +2,13 @@
 
 > 苏华suhua 打造的 Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手、项目助手、远程控制与常用 AI 网页平台，装在一个 `瞌睡猫.exe` 里。
 
-当前正式版：**1.0.29**
+当前正式版：**1.0.30**
 
 官网直接下载：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
 
 GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
 
-官方网站：<https://suhua.love>
+官方网站：<https://suhua.love/sleepy-cat/>（主官网：<https://suhua.love/>）
 
 官网源码：`website/index.html`（纯静态，可直接部署）
 
@@ -34,6 +34,7 @@ GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/la
 - **AI 反向代理**：内置本地网关，统一管理多家供应商、密钥、模型别名、路由策略与 Agent 接入配置。
 - **远程控制**：两台 Windows 10/11 设备安装瞌睡猫后，可使用设备码与一次性密码或长期固定密码建立远程桌面；支持局域网直连和 `wss://suhua.love/remote-relay/` 云端中继，会话采用 ECDH 密钥协商与 AES-GCM 端到端加密，支持独立可缩放远控窗口、工作区内全屏、主题同步悬浮控制条与贴边猫咪、屏幕查看、键鼠控制、剪贴板同步、文件发送、权限开关、会话超时、密码轮换、错误密码限流、多显示器、连续会话与审计日志。
 - **现代主题系统**：多套主题同步侧边栏、标题栏、卡片、按钮、抽屉和内嵌页面；字体、图标、圆角、缩放、帧率均可在设置中调整。
+- **全新统一图标**：桌面主图标、AI 反向代理、AI 助手、VPN 代理、远程控制、项目助手与 AI Agent 全部换用新版透明图标，并按统一画布与透明边距重建多尺寸 exe/托盘图标及官网资源。
 - **官网直连下载**：官网按钮已统一为“下载瞌睡猫.exe”，直接下载服务器上的正式版 `瞌睡猫.exe`；`瞌睡猫.zip` 保留为备用归档，并同步提供 SHA256 清单。
 - **单实例与托盘**：重复打开只唤醒已有窗口；关闭主界面后驻留系统托盘，VPN 保持连接；彻底退出时自动结束 VPN 与反向代理。
 - **数据留在本机**：订阅、API Key、会话、人格、知识库、MCP 配置全部保存在本地数据目录，不随 exe 复制到其他电脑。
@@ -65,7 +66,8 @@ GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/la
 
 ### 下载与官网
 
-- 官方网站：<https://suhua.love>
+- 官方网站：<https://suhua.love/sleepy-cat/>
+- 苏华主官网：<https://suhua.love/>
 - 官网直接下载：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
 - 官网单文件直链：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
 - GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
@@ -457,6 +459,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 ---
 
 ## 八、更新记录
+
+### 1.0.30
+
+- **官网与图标体系更新**：主官网迁至 `suhua.love`，瞌睡猫官网迁至 `/sleepy-cat/`，华栈官网迁至 `/hua-fun/`；主官网浏览器标签使用新版图标，桌面主图标、AI 反向代理、AI 助手、VPN 代理、远程控制、项目助手与 AI Agent 统一替换为最新透明底图并同步官网资源。
+- **exe 与托盘图标重建**：以新版桌面主图标生成 16–256 多尺寸 `hua.ico`，保持原始比例与透明边缘，不重画、不拉伸。
+- **AI 反向代理图标文字复核**：对 `HUA AI反向代理` 区域进行多阈值透明连通域与亮色像素审计，未发现可安全删除的独立碎点或游离毛刺，保留原图主体与抗锯齿文字。
+- **版本信息官网入口**：设置 → 版本与信息中的官网按钮更新为 `suhua.love/sleepy-cat`，直接打开新版瞌睡猫官网。
+- **华栈入口提示**：华栈官网进入时显示与当前主题同步的半透明提示框，文案为“没💰续费服务器了~嘤嘤嘤！敬请期待！”，支持关闭按钮、遮罩、Esc、焦点循环与减弱动效。
 
 ### 1.0.29
 
