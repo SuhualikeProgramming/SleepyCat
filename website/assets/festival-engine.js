@@ -623,6 +623,9 @@
     var url = new URL(standaloneBase() + "festival/" + file, location.href);
     if (config) url.searchParams.set("festival", config.id);
     if (stateValue && stateValue.dateKey) url.searchParams.set("date", stateValue.dateKey);
+    if (window.HUAFestivalExperience && typeof window.HUAFestivalExperience.decorateStandaloneUrl === "function") {
+      return window.HUAFestivalExperience.decorateStandaloneUrl(url.toString(), kind, config);
+    }
     return url.toString();
   }
   function escapeHtml(value) {
@@ -1636,6 +1639,9 @@
   }
 
   function mountCreative(container, config, palette) {
+    if (window.HUAFestivalExperience && typeof window.HUAFestivalExperience.mountCreative === "function") {
+      return window.HUAFestivalExperience.mountCreative(container, config, palette) || null;
+    }
     var kind = config.creative && config.creative.kind ? config.creative.kind : "default";
     if (kind === "christmas" || (config.motif === "christmas" && kind !== "winter-solstice")) return createChristmasTreeScene(container, config, palette);
     if (kind === "winter-solstice" || kind === "winter") return createWinterScene(container, config, palette);
@@ -1647,6 +1653,9 @@
   }
 
   function mountGame(container, config, palette) {
+    if (window.HUAFestivalExperience && typeof window.HUAFestivalExperience.mountGame === "function") {
+      return window.HUAFestivalExperience.mountGame(container, config, palette) || null;
+    }
     var kind = config.game && config.game.kind ? config.game.kind : "catch";
     if (kind === "target") return createTargetGame(container, config, palette);
     if (kind === "memory") return createMemoryGame(container, config, palette);
@@ -1673,6 +1682,11 @@
     var stage = document.createElement("div");
     stage.className = "festival-stage festival-stage--" + kind;
     body.appendChild(stage);
+    var dialog = modal.querySelector(".festival-dialog");
+    if (dialog) {
+      dialog.classList.toggle("is-immersive", kind === "creative");
+      dialog.classList.toggle("is-game", kind === "game");
+    }
     if (kind === "game") gameCleanup = mountGame(stage, config, palette) || null;
     else if (kind === "wish") gameCleanup = mountWish(stage, config, palette) || null;
     else gameCleanup = mountCreative(stage, config, palette) || null;
@@ -1689,6 +1703,8 @@
     var modal = document.getElementById("festivalModal");
     if (!modal || modal.hidden) return;
     if (gameCleanup) { try { gameCleanup(); } catch (error) {} gameCleanup = null; }
+    var dialog = modal.querySelector(".festival-dialog");
+    if (dialog) dialog.classList.remove("is-immersive", "is-game");
     modal.classList.remove("is-open");
     document.body.classList.remove("festival-modal-open");
     clearTimeout(modalCloseTimer);
@@ -1970,6 +1986,7 @@
 
   window.HUAFestival = {
     init: init,
+    showToast: showToast,
     getState: function () { return state; },
     getConfig: function (id) { return id ? BY_ID[id] : state && state.primary; },
     list: function () { return { solarTerms: SOLAR_TERMS.slice(), holidays: HOLIDAYS.slice(), tones: Object.keys(TONES) }; },
