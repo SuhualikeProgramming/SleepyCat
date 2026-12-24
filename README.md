@@ -4,7 +4,7 @@
 
 当前正式版：**1.0.30**
 
-官网直接下载：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
+官网直接下载：<https://suhua.love/sleepy-cat/download/瞌睡猫.exe>
 
 GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
 
@@ -35,7 +35,7 @@ GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/la
 - **远程控制**：两台 Windows 10/11 设备安装瞌睡猫后，可使用设备码与一次性密码或长期固定密码建立远程桌面；支持局域网直连和 `wss://suhua.love/remote-relay/` 云端中继，会话采用 ECDH 密钥协商与 AES-GCM 端到端加密，支持独立可缩放远控窗口、工作区内全屏、主题同步悬浮控制条与贴边猫咪、屏幕查看、键鼠控制、剪贴板同步、文件发送、权限开关、会话超时、密码轮换、错误密码限流、多显示器、连续会话与审计日志。
 - **现代主题系统**：多套主题同步侧边栏、标题栏、卡片、按钮、抽屉和内嵌页面；字体、图标、圆角、缩放、帧率均可在设置中调整。
 - **全新统一图标**：桌面主图标、AI 反向代理、AI 助手、VPN 代理、远程控制、项目助手与 AI Agent 全部换用新版透明图标，并按统一画布与透明边距重建多尺寸 exe/托盘图标及官网资源。
-- **官网直连下载**：官网按钮已统一为“下载瞌睡猫.exe”，直接下载服务器上的正式版 `瞌睡猫.exe`；`瞌睡猫.zip` 保留为备用归档，并同步提供 SHA256 清单。
+- **官网直连下载**：官网按钮已统一为“下载瞌睡猫.exe”，直接下载服务器上的正式版 `瞌睡猫.exe`（`/sleepy-cat/download/瞌睡猫.exe`）；旧 `/downloads/` 路径继续用于既有更新器兼容，`瞌睡猫.zip` 保留为备用归档。
 - **单实例与托盘**：重复打开只唤醒已有窗口；关闭主界面后驻留系统托盘，VPN 保持连接；彻底退出时自动结束 VPN 与反向代理。
 - **数据留在本机**：订阅、API Key、会话、人格、知识库、MCP 配置全部保存在本地数据目录，不随 exe 复制到其他电脑。
 - **签名自动更新**：内置 RSA 公钥校验更新清单与 SHA256，只接受签名匹配的正式产物。
@@ -68,8 +68,8 @@ GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/la
 
 - 官方网站：<https://suhua.love/sleepy-cat/>
 - 苏华主官网：<https://suhua.love/>
-- 官网直接下载：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
-- 官网单文件直链：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
+- 官网直接下载：<https://suhua.love/sleepy-cat/download/瞌睡猫.exe>
+- 官网单文件直链：<https://suhua.love/sleepy-cat/download/瞌睡猫.exe>
 - GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
 - 源码仓库：<https://github.com/SuhualikeProgramming/sleepy-cat-resource>
 
@@ -459,6 +459,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 ---
 
 ## 八、更新记录
+
+### 官网与文档维护（2026-12-24）
+
+- **主官网品牌与文案**：头部品牌标识改为与浏览器标签同源的图标；瞌睡猫能力标签“可爱主题”改为“AI 反代”。
+- **下载入口统一**：瞌睡猫官网两处下载按钮与 README 统一指向 `https://suhua.love/sleepy-cat/download/瞌睡猫.exe`，旧 `/downloads/` 路径保留用于既有更新器与历史链接兼容。
+- **能力说明去技术化**：六张能力卡与详情浮窗移除内部实现、算法和技术栈描述，改为用户能获得的能力、场景与结果。
+- **华栈官网真实能力区**：删除“06 / ATMOSPHERE”，依据 `hua-*` 微服务实际能力整理为身份组织与授权、流程消息与协同、文件数据与交换、智能与审计四个服务域。
+- **滚动性能优化**：主官网与华栈移除滚动区域重复高斯模糊与大面积背景模糊，滚动进度条改为合成缩放，雨夹雪与大风效果改用合成位移，天气 Canvas 复用色板与云朵贴图；未修改正式 `瞌睡猫.exe`。
 
 ### 1.0.30
 

@@ -92,6 +92,8 @@ const server = http.createServer((request, response) => {
           .map((link) => link.getAttribute('href'));
         const features = [...document.querySelectorAll('.feature')].map((card) => card.dataset.feature);
         const featureHeadings = [...document.querySelectorAll('.feature h3')].map((heading) => heading.textContent.trim());
+        const technicalPattern = /mihomo|webview2|openai|ecdh|aes-gcm|12\s*路|并发探测|内核|回环|mcp|hook|skills|langgraph|sqlite|请求参数|120\s*fps|签名更新校验|单实例与托盘驻留/i;
+        const featureHasTechnical = technicalPattern.test(document.querySelector('.feature-grid').innerText);
         const featureModal = document.getElementById('featureModal');
         return {
           chips,
@@ -105,6 +107,7 @@ const server = http.createServer((request, response) => {
           downloadLinks,
           features,
           featureHeadings,
+          featureHasTechnical,
           featureModalHidden: featureModal.hidden,
         };
       });
@@ -120,9 +123,10 @@ const server = http.createServer((request, response) => {
         || !result.navMask.includes('gradient')
         || !result.navBackgroundImage.includes('linear-gradient')
         || result.downloadLinks.length !== 2
-        || result.downloadLinks.some((link) => link !== 'https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe')
+        || result.downloadLinks.some((link) => link !== 'https://suhua.love/sleepy-cat/download/瞌睡猫.exe')
         || JSON.stringify(result.features) !== JSON.stringify(['vpn','agent','reverse','assistant','project','remote'])
         || JSON.stringify(result.featureHeadings) !== JSON.stringify(['VPN 代理','AI Agent','AI 反向代理','AI 助手','项目助手','远程控制'])
+        || result.featureHasTechnical
         || !result.featureModalHidden) {
         throw new Error('website verification failed');
       }
@@ -138,6 +142,7 @@ const server = http.createServer((request, response) => {
       }));
       if (modal.hidden || modal.title !== (featureKey === 'project' ? '项目助手' : 'AI Agent')
         || !modal.body.includes('核心能力') || !modal.body.includes('使用特点')
+        || /mihomo|webview2|openai|ecdh|aes-gcm|12\s*路|并发探测|内核|回环|mcp|hook|skills|langgraph|sqlite|请求参数|120\s*fps|签名更新校验|单实例与托盘驻留/i.test(modal.body)
         || modal.dialogClass.includes('dark') !== (featureKey === 'remote')
         || modal.overflow !== 'hidden') {
         throw new Error(`feature modal verification failed: ${JSON.stringify(modal)}`);

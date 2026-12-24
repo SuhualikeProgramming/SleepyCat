@@ -12,7 +12,7 @@
 
 Canvas 会按效果标签叠加绘制太阳、星月、薄云、厚云、雨、毛毛雨、阵雨、雪、雨夹雪、冰雹、结冰、闪电、雾、薄雾、风、强风、高温热浪、潮湿、霾、沙尘与低能见度；例如太阳雨同时显示太阳、薄云和雨，暴风雪同时显示厚云、雪、风、强风与低能见度。右侧圆环可主动开启 10 秒场景巡演，并尊重 `prefers-reduced-motion`。
 
-当前产品版本：`1.0.30`。瞌睡猫官网现部署于 `https://suhua.love/sleepy-cat/`，主官网位于 `https://suhua.love/`，华栈官网位于 `https://suhua.love/hua-fun/`。官网“下载瞌睡猫.exe”按钮直接下载服务器上的 `瞌睡猫.exe` 单文件；`瞌睡猫.zip` 保留为备用归档。客户端默认更新源保持 `https://suhua.love/downloads/update.json`，GitHub Releases 作为备用镜像。
+当前产品版本：`1.0.30`。瞌睡猫官网现部署于 `https://suhua.love/sleepy-cat/`，主官网位于 `https://suhua.love/`，华栈官网位于 `https://suhua.love/hua-fun/`。官网“下载瞌睡猫.exe”按钮直接下载 `https://suhua.love/sleepy-cat/download/瞌睡猫.exe` 单文件；旧 `/downloads/瞌睡猫.exe` 路径继续用于既有更新器兼容，`瞌睡猫.zip` 保留为备用归档。客户端默认更新源保持 `https://suhua.love/downloads/update.json`，GitHub Releases 作为备用镜像。
 
 `1.0.30` 将桌面主图标、AI 反向代理、AI 助手、VPN 代理、远程控制、项目助手与 AI Agent 全部换用新版透明图标，并同步源码、exe 与官网资源；版本信息中的官网按钮已改为直接打开 `/sleepy-cat/`。本次未修改真实订阅、登录信息或用户本地数据，内部数据目录与配置保持兼容。
 
@@ -23,11 +23,18 @@ Canvas 会按效果标签叠加绘制太阳、星月、薄云、厚云、雨、�
 - 正式官网：<https://suhua.love/sleepy-cat/>
 - 苏华主官网：<https://suhua.love/>
 - 华栈官网：<https://suhua.love/hua-fun/>
-- 官网直接下载：<https://suhua.love/downloads/%E7%9E%8C%E7%9D%A1%E7%8C%AB.exe>
+- 官网直接下载：<https://suhua.love/sleepy-cat/download/瞌睡猫.exe>
 - 产品介绍与下载：`index.html`
 - 发布下载：<https://github.com/SuhualikeProgramming/SleepyCat/releases>
 - 详细说明与源码：<https://github.com/SuhualikeProgramming/sleepy-cat-resource>
 
 ## 部署
 
-将本目录部署为 `https://suhua.love/sleepy-cat/` 的静态站点即可，无需后端服务。正式发版时先运行 `package-download.ps1`，把正式版 `瞌睡猫.exe` 打包到 `dist\downloads\瞌睡猫.zip`，同时上传正式版 `瞌睡猫.exe` 到 `/downloads/`，再上传本站 `index.html`、`assets/` 与服务器签名清单 `update.json`。
+将本目录部署为 `https://suhua.love/sleepy-cat/` 的静态站点即可，无需后端服务。正式发版时先运行 `package-download.ps1`，把正式版 `瞌睡猫.exe` 打包到 `dist\downloads\瞌睡猫.zip`，同时把正式版 `瞌睡猫.exe` 上传到 `/sleepy-cat/download/瞌睡猫.exe` 与 `/downloads/瞌睡猫.exe`（后者用于既有更新器兼容），再上传本站 `index.html`、`assets/` 与服务器签名清单 `/downloads/update.json`。
+
+## 官网维护记录（2026-12-24）
+
+- 主官网左上角品牌圆形图标改为浏览器标签同源图标，瞌睡猫标签“可爱主题”调整为“AI 反代”。
+- 官网首页与页尾下载按钮统一为 `https://suhua.love/sleepy-cat/download/瞌睡猫.exe`。
+- 六张能力卡与详情浮窗移除内部实现、算法和技术栈措辞，改为专项能力、使用场景和结果描述。
+- 主官网与华栈移除滚动区域重复背景模糊与大面积高斯模糊；滚动进度条改为 `transform: scaleX()`；雨夹雪与大风改用合成位移；Canvas 天气复用色板与云朵贴图，减少每帧分配和 GC。
