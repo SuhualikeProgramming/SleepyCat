@@ -21,11 +21,10 @@
 
   function initRoot(root) {
     const kind = root.dataset.mascotLive || "cat";
-    const baseImg = root.querySelector("img:not(.rocket-flame)");
-    const flameImg = root.querySelector("img.rocket-flame");
+    const baseImg = root.querySelector("img");
     if (!baseImg) return;
 
-    Promise.all([loadImage(baseImg), loadImage(flameImg)]).then(([base, flame]) => {
+    loadImage(baseImg).then((base) => {
       if (!base || !base.naturalWidth) return;
 
       const canvas = document.createElement("canvas");
@@ -57,7 +56,6 @@
       let boxW = 0;
       let boxH = 0;
       let baseBox = null;
-      let flameBox = null;
       let shadow = null;
       let visible = true;
       let running = false;
@@ -99,7 +97,6 @@
         boxX = (width - boxW) / 2;
         boxY = (height - boxH) / 2;
         baseBox = fitBox(base);
-        flameBox = flame ? fitBox(flame) : null;
         buildShadow();
         paint(performance.now(), true);
       }
@@ -130,32 +127,14 @@
           const phase = t * (Math.PI * 2 / 7.2);
           const bob = Math.sin(phase) * 0.014 * boxH;
           const rot = Math.sin(t * (Math.PI * 2 / 9.4)) * 0.0045;
+          const breath = 1 + Math.sin(phase * 0.82) * 0.0035;
 
           ctx.save();
           ctx.translate(width / 2, height / 2 + bob);
           ctx.rotate(rot);
+          ctx.scale(breath, breath);
           ctx.drawImage(base, baseBox.x - width / 2, baseBox.y - height / 2, baseBox.w, baseBox.h);
           ctx.restore();
-
-          if (flame && flameBox) {
-            const originX = flameBox.x + flameBox.w * 0.579;
-            const originY = flameBox.y + flameBox.h * 0.753;
-            const f = t * (Math.PI * 2 / 0.95);
-            const flameSx = 1 + Math.sin(f) * 0.016 + Math.sin(f * 1.7 + 0.8) * 0.008;
-            const flameSy = 1 + Math.sin(f + 0.6) * 0.032 + Math.sin(f * 2.1) * 0.012;
-            const skew = Math.tan(Math.sin(f * 0.9 + 0.4) * 0.018);
-
-            ctx.save();
-            ctx.translate(width / 2, height / 2 + bob);
-            ctx.rotate(rot);
-            ctx.translate(-width / 2, -height / 2);
-            ctx.translate(originX, originY);
-            ctx.transform(1, 0, skew, 1, 0, 0);
-            ctx.scale(flameSx, flameSy);
-            ctx.translate(-originX, -originY);
-            ctx.drawImage(flame, flameBox.x, flameBox.y, flameBox.w, flameBox.h);
-            ctx.restore();
-          }
           return;
         }
 
