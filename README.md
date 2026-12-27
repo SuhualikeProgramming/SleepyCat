@@ -2,7 +2,7 @@
 
 > 苏华suhua 打造的 Windows 10 / 11 一体化桌面客户端：VPN 代理、AI Agent、AI 反向代理、AI 助手、项目助手、远程控制与常用 AI 网页平台，装在一个 `瞌睡猫.exe` 里。
 
-当前正式版：**1.0.37**
+当前正式版：**1.0.38**
 
 官网直接下载：<https://suhua.love/sleepy-cat/download/瞌睡猫.exe>
 
@@ -75,7 +75,6 @@ GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/la
 - 官网直接下载：<https://suhua.love/sleepy-cat/download/瞌睡猫.exe>
 - 官网单文件直链：<https://suhua.love/sleepy-cat/download/瞌睡猫.exe>
 - GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/latest>
-- 源码仓库：<https://github.com/SuhualikeProgramming/sleepy-cat-resource>
 
 ### 安装步骤
 
@@ -469,6 +468,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 
 ## 八、更新记录
 
+### 1.0.38
+
+- **更新流程不再卡死**：下载与安装阶段不再从后台线程同步回调界面；更新器能脱离旧进程作业组、在旧进程退出超时时可靠结束旧实例，并在替换完成后自动重启新版本。
+- **首次与更新文件预热可落盘复用**：空目录首次启动完成预热后写入当前版本完成标记，关闭后再次启动直接进入；版本更新重启会清除旧标记并重新预热。
+- **远程控制与 VPN 切换稳定**：远程控制页和 VPN 子控件不再与菜单入场动效叠加位移，离开远程控制后的延迟回调不能覆盖当前页面。
+- **VPN 订阅状态一致**：订阅地址为空时禁用保存；读取期间显示进度并锁定保存；成功后直接刷新节点列表并恢复按钮，输入框失焦且从首个字符展示。
+- **反向代理接入同步 Agent 配置**：瞌睡猫接入后立即重载 AI Agent 的 Base URL、API Key、自动模型发现与模型列表，无需重启应用。
+- **公开说明脱敏**：应用、官网、发布说明与公开产物不再包含源码存放位置或私有仓库信息。
+- **更新说明逐条换行**：版本与信息窗口按列表和编号逐行显示更新内容，便于阅读。
+- **发布信息**：正式版 `1.0.38.0`；官网：<https://suhua.love/sleepy-cat/>。
+
 ### 1.0.37
 
 - **导航与渲染韧性**：完善快速切页后的静默调度、非可视 WebView 停放与就绪状态合并，避免隐藏页刷新抢占 UI 线程；继续保持无全局鼠标钩子、无整页截图转场、无点击路径同步磁盘 I/O。
@@ -734,7 +744,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build\build.ps1 -UiTest -Out
 - AI 反向代理新增“瞌睡猫”一键接入，自动配置内置 AI Agent 的 Base URL、API Key 与模型，并在已接入详情首行展示可复制凭据
 - VPN 代理未选择可用节点时禁止连接，并明确提示“请选择可用节点再进行连接”
 - “重置电脑代理路由”扩展为全局代理清理：系统代理、WinHTTP、进程环境、策略、连接配置、WSL、自启动项与可识别代理进程；隔离自检不修改真实系统网络
-- GitHub 仓库更名为 `SleepyCat` 与 `sleepy-cat-resource`，同步更新下载、更新清单与文档地址
+- GitHub 发布仓库更名为 `SleepyCat`，同步更新下载、更新清单与文档地址
 - 修复最小化后点击 Windows 任务栏图标无法恢复主窗口的问题
 
 ### 1.0.9

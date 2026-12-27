@@ -2,7 +2,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('D:/rj/hua-playwright-e2e/node_modules/playwright');
+const { chromium } = require(process.env.HUA_PLAYWRIGHT_MODULE || 'playwright');
 
 const websiteRoot = __dirname;
 const siteRootArg = process.argv.find((argument) => argument.startsWith('--site-root='));
@@ -10,7 +10,7 @@ const baseUrlArg = process.argv.find((argument) => argument.startsWith('--base-u
 const mainSiteRoot = path.resolve(
   process.env.HUA_MAIN_SITE_ROOT
     || (siteRootArg ? siteRootArg.slice('--site-root='.length) : '')
-    || 'D:/goku-data/guanwang/03-night-day'
+    || path.join(__dirname, '..', 'main-site')
 );
 const expectedChips = ['VPN 代理', 'AI Agent', 'AI 助手', 'AI 反向代理', '项目助手', '远程控制'];
 const assetPairs = [
