@@ -1,5 +1,12 @@
 # HUA Agent/VPN 安全模型
 
+## 私密漏洞报告
+
+请通过私有仓库的 GitHub Security Advisories 私密提交漏洞：
+<https://github.com/SuhualikeProgramming/sleepy-cat-resource/security/advisories/new>
+
+不要在公开 Issue 中披露可利用步骤、API Key、Token、数据库密码、节点、证书私钥或用户数据。维护者目标在 3 个工作日内确认收到报告，7 个工作日内给出初步影响判断；修复与公开时间取决于复现、影响范围和发布窗口。报告请包含版本、Windows 版本、复现步骤、影响、已尝试的缓解与最小化脱敏证据。
+
 本文档说明 `hua_ai.exe` 的信任边界、工具权限、数据流向和已知风险。它不是营销文案，而是给维护者和高级用户看的内部审计材料。
 
 ## 1. 信任边界
