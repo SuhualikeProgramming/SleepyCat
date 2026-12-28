@@ -4,7 +4,6 @@
 - 主官网：<https://suhua.love/>
 - 直接下载：<https://suhua.love/sleepy-cat/download/瞌睡猫.exe>
 - GitHub Releases：<https://github.com/SuhualikeProgramming/SleepyCat/releases/tag/v1.0.37>
-- 源码仓库：<https://github.com/SuhualikeProgramming/sleepy-cat-resource>
 
 ## 本版内容
 
