@@ -1,6 +1,6 @@
 ﻿[CmdletBinding()]
 param(
-    [string]$ExePath = (Join-Path $PSScriptRoot '..\..\sleepy-cat.exe'),
+    [string]$ExePath = (Join-Path $PSScriptRoot '..\..\瞌睡猫.exe'),
     [string]$OutputDir = (Join-Path $PSScriptRoot 'dist\downloads')
 )
 
@@ -18,8 +18,15 @@ if ($sourceInfo.Length -le 0) {
     throw "Formal executable is empty: $source"
 }
 
-$header = [System.IO.File]::ReadAllBytes($source) | Select-Object -First 2
-if ($header.Length -lt 2 -or $header[0] -ne 0x4D -or $header[1] -ne 0x5A) {
+$header = New-Object byte[] 2
+$stream = [System.IO.File]::Open($source, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::Read)
+try {
+    $read = $stream.Read($header, 0, 2)
+}
+finally {
+    $stream.Dispose()
+}
+if ($read -lt 2 -or $header[0] -ne 0x4D -or $header[1] -ne 0x5A) {
     throw "Not a valid Windows PE executable: $source"
 }
 
@@ -54,9 +61,18 @@ try {
 
     $zipInfo = Get-Item -LiteralPath $zipPath
     $zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
-    $version = $sourceInfo.VersionInfo.ProductVersion
-    if ([string]::IsNullOrWhiteSpace($version)) {
-        $version = $sourceInfo.VersionInfo.FileVersion
+    $rawVersion = $sourceInfo.VersionInfo.ProductVersion
+    if ([string]::IsNullOrWhiteSpace($rawVersion)) {
+        $rawVersion = $sourceInfo.VersionInfo.FileVersion
+    }
+    $parsedVersion = $null
+    if (-not [System.Version]::TryParse([string]$rawVersion, [ref]$parsedVersion)) {
+        throw "Formal executable has an invalid version: $rawVersion"
+    }
+    $version = if ($parsedVersion.Revision -eq 0 -and $parsedVersion.Build -ge 0) {
+        "$($parsedVersion.Major).$($parsedVersion.Minor).$($parsedVersion.Build)"
+    } else {
+        $parsedVersion.ToString()
     }
 
     $manifest = [ordered]@{
